@@ -1,0 +1,56 @@
+# features.py summary (capillaries only; definitions in the module docstring)
+
+Threshold z >= 2.0; fitted onset = 10% of fitted peak; peak window = CO2 on to off + 120 s
+
+## CO2 on/off used (s from first baseline frame; pseudo = controls)
+
+     mouse  on_s  off_s source
+20260831M2 395.6  707.6 sensor
+20260831M3 323.6  627.9 pseudo
+20260901M4 339.5  682.5 sensor
+20260901M5 306.0  610.0 pseudo
+20260902M6 321.6  638.6 sensor
+20260902M7 359.9  698.2 pseudo
+20260903M8 322.7  644.2 pseudo
+20260908M1 348.6  648.6 sensor
+20260920M1 313.6  616.6 sensor
+20260920M2 314.7  619.1 pseudo
+
+
+## Fraction of vessels in which each definition finds a response (controls = false positives)
+
+        group  n_vessels  onset_z2  onset_z2x2  fit_ok  dilates
+     deep/CO2         23      0.96        0.78    0.83     0.43
+ deep/control         22      0.55        0.18    0.05     0.00
+    light/CO2        120      0.95        0.87    0.83     0.64
+light/control        117      0.20        0.03    0.07     0.00
+
+
+## Per CO2 mouse: medians over responding vessels (2 stacks >= 2 SD during CO2)
+
+    group      mouse  n_vessels  n_resp  onset_z2_s  onset_z2x2_s  onset_fit_s  peak_rel  peak_z  peak_after_off_s  recovery_after_off_s  recovery2_after_off_s  dilated_s
+ deep/CO2 20260920M1         23      18       53.48         75.31        23.04      1.13    5.69             -2.72                 37.04                  39.00     290.45
+light/CO2 20260831M2         51      40       44.30         50.17        28.15      1.17    6.46            -62.83                 55.75                  59.66     319.53
+light/CO2 20260901M4         17      14       12.84         59.17         1.37      1.16    5.01           -202.61                -75.20                  75.41     243.37
+light/CO2 20260902M6         25      25       37.17         37.17        20.70      1.26    9.82             -5.92                 59.58                  59.58     339.41
+light/CO2 20260908M1         27      25       28.06         35.89        -1.76      1.23    5.28            -71.24                 24.84                  42.89     289.32
+
+
+## Normalization: Spearman correlations, CO2-session capillaries
+
+ measure against  spearman_r      p   n
+peak_rel base_um        0.18 0.0338 143
+peak_rel base_cv        0.20 0.0174 143
+  peak_z base_um        0.31 0.0001 143
+  peak_z base_cv       -0.54 0.0000 143
+ base_cv base_um       -0.20 0.0172 143
+
+
+## Constriction at matched times, light KX (CO2 - control; mixed model, mouse intercept)
+
+     bin  n_co2_mice  n_ctrl_mice  rel_co2_mice  rel_ctrl_mice  rel_diff  rel_ci_lo  rel_ci_hi  rel_p  z_co2_mice  z_ctrl_mice  z_diff  z_ci_lo  z_ci_hi   z_p
+ 0-2 min           4            4         1.059          0.987     0.075      0.056      0.095  0.000       1.688       -0.417   2.502    1.607    3.397 0.000
+ 2-4 min           4            4         0.997          0.987     0.008     -0.023      0.040  0.605      -0.114       -0.493   0.310   -0.925    1.545 0.623
+ 4-6 min           4            4         0.995          0.980    -0.006     -0.037      0.025  0.694      -0.187       -0.672  -0.226   -1.482    1.030 0.724
+ 6-8 min           4            4         0.996          0.978     0.014     -0.030      0.057  0.539      -0.148       -0.935   0.252   -1.025    1.530 0.699
+8-10 min           4            4         1.005          0.982     0.014     -0.033      0.061  0.564       0.028       -0.649   0.300   -1.290    1.889 0.712

@@ -36,7 +36,8 @@ Export the `.mat` files to CSV (only when the source data change; writes `data/e
 ```
 module load matlab/r2024b && matlab -batch "export_mat"
 python capillary_co2.py
-python capillary_co2.py --export <dir> --dataset <name>     # another data drop
+python features.py                                          # response features (~25 s; model fits)
+python capillary_co2.py --export <dir> --dataset <name>     # another data drop (same options for features.py)
 ```
 
 Verify the repo is in good shape — the CI-equivalent check:
@@ -53,12 +54,12 @@ python -m pytest -q tests
 
 Pre-flight checklist before committing:
 
-- Formatter is clean: `black -l 110 --check capillary_co2.py tests`
+- Formatter is clean: `black -l 110 --check capillary_co2.py features.py tests`
 - Verification is green (matches the CI check job): `~/.local/venvs/treaty/bin/treaty validate .`
 - `git status` shows no data staged: no `.mat`, nothing under `data/` (see `.gitignore`). `results/` (CSV/TXT), `figures/` (PNG/PDF) and `reports/` are tracked on purpose.
 - A new `treaty_docs/work_log.md` entry records the decisions made and the verification commands actually run — see [When To Update Treaty Docs](#when-to-update-treaty-docs).
 
-If the change touches `capillary_co2.py`, run the tests and rerun it, and check that `results/summary.txt` changes only where you meant it to.
+If the change touches `capillary_co2.py` or `features.py`, run the tests and rerun both, and check that `results/summary.txt` and `results/features_summary.txt` change only where you meant them to.
 
 ## When To Update Treaty Docs
 
@@ -118,5 +119,6 @@ Add domain-specific gotchas here. These are the things that aren't obvious from 
 - **Use the sensor for CO2 times, not the run boundaries.** CO2 rises ~17 s into the CO2 run and goes off 27–65 s after it ends, often after recovery imaging has started. Raw sensor ÷ 1000 = %. The sensor clock isn't synced to the microscope, but per Qinwen they start within 2–3 s, and the delays come from the gas line. The frame clock reproduces Mike's per-stack `SensorMean` to 0.004%. `TiffDataset.startTime` sits ~20 s later and is not used.
 - **Controls and animals:** the session's metadata/sensor decides CO2 vs. control (`"Only Baseline"` = control). Qinwen: animals M3, M5, M7, M8 are controls, and the same Mx in light and deep KX is the same animal. That matches light KX, but not deep KX (M7/M8 have CO2 traces, M2 is "Only Baseline"), so `control_check` lists the mismatches. Redose animal mapping is unknown.
 - **Exclusions:** 20260903M9 woke up at ~17.5 min and is dropped entirely (`EXCLUDE_MICE`, on Qinwen's advice). Vessels over 8 µm at baseline are not capillaries (Qinwen): they are listed in `vessel_summary.csv` (`capillary = False`) and left out of everything else (`MAX_CAPILLARY_UM`). Vessel type "unknown" = capillary order unknown.
+- **Features (Mike's definitions, 2026-12-09):** z = (x − baseline mean) / baseline SD. A single stack at z ≥ 2 fires in 20–55% of control vessels; use 2 in a row or the fitted onset. Use relative diameter, not z, for response size and diameter trends (z peak tracks baseline noise). Write-up: [`reports/2026-12-09_feature_definitions.md`](reports/2026-12-09_feature_definitions.md).
 - **Stats unit:** vessels are nested in mice. Never treat vessels or stacks as independent mice. Post-CO2 constriction is about as large as control drift (±5%), so judge it against controls at matched time points.
 - **Anesthesia:** the file decides the group (`FILE_GROUP`). `Metadata.AnesthesiaClassification` disagrees for 20260920M4. `TotalAnesthesia` = weight × 0.01 is a dose, not a depth measure. Per-stack HR/RESP are in `_cycles.csv`.

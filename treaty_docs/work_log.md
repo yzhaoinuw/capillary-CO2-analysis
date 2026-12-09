@@ -10,6 +10,21 @@ Update this log at the end of any substantive work session unless the user expli
 
 ## 2026-12-09
 
+### First pass at the response features (claude-opus-5-5, effort low)
+
+- Mike answered the definitions question: onset at z ≥ 2, peak = maximum, recovery = back within 2 SD, time dilated in z, constriction vs. controls at matched times, and compare relative vs. z-score. He pointed to Nature Comms 2024 (doi 10.1038/s41467-024-49698-9: per-vessel model fit, onset = 10% of the fitted peak). The user passed this on without a specific ask; I implemented a first pass so the definitions could be judged on our data before the next call.
+- New `features.py` instead of growing `capillary_co2.py`: the overview script stays as-is, and the features import its loading and exclusions.
+- Each of Mike's definitions is applied as stated, plus one stricter variant where needed. Controls get pseudo CO2 times (run boundaries + median sensor offsets), so each definition gets a false-positive rate. That rate is what argues against the single-stack z ≥ 2 onset: 20% of light-KX and 55% of deep-KX control vessels fire, vs. 3%/18% for 2 in a row and 5–7% for the fit.
+- Model: delayed exponential rise during CO2, with the same delay and exponential decay after CO2 off. Four parameters per vessel; the fit is accepted if its peak is ≥ 2 baseline SDs. Chosen as the simplest shape that matches the average traces. It ignores undershoot on purpose, since constriction is tested separately.
+- Vessels are timed at their depth band within the stack (from the ROI path), not at the stack midpoint. That recovers up to ±8 s, which matters for onsets at 22-s sampling.
+- Normalization finding: the z-score peak tracks baseline noise (Spearman −0.54), so the report recommends relative diameter for size and diameter trends, and z for detection and timing.
+- Constriction at matched times (light KX, mixed model with a mouse intercept, 2-min bins): no difference from 2 to 10 min after CO2 off. Deep KX (1 vs. 1) is not tested.
+- Also fixed stale docs from the previous session: `project_overview.md` still named `EXCLUDE_FROM_S`, and the README still said 35–89% of vessels.
+- Verification:
+  - `python -m pytest -q tests`: 7 passed (new: run detection, band parsing, the fit recovering a synthetic response); `black -l 110 --check capillary_co2.py features.py tests`
+  - `python features.py` (~25 s); report numbers checked against `results/features_summary.txt` and `vessel_features.csv`; figures looked at
+  - `~/.local/venvs/treaty/bin/treaty validate .`
+
 ### Applied the imager's answers (claude-opus-5-5, effort low)
 
 - Qinwen Huang (imager) answered 6 of the report's questions, by message via the user. Answers and follow-ups were added to the report rather than written up separately, so its numbers stay in line with `results/`.

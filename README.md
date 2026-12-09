@@ -8,15 +8,19 @@ The goal is per-vessel response measures relative to baseline: diameter over tim
 
 - 20 imaging sessions in 3 files. **11 have diameter data** (345 vessels): light KX 5 CO2 + 4 control sessions, deep KX 1 CO2 + 1 control. The other deep KX and redose sessions have CO2 and physiology logs but no vessel measurements yet.
 - One diameter per vessel about every 22 s (one z-stack): ~5 min baseline, ~5 min CO2, ~10 min recovery.
-- CO2 on/off times come from the sensor log. CO2 dilates 35–89% of vessels per mouse (median +7 to +16% at the end of CO2). No control vessel dilates. A small dip below baseline after CO2 is likely in some mice but is about as large as the drift in controls.
+- CO2 on/off times come from the sensor log. CO2 dilates 35–88% of capillaries per mouse (median +7 to +16% at the end of CO2). No control vessel dilates. A small dip below baseline after CO2 is likely in some mice but is about as large as the drift in controls.
 
-Write-up and open questions for Mike: [`reports/2026-12-09_data_overview.md`](reports/2026-12-09_data_overview.md). All numbers: [`results/summary.txt`](results/summary.txt).
+Write-up and open questions for Mike: [`reports/2026-12-09_data_overview.md`](reports/2026-12-09_data_overview.md). All numbers: [`results/summary.txt`](results/summary.txt). First pass at the response features (onset, peak, recovery, constriction vs. controls): [`reports/2026-12-09_feature_definitions.md`](reports/2026-12-09_feature_definitions.md), numbers in [`results/features_summary.txt`](results/features_summary.txt).
 
 | Figure | Files |
 |---|---|
 | Relative diameter, every vessel, per mouse | `figures/heatmaps_relative_diameter.{png,pdf}` |
 | Relative diameter traces and per-mouse median | `figures/traces_relative_diameter.{png,pdf}` |
 | CO2 sensor traces with the imaging runs shaded | `figures/co2_sensor.{png,pdf}` |
+| Mean response per group, relative and z-score | `figures/features_group_traces.{png,pdf}` |
+| Example vessels with the model fit and onsets | `figures/features_example_fits.{png,pdf}` |
+| Peak vs. baseline diameter and noise | `figures/features_normalization.{png,pdf}` |
+| CO2 − control after CO2 off, matched times | `figures/features_constriction.{png,pdf}` |
 
 ## Run
 
@@ -26,6 +30,7 @@ Two steps: MATLAB reads the `.mat` files (they hold MATLAB tables, which Python 
 module load matlab/r2024b && matlab -batch "export_mat"     # -> data/export/ (git-ignored)
 module load miniforge3/25.11.0-1 && conda activate glucose_ne_spectra
 python capillary_co2.py                                      # -> results/ + figures/
+python features.py                                           # response features -> results/ + figures/
 python -m pytest -q tests
 ```
 

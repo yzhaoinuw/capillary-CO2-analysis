@@ -62,3 +62,22 @@ def test_animal_id_and_control_check():
         )
     )
     assert cc.control_check(mice).mouse.tolist() == ["20260921M7", "20260920M2"]
+
+
+def test_first_run_and_band_center():
+    import features as ft
+
+    t = np.arange(6.0)
+    assert ft.first_run(t, [0, 1, 0, 1, 1, 0], 1) == 1 and ft.first_run(t, [0, 1, 0, 1, 1, 0], 2) == 3
+    assert np.isnan(ft.first_run(t, [0, 0, 0, 0, 0, 0], 1))
+    assert ft.band_center(r"Z:\x\roi\31-60\5.csv") == 45.5 and np.isnan(ft.band_center("no band"))
+
+
+def test_fit_onset_recovers_synthetic_response():
+    import features as ft
+
+    t = np.arange(-300, 900, 22.0)
+    y = ft.response_model(t, 0.15, 30.0, 60.0, 40.0, 300.0)
+    r = ft.fit_onset(t, y + np.random.default_rng(0).normal(0, 0.005, len(t)), 300.0)
+    true_onset = 30 - 60 * np.log(1 - 0.1 * (1 - np.exp(-300 / 60)))
+    assert abs(r["fit_peak"] - 0.15 * (1 - np.exp(-5))) < 0.02 and abs(r["onset_fit_s"] - true_onset) < 15

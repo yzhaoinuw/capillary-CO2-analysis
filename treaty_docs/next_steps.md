@@ -6,7 +6,8 @@ Use this checklist alongside `work_log.md`.
 
 Active threads — read these first to know what work is in flight:
 
-- [Data overview and questions for Mike](#data-overview-and-questions-for-mike-claude-opus-5-5-effort-low): Qinwen (imager) answered most questions on 2026-12-09, and the analysis now applies his answers. Next: send him the follow-up questions (deep-KX control mismatch first). Settle the anesthesia measure and feature definitions with Mike.
+- [Data overview and questions for Mike](#data-overview-and-questions-for-mike-claude-opus-5-5-effort-low): Qinwen (imager) answered most questions on 2026-12-09, and the analysis now applies his answers. Next: send him the follow-up questions (deep-KX control mismatch first). Settle the anesthesia measure with Mike.
+- [Response features](#response-features-claude-opus-5-5-effort-low): first pass at Mike's definitions done; next, discuss the report with him.
 
 When an agent (or human) creates or significantly updates a thread/plan here, include model + version, effort/thinking mode, and token budget (if known) in parentheses after the thread name or at the end of the status line, using the same compact convention as `work_log.md`.
 
@@ -19,20 +20,21 @@ Remaining work:
 - [x] Qinwen answered Q1–3, 5–7 and part of 8. Applied: 0903M9 excluded, vessels > 8 µm out, light-KX controls confirmed, sensor timing kept (±3 s).
 - [ ] Send Qinwen the [follow-up questions](../reports/2026-12-09_data_overview.md#follow-up-questions): the deep-KX control mismatch (M7/M8 got CO2, M2 "Only Baseline"), the redose animal IDs, diameter-group cut-offs, and the projection type.
 - [ ] Waiting on Qinwen: the deep-KX vessel measurements, and which stack is missing in 0901M4 v7–v12.
-- [ ] Zoom with Mike: questions 4 (anesthesia measure) and 9 (feature definitions) are still open.
+- [ ] Zoom with Mike: question 4 (anesthesia measure) is still open. He answered 9 (feature definitions): see [Response features](#response-features-claude-opus-5-5-effort-low).
 - [ ] If he sends new or completed `.mat` files: `export_mat(SRC, OUT)` then `python capillary_co2.py --export OUT --dataset NAME`.
 
-## Response features (not started)
+## Response features (claude-opus-5-5, effort low)
 
-Mike's list: diameter over time, dilation onset, time of peak, peak size, time dilated, time to recover, post-CO2 constriction. Then trends against anesthesia depth and baseline diameter.
+Status: first pass at Mike's proposed definitions done 2026-12-09 (`features.py`, `reports/2026-12-09_feature_definitions.md`). Not yet discussed with Mike.
 
-Proposed plan:
+Mike's list: diameter over time, dilation onset, time of peak, peak size, time dilated, time to recover, post-CO2 constriction. Then trends against anesthesia depth and baseline diameter. His definitions: onset at z ≥ 2, peak = maximum, time dilated in z, recovery = back within 2 SD, constriction vs. controls at matched times, and compare relative vs. z-score. Guided by Nature Comms 2024 (doi 10.1038/s41467-024-49698-9), which fits a model and takes onset at 10% of the fitted peak.
 
-- Time everything from the sensor CO2 on/off (`co2_timing`), not the run boundaries. Controls have no sensor, so use their median on/off offsets, or the run boundaries.
-- Use the median over `Line` columns rather than `Mean_microns_`, which is robust to bad lines (mean and median differ by > 1 µm in ~1% of stacks).
-- Thresholds from each vessel's own baseline SD. Add a responder rule, because a third to a half of vessels don't clearly dilate.
-- Constriction: compare CO2 sessions with controls at matching time points.
-- Stats: mixed models with vessels nested in mice. A continuous anesthesia covariate from HR/RESP if Mike agrees.
+Remaining work:
+
+- [ ] Talk with Mike: go through the report's [suggestions](../reports/2026-12-09_feature_definitions.md#suggestions-to-discuss). Decide on the onset rule (2 in a row vs. fit), the peak measure (raw vs. fitted vs. smoothed), and how to treat responses that fade during CO2 (0901M4).
+- [ ] Then: trends against baseline diameter (relative scale, vessels nested in mice) and anesthesia depth (needs the deep-KX data and the control-animal answer).
+- [ ] Constriction at the vessel level: is a dip more common or deeper in CO2 vessels than in controls at matched times?
+- [ ] Not done yet: the median over `Line` columns instead of `Mean_microns_` (robust to bad lines). A continuous anesthesia covariate from HR/RESP, if Mike agrees.
 
 ## Background / Paused
 

@@ -9,7 +9,29 @@ Vessels dropped (row count != stack count): 6
 20260901M4      10    51      52
 20260901M4      11    51      52
 20260901M4      12    51      52
-Excluded after (s): {'20260903M9': 1040.0}
+Excluded mice: {'20260903M9': 'woke up at ~17.5 min'}
+Not capillaries (baseline > 8 um), left out below: 12 of 294 vessels
+            id         group  base_um  dilates
+20260831M2_v43     light/CO2     8.15    False
+ 20260901M5_v4 light/control    27.33    False
+ 20260902M6_v1     light/CO2    10.60     True
+20260902M6_v19     light/CO2     8.51     True
+20260902M7_v17 light/control    11.28    False
+ 20260903M8_v1 light/control     8.38    False
+20260908M1_v22     light/CO2     9.78     True
+20260908M1_v28     light/CO2     8.48     True
+20260920M1_v19      deep/CO2    14.43     True
+20260920M1_v22      deep/CO2    14.95     True
+ 20260920M1_v6      deep/CO2     9.26     True
+20260920M2_v21  deep/control     9.05    False
+
+## Sessions whose CO2 status disagrees with the control-animal list
+
+     mouse            file      CO2Determination  nvessels animal  control_animal  co2_session
+20260920M2 Qh_deep KX_.mat         Only Baseline        23     M2           False        False
+20260921M7 Qh_deep KX_.mat CO2 Sensor - Tiff Avg         0     M7            True         True
+20260921M8 Qh_deep KX_.mat CO2 Sensor - Tiff Avg         0     M8            True         True
+
 Thresholds: 3 x baseline SD, sustained = 3 consecutive stacks; undershoot from recovery stack 5
 
 ## CO2 timing from the sensor (s from first baseline frame)
@@ -33,34 +55,32 @@ Thresholds: 3 x baseline SD, sustained = 3 consecutive stacks; undershoot from r
 ## Per mouse (medians over vessels; frac = fraction of vessels)
 
         group      mouse  n_vessels  base_um_median  base_cv_median  rel_C_early  rel_C_late  rel_R_early  rel_R_mid  rel_R_late  frac_dilates  frac_undershoot  frac_undershoot_10pct
-     deep/CO2 20260920M1         26           4.014           0.028        1.014       1.067        0.995      0.962       0.973         0.500            0.192                  0.115
- deep/control 20260920M2         23           4.131           0.048        1.016       1.000        1.002      1.019       1.035         0.000            0.000                  0.000
-    light/CO2 20260831M2         52           4.234           0.030        1.032       1.090        1.002      0.951       0.980         0.577            0.231                  0.096
+     deep/CO2 20260920M1         23           3.889           0.028        1.012       1.066        0.995      0.963       0.981         0.435            0.130                  0.043
+ deep/control 20260920M2         22           4.116           0.047        1.019       0.999        1.002      1.018       1.032         0.000            0.000                  0.000
+    light/CO2 20260831M2         51           4.229           0.030        1.033       1.093        0.998      0.951       0.981         0.588            0.235                  0.098
     light/CO2 20260901M4         17           3.858           0.037        1.061       1.092        1.052      1.029       1.009         0.353            0.059                  0.000
-    light/CO2 20260902M6         27           4.725           0.029        1.062       1.161        1.057      0.995       0.978         0.889            0.222                  0.185
-    light/CO2 20260903M9         45           4.446           0.030        1.040       1.111        1.020      0.930       0.931         0.644            0.378                  0.289
-    light/CO2 20260908M1         29           4.394           0.034        1.085       1.160        1.032      1.002       1.027         0.724            0.138                  0.069
+    light/CO2 20260902M6         25           4.673           0.029        1.060       1.161        1.053      0.995       0.978         0.880            0.200                  0.160
+    light/CO2 20260908M1         27           4.358           0.036        1.077       1.160        1.027      1.002       1.024         0.704            0.148                  0.074
 light/control 20260831M3         29           4.482           0.056        0.991       0.988        0.989      0.985       0.955         0.000            0.000                  0.207
-light/control 20260901M5         15           3.747           0.036        0.994       0.974        0.997      1.014       1.035         0.000            0.000                  0.000
-light/control 20260902M7         36           4.135           0.020        0.998       0.989        0.987      0.981       0.969         0.000            0.194                  0.000
-light/control 20260903M8         40           4.157           0.018        0.990       0.982        0.979      0.976       0.986         0.000            0.225                  0.000
+light/control 20260901M5         14           3.718           0.036        0.995       0.979        0.995      1.014       1.035         0.000            0.000                  0.000
+light/control 20260902M7         35           4.112           0.020        0.998       0.989        0.986      0.980       0.968         0.000            0.200                  0.000
+light/control 20260903M8         39           4.081           0.018        0.990       0.982        0.977      0.976       0.985         0.000            0.231                  0.000
 
 
 ## Per group (fraction of vessels)
 
         group  dilates  undershoot  undershoot_10pct
-     deep/CO2     0.50        0.19              0.12
+     deep/CO2     0.43        0.13              0.04
  deep/control     0.00        0.00              0.00
-    light/CO2     0.65        0.24              0.15
-light/control     0.00        0.13              0.05
+    light/CO2     0.64        0.18              0.09
+light/control     0.00        0.14              0.05
 
 
 ## Median trace latencies, CO2 mice (s; relative to sensor on/off)
 
      mouse  baseline_sd  onset_after_on_s  peak_rel  peak_after_off_s  back_after_off_s  min_rel_8min_after_off
-20260831M2        0.017            52.847     1.134            14.039            60.382                   0.929
+20260831M2        0.017            52.847     1.135            14.039            60.382                   0.928
 20260901M4        0.013            12.844     1.119          -214.230            98.578                   0.966
 20260902M6        0.009            37.172     1.227          -105.395           103.282                   0.969
-20260903M9        0.015            63.232     1.139            23.707            93.358                   0.907
-20260908M1        0.015            14.045     1.190          -154.876            68.924                   0.968
-20260920M1        0.011            35.714     1.103             1.258            44.935                   0.955
+20260908M1        0.016            14.045     1.190          -154.876            68.924                   0.968
+20260920M1        0.011            35.714     1.099             1.258            44.935                   0.960

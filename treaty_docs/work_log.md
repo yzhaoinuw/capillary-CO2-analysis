@@ -10,6 +10,18 @@ Update this log at the end of any substantive work session unless the user expli
 
 ## 2026-12-09
 
+### Applied the imager's answers (claude-opus-5-5, effort low)
+
+- Qinwen Huang (imager) answered 6 of the report's questions, by message via the user. Answers and follow-ups were added to the report rather than written up separately, so its numbers stay in line with `results/`.
+- 0903M9 is now excluded entirely, not just after 1040 s. Qinwen recommended it as the only mouse that woke. Its dip (0.91), the deepest, was the strongest constriction case. Without it, the light-KX undershoot rate is 18% CO2 vs. 14% control, so constriction is still not shown.
+- Vessels over 8 µm at baseline are left out of all tables and figures except `vessel_summary.csv` (12 vessels; Qinwen: not capillaries). The 8 µm cut stays until he gives diameter-group cut-offs.
+- CO2 vs. control is still decided per session (metadata and sensor), not from Qinwen's animal list (M3/M5/M7/M8 = control). The list matches light KX but not deep KX: deep M7 and M8 have real ~10% CO2 sensor plateaus, and M2 is "Only Baseline". The sensor is direct evidence, so the code keeps the session-based label and lists the mismatches (`control_check`). The mismatch is follow-up question 1, because it decides whether 0920M2 is a deep control.
+- Sensor-based CO2 timing kept: Qinwen says sensor and imaging start within 2–3 s, well under a stack (~22 s).
+- Verification:
+  - `python -m pytest -q tests`: 5 passed; `black -l 110 --check capillary_co2.py tests`
+  - `python capillary_co2.py`: summary changes only by the 0903M9 and > 8 µm exclusions and the new mismatch block; report numbers re-checked against it
+  - `~/.local/venvs/treaty/bin/treaty validate .`
+
 ### Repo created from the first data exploration (claude-opus-5-5, effort low)
 
 - Request (Mike G., by email via the user): relative capillary diameter features under CO2, then trends against anesthesia depth and baseline diameter. The user asked for an overview first (n, duration, sampling, CO2 timing, two levels?, post-CO2 constriction?, flags, questions), then for this repo, modelled on `ne-sleep-state-analysis` (same treaty answers, v0.11.1).

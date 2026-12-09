@@ -44,3 +44,21 @@ def test_phase_labels():
         and cc.phase_label(3, 9) == "R_mid"
         and cc.phase_label(3, 17) == "R_late"
     )
+
+
+def test_animal_id_and_control_check():
+    assert cc.animal_id("20260921M7") == "M7" and cc.animal_id("20260831M3") == "M3"
+    mice = pd.DataFrame(
+        dict(
+            mouse=["20260831M3", "20260921M7", "20260920M2", "20260920M1"],
+            file="f",
+            CO2Determination=[
+                "Only Baseline",
+                "CO2 Sensor - Tiff Avg",
+                "Only Baseline",
+                "CO2 Sensor - Tiff Avg",
+            ],
+            nvessels=1,
+        )
+    )
+    assert cc.control_check(mice).mouse.tolist() == ["20260921M7", "20260920M2"]

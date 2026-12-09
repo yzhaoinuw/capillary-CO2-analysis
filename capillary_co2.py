@@ -6,6 +6,8 @@ Each session is 3 imaging runs ("datasets"): 1 = ~5 min baseline, 2 = ~5 min CO2
 VasometricExcel row i is the i-th stack of the session, in order.
 
 What this script does (exploratory, not the final feature extraction):
+- excluded animals are dropped, and vessels wider than MAX_CAPILLARY_UM at baseline are kept in
+  vessel_summary.csv (capillary = False) but left out of every other table and figure;
 - diameter per vessel per stack = Vasometrics `Mean_microns_` (mean over its cross-section lines),
   divided by that vessel's mean over dataset 1 ("relative diameter");
 - CO2 on/off times from the raw sensor log (50 % crossings of the baseline->plateau step);
@@ -35,9 +37,17 @@ FILE_GROUP = {
     "Qh_deep KX_.mat": "deep",
     "Qh_deep KX_with_redose.mat": "deep_redose",
 }
-# Data after these times (s from the first baseline frame) are artifacts and dropped.
-# 20260903M9 woke up (Metadata.WakeUp = 'Yes'): from ~17.5 min the median vessel jumps from ~4 to ~10 um (timing inferred).
-EXCLUDE_FROM_S = {"20260903M9": 1040.0}
+# Sessions dropped from the analysis, with the reason.
+EXCLUDE_MICE = {
+    # Metadata.WakeUp = 'Yes'; from ~17.5 min the median vessel jumps from ~4 to ~10 um. The imager confirmed the
+    # timing and, as the only mouse that woke, recommends excluding it (2026-12-09).
+    "20260903M9": "woke up at ~17.5 min",
+}
+# Wider vessels at baseline are not capillaries (imager, 2026-12-09); they are listed but not analysed.
+MAX_CAPILLARY_UM = 8.0
+# Control animals per the imager (2026-12-09); light- and deep-KX sessions with the same Mx are the same animal.
+# The CO2/control group still comes from each session's metadata and sensor; the summary lists disagreements.
+CONTROL_ANIMALS = {"M3", "M5", "M7", "M8"}
 N_SD = 3  # threshold, in SDs of the vessel's own baseline
 RUN = 3  # consecutive stacks needed for "sustained"
 UNDERSHOOT_FROM_STACK = 5  # recovery stacks before this still carry residual CO2 / dilation
@@ -92,9 +102,22 @@ def build_long(meta, cycles, mice, export_dir):
     D["co2"] = info.CO2Determination.reindex(D.mouse).str.startswith("CO2").to_numpy()
     D["group"] = D.anes + "/" + np.where(D.co2, "CO2", "control")
     D["id"] = D.mouse + "_v" + D.vessel.astype(str)
-    for m, t0 in EXCLUDE_FROM_S.items():
-        D.loc[(D.mouse == m) & (D.t >= t0), "diam"] = np.nan
+    D = D[~D.mouse.isin(list(EXCLUDE_MICE))].reset_index(drop=True)
     return D, pd.DataFrame(dropped)
+
+
+def animal_id(mouse):
+    """The animal within the cohort: '20260921M7' -> 'M7' (same animal as light-KX '20260902M7')."""
+    return mouse[mouse.rindex("M") :]
+
+
+def control_check(mice):
+    """Sessions whose CO2 status (metadata) disagrees with the imager's list of control animals."""
+    m = mice[["mouse", "file", "CO2Determination", "nvessels"]].copy()
+    m["animal"] = m.mouse.map(animal_id)
+    m["control_animal"] = m.animal.isin(CONTROL_ANIMALS)
+    m["co2_session"] = m.CO2Determination.str.startswith("CO2")
+    return m[m.control_animal == m.co2_session].reset_index(drop=True)
 
 
 # ---------------------------------------------------------------- analysis
@@ -186,6 +209,7 @@ def vessel_table(D):
                 group=g.group.iloc[0],
                 depth=g.depth.iloc[0],
                 base_um=g.base_um.iloc[0],
+                capillary=g.base_um.iloc[0] <= MAX_CAPILLARY_UM,
                 base_cv=sd,
                 **{
                     f"rel_{p}": med.get(p, np.nan)
@@ -355,6 +379,8 @@ def plot_co2(cycles, export_dir, fig_dir):
 
 
 def write_summary(path, mice, meta, dropped, D, timing, M, L, V):
+    """V holds every vessel (with the capillary flag); M, L and the group block are capillaries only."""
+
     def block(title, df):
         return f"\n## {title}\n\n{df.to_string(index=False)}\n"
 
@@ -363,13 +389,25 @@ def write_summary(path, mice, meta, dropped, D, timing, M, L, V):
     s.append(f"Vessels dropped (row count != stack count): {len(dropped)}")
     if len(dropped):
         s.append(dropped.to_string(index=False))
-    s.append(f"Excluded after (s): {EXCLUDE_FROM_S}")
+    s.append(f"Excluded mice: {EXCLUDE_MICE}")
+    big = V[~V.capillary]
+    s.append(
+        f"Not capillaries (baseline > {MAX_CAPILLARY_UM:g} um), left out below: {len(big)} of {len(V)} vessels"
+    )
+    s.append(big[["id", "group", "base_um", "dilates"]].round(2).to_string(index=False))
+    s.append(block("Sessions whose CO2 status disagrees with the control-animal list", control_check(mice)))
     s.append(
         f"Thresholds: {N_SD} x baseline SD, sustained = {RUN} consecutive stacks; undershoot from recovery stack {UNDERSHOOT_FROM_STACK}"
     )
     s.append(block("CO2 timing from the sensor (s from first baseline frame)", timing.round(1)))
     s.append(block("Per mouse (medians over vessels; frac = fraction of vessels)", M.round(3)))
-    g = V.groupby("group")[["dilates", "undershoot", "undershoot_10pct"]].mean().round(2).reset_index()
+    g = (
+        V[V.capillary]
+        .groupby("group")[["dilates", "undershoot", "undershoot_10pct"]]
+        .mean()
+        .round(2)
+        .reset_index()
+    )
     s.append(block("Per group (fraction of vessels)", g))
     s.append(block("Median trace latencies, CO2 mice (s; relative to sensor on/off)", L.round(3)))
     path.write_text("\n".join(s))
@@ -390,7 +428,8 @@ def main():
     D = add_relative(D)
     timing = timing_table(cycles, a.export)
     V = vessel_table(D)
-    M = mouse_table(V)
+    D = D[D.base_um <= MAX_CAPILLARY_UM]
+    M = mouse_table(V[V.capillary])
     L = latency_table(D, timing)
 
     V.to_csv(res_dir / "vessel_summary.csv", index=False)

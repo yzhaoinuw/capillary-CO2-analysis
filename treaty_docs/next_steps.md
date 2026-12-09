@@ -6,17 +6,20 @@ Use this checklist alongside `work_log.md`.
 
 Active threads — read these first to know what work is in flight:
 
-- [Data overview and questions for Mike](#data-overview-and-questions-for-mike-claude-opus-5-5-effort-low): the overview is done and the questions are written. Next: the user meets Mike (Zoom) and settles the questions in the report, especially the missing deep-KX vessel data and the feature definitions.
+- [Data overview and questions for Mike](#data-overview-and-questions-for-mike-claude-opus-5-5-effort-low): Qinwen (imager) answered most questions on 2026-12-09, and the analysis now applies his answers. Next: send him the follow-up questions (deep-KX control mismatch first). Settle the anesthesia measure and feature definitions with Mike.
 
 When an agent (or human) creates or significantly updates a thread/plan here, include model + version, effort/thinking mode, and token budget (if known) in parentheses after the thread name or at the end of the status line, using the same compact convention as `work_log.md`.
 
 ## Data overview and questions for Mike (claude-opus-5-5, effort low)
 
-Status: first pass done 2026-12-09. Report: `reports/2026-12-09_data_overview.md`. Not yet sent to Mike.
+Status: first pass done 2026-12-09. Qinwen's answers applied the same day. Report: `reports/2026-12-09_data_overview.md`, with the answers and follow-ups at the end.
 
 Remaining work:
 
-- [ ] Zoom with Mike: go through [Questions for Mike](../reports/2026-12-09_data_overview.md#questions-for-mike). The answers that change the code: the deep-KX/redose vessel data, the control status of 0831M3/0902M7, the animal-ID mapping across sessions, the true run start clock, and the feature definitions.
+- [x] Qinwen answered Q1–3, 5–7 and part of 8. Applied: 0903M9 excluded, vessels > 8 µm out, light-KX controls confirmed, sensor timing kept (±3 s).
+- [ ] Send Qinwen the [follow-up questions](../reports/2026-12-09_data_overview.md#follow-up-questions): the deep-KX control mismatch (M7/M8 got CO2, M2 "Only Baseline"), the redose animal IDs, diameter-group cut-offs, and the projection type.
+- [ ] Waiting on Qinwen: the deep-KX vessel measurements, and which stack is missing in 0901M4 v7–v12.
+- [ ] Zoom with Mike: questions 4 (anesthesia measure) and 9 (feature definitions) are still open.
 - [ ] If he sends new or completed `.mat` files: `export_mat(SRC, OUT)` then `python capillary_co2.py --export OUT --dataset NAME`.
 
 ## Response features (not started)

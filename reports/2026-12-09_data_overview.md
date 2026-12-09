@@ -1,21 +1,21 @@
 # Capillary diameter under CO2: first look at the data
 
-*2026-12-09. Code: [`export_mat.m`](../export_mat.m) then [`capillary_co2.py`](../capillary_co2.py). Results: [`results/`](../results/) and [`figures/`](../figures/), all numbers in [`summary.txt`](../results/summary.txt). Preliminary. Written to get oriented before the first call with Mike.*
+*2026-12-09. Code: [`export_mat.m`](../export_mat.m) then [`capillary_co2.py`](../capillary_co2.py). Results: [`results/`](../results/) and [`figures/`](../figures/), all numbers in [`summary.txt`](../results/summary.txt). Preliminary. Written to get oriented before the first call with Mike. Updated the same day with Qinwen's answers ([below](#answers-from-qinwen-2026-12-09)): 0903M9 and vessels over 8 µm are now left out, and the numbers below reflect that.*
 
 ## Summary
 
-- **What's there:** 3 files, 20 imaging sessions, but **diameter data for only 11 of them** (345 vessels, 15–52 per mouse):
+- **What's there:** 3 files, 20 imaging sessions, but **diameter data for only 11 of them** (345 vessels). After the exclusions, 10 sessions and 282 capillaries (14–51 per mouse) remain:
 
   | | CO2 | Control (no CO2) | Total |
   |---|---|---|---|
-  | **Light KX** | 5 | 4 | 9 |
+  | **Light KX** | 4 (+ 0903M9, excluded) | 4 | 9 |
   | **Deep KX** | 1 | 1 | 2 |
 
   The other 5 deep-KX CO2 sessions, 2 deep-KX controls and both redose sessions have CO2 and physiology logs, but their `Vessel` arrays are empty.
 - **Sampling:** one diameter per vessel per z-stack, **about every 22 s**. Baseline is about 5 min (13 stacks), CO2 about 5 min (13 stacks) and recovery about 10 min (26–28 stacks). Each block is a separate imaging run, with 15–90 s gaps between runs that aren't imaged.
 - **CO2 on/off times are known** from the sensor log (1 Hz, about 10% CO2 at plateau). CO2 rises 16–19 s after the CO2 run starts in most sessions. It goes off 27–65 s after that run ends, which is often after recovery imaging has started. It then washes out in about 40 s.
-- **Baseline and dilation are clearly separate levels.** In CO2 mice the median vessel is 7–16% above baseline at the end of CO2, and the median-over-vessels trace peaks at +10 to +23%. Baseline noise of that median trace is 1–2%. 35–89% of vessels per CO2 mouse show sustained dilation; no control vessel does.
-- **A constriction after CO2 is likely in some mice, but it is small.** In 3 of 6 CO2 mice the median trace dips 5–9% below baseline in the minutes after CO2. Control vessels drift by about the same amount over 20 min, so this needs a time-matched comparison with controls before we call it.
+- **Baseline and dilation are clearly separate levels.** In CO2 mice the median vessel is 7–16% above baseline at the end of CO2, and the median-over-vessels trace peaks at +10 to +23%. Baseline noise of that median trace is 1–2%. 35–88% of capillaries per CO2 mouse show sustained dilation; no control vessel does.
+- **A constriction after CO2 is likely in some mice, but it is small.** In 2 of 5 CO2 mice the median trace dips 4–7% below baseline in the minutes after CO2. Control vessels drift by about the same amount over 20 min, so this needs a time-matched comparison with controls before we call it.
 
 ![Relative diameter traces](../figures/traces_relative_diameter.png)
 
@@ -33,7 +33,7 @@
 - **Per vessel and stack:** Vasometrics `Mean_microns_`, the mean over 5–28 cross-section lines. Median baseline diameter is 4.3 µm, and 90% of vessels fall between 3.1 and 7.2 µm.
 - **Relative diameter:** each value ÷ the vessel's mean over the baseline run. Within a vessel, baseline noise is 3% of its diameter (median), and consecutive stacks jump by 3% (median) to 10% (90th percentile).
 - **The two clocks agree.** The per-stack CO2 values in Mike's tables (`ReadTables.ResultExcel.SensorMean`) are reproduced to within 0.004% by averaging the raw sensor log over each stack's frame times. So the sensor and image times used here are the same ones his pipeline used.
-- **"Control" sessions:** these are the ones with `CO2Determination = "Only Baseline"`. They have no sensor log, their runs are named "5min baseline2" or "control …", and none of their vessels dilate. In two of them, though, the folder names say "5min co2" (see the questions below).
+- **"Control" sessions:** these are the ones with `CO2Determination = "Only Baseline"`. They have no sensor log, their runs are named "5min baseline2" or "control …", and none of their vessels dilate. In two of them the folder names say "5min co2"; Qinwen confirmed these are mislabelled and all four light-KX controls are controls.
 
 ## Results
 
@@ -60,40 +60,39 @@
 
 | Mouse | KX | Vessels | Median at end of CO2 | Sustained dilation | Peak of median trace | Onset after CO2 on | Peak vs. CO2 off |
 |---|---|---|---|---|---|---|---|
-| 20260920M1 | deep | 26 | +7% | 50% | +10% | 36 s | +1 s |
-| 20260831M2 | light | 52 | +9% | 58% | +13% | 53 s | +14 s |
+| 20260920M1 | deep | 23 | +7% | 43% | +10% | 36 s | +1 s |
+| 20260831M2 | light | 51 | +9% | 59% | +13% | 53 s | +14 s |
 | 20260901M4 | light | 17 | +9% | 35% | +12% | 13 s | −214 s |
-| 20260902M6 | light | 27 | +16% | 89% | +23% | 37 s | −105 s |
-| 20260903M9 | light | 45 | +11% | 64% | +14% | 63 s | +24 s |
-| 20260908M1 | light | 29 | +16% | 72% | +19% | 14 s | −155 s |
+| 20260902M6 | light | 25 | +16% | 88% | +23% | 37 s | −105 s |
+| 20260908M1 | light | 27 | +16% | 70% | +19% | 14 s | −155 s |
 
-- **Sustained dilation** means above baseline + 3 SD for 3 stacks in a row during the CO2 run. In controls, 0 of 143 vessels qualify.
+- **Sustained dilation** means above baseline + 3 SD for 3 stacks in a row during the CO2 run. In controls, 0 of 139 capillaries qualify.
 - **Not two clean groups.** Responses form a continuum: a third to a half of the vessels in CO2 mice show no clear dilation, so the features will need a per-vessel noise threshold and a rule for calling a vessel a responder.
-- **Not always a plateau.** In 3 of 6 mice the median is still rising when CO2 goes off, and peaks up to 24 s after. That matters for "time of peak" and "time spent dilated". Five minutes may be too short to reach steady state.
+- **Not always a plateau.** In 2 of 5 mice the median is still rising when CO2 goes off, and peaks up to 14 s after. That matters for "time of peak" and "time spent dilated". Five minutes may be too short to reach steady state.
 - **Back near baseline** (median within 3 SD of baseline) 45–103 s after CO2 off.
 
 ### Constriction after CO2
 
-- **Dip in the median trace** 2–8 min after CO2 off: lowest at 0.91 (0903M9), 0.93 (0831M2) and 0.955 (0920M1). In 0920M1 the dip lasts until the end of the recording. The other three CO2 mice stay at about 0.97 or above.
+- **Dip in the median trace** 2–8 min after CO2 off: lowest at 0.93 (0831M2) and 0.96 (0920M1). In 0920M1 the median stays slightly low (0.97–0.99) until the end of the recording. The other three CO2 mice stay at about 0.97 or above.
 - **Vessels with a sustained undershoot** (below baseline − 3 SD for 3 stacks, from the 5th recovery stack on):
 
   | Group | Vessels with undershoot |
   |---|---|
-  | Light KX, CO2 | 24% |
-  | Light KX, control | 13% |
-  | Deep KX, CO2 (1 mouse) | 19% |
+  | Light KX, CO2 | 18% |
+  | Light KX, control | 14% |
+  | Deep KX, CO2 (1 mouse) | 13% |
   | Deep KX, control (1 mouse) | 0% |
 
-  Vessels that dilated dip more often than those that didn't (29% vs. 12%).
+  Capillaries that dilated dip more often than those that didn't (24% vs. 7%). In light KX, CO2 and control rates are now about the same, so the undershoot is not yet distinguishable from drift.
 - **Control drift:** control vessels drift ±5% over 20 min. 0920M2 and 0901M5 drift upward, and 0831M3 drifts downward late in the recording. That is the same size as the dip. A claim of constriction needs CO2 mice compared with controls at the same time points, preferably by mixed model with vessels nested in mice.
-- **0903M9's dip comes just before it woke up**, so it may be arousal rather than an effect of CO2.
+- **0903M9 had the deepest dip (0.91), but it came just before the mouse woke up.** It may be arousal rather than an effect of CO2. The mouse is now excluded.
 
 ## Data issues
 
-- **20260903M9 woke up** (`WakeUp = "Yes"`). Between 1026 s and 1050 s (about 17.5 min) the median vessel jumps from 4.1 to about 10 µm and individual readings scatter (0.5–15 µm). We assume this is when it woke; the metadata does not give a time. Dropped from 1040 s on.
+- **20260903M9 woke up** (`WakeUp = "Yes"`). Between 1026 s and 1050 s (about 17.5 min) the median vessel jumps from 4.1 to about 10 µm and individual readings scatter (0.5–15 µm). The metadata gives no time, but Qinwen confirmed this is when it started to wake. As the only mouse that woke, the whole session is now excluded.
 - **20260901M4:** 6 vessels (v7–v12) have 51 rows for 52 stacks. Which stack is missing is unknown, so these vessels are left out.
-- **14 vessels have a baseline diameter over 8 µm,** up to 27 µm (0901M5 v4; 0920M1 v19/v22 about 14–15 µm). These are probably not capillaries.
-- **Artery/vein flags** are filled in only for 20260908M1 (6 artery, 18 vein, 6 unknown; one vessel carries two flags). Everything else is "unknown".
+- **14 vessels have a baseline diameter over 8 µm,** up to 27 µm (0901M5 v4; 0920M1 v19/v22 about 14–15 µm). Qinwen confirmed they are not capillaries. They are listed in `summary.txt` but left out of every other table and figure.
+- **Artery/vein flags** are filled in only for 20260908M1 (6 artery, 18 vein, 6 unknown; one vessel carries two flags). Everything else is "unknown", which means the capillary order was not determined.
 - **Anesthesia label:** 20260920M4 sits in the deep-KX file but its metadata says "Light KX".
 - **`TotalAnesthesia` is not a measurement.** It is exactly body weight × 0.01 (a dose volume), plus the redose, so it is not a measure of depth. Heart rate and breathing rate are stored for every stack and could be. Breathing rate also rises with CO2 (about 179 → 210 breaths/min in 0920M1).
 - **Session order:** birth and surgery dates suggest the light-, deep- and redose-KX sessions may be the same cohort imaged in that order (sessions 1, 2, 3). If so, anesthesia depth is tied up with imaging order and time since window surgery.
@@ -110,6 +109,26 @@
 7. Is 0903M9 usable up to the point it woke up? Which stack is missing for 0901M4 v7–v12?
 8. Should vessels over about 8 µm be excluded? What do the artery/vein flags in 0908M1 mean? Are those capillaries on the arterial or venous side?
 9. How should dilation onset and recovery be defined (a threshold relative to baseline noise)? Should constriction be judged against the controls at matching time points?
+
+## Answers from Qinwen (2026-12-09)
+
+Qinwen answered questions 1, 2, 3, 5, 6, 7 and part of 8. Questions 4 and 9 (anesthesia measure, feature definitions) are still open for Mike.
+
+- **Deep-KX vessel data (Q1):** not finished; Qinwen will send them when they are measured.
+- **Controls (Q2):** M3, M5, M7 and M8 are the control animals; the others got CO2. The "5min co2" folder names are just mislabelled. This confirms all four light-KX controls.
+- **Same animals (Q3):** yes. The mouse number in deep KX is the same animal as in light KX (0920M1 = 0908M1, 0921M7 = 0902M7, and so on). This allows within-animal light-vs-deep comparisons. The redose sessions were not covered.
+- **CO2 timing (Q5):** the sensor clock is not synced to the microscope, but sensor recording and imaging start together within 2–3 s. The ~17 s delay and the 30–60 s washout come from the gas set-up. So the sensor-based CO2 times stand, with ±3 s uncertainty (a stack is ~22 s).
+- **Depth bands (Q6):** each band is z-projected and the projection is measured. Bands are wider where a capillary runs over a larger depth.
+- **Large vessels (Q8):** vessels with larger baseline diameters are not capillaries. Capillaries can be grouped by baseline diameter. "Unknown" type means the capillary order is unknown.
+- **0903M9 (Q7):** ~17.5 min is when it started to wake. Qinwen suggests excluding the animal, since it is the only one that woke. **Done.**
+- **0901M4 v7–v12 (Q7):** measured by another student; Qinwen will check which stack is missing.
+
+### Follow-up questions
+
+1. **Control animals in the deep-KX session don't match.** In the deep-KX file, M7 and M8 (control animals) have CO2 sensor traces with a ~10% CO2 plateau, and M2 (a CO2 animal) is marked "Only Baseline" with no sensor log. Were the roles swapped in the deep-KX session, or is the metadata wrong? This decides whether 0920M2, currently the only deep-KX control with vessel data, is a control.
+2. **Redose sessions:** are 0930M4 and 0930M6 the same animals as M4 and M6?
+3. **Diameter groups:** which cut-offs should we use to group capillaries by baseline diameter? We currently treat 8 µm as the upper limit for a capillary.
+4. **Projection type:** max-intensity or another projection?
 
 ## Next steps
 

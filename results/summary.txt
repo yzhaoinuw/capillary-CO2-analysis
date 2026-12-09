@@ -1,0 +1,66 @@
+# capillary_co2.py summary (relative diameter = diameter / vessel's dataset-1 mean)
+
+Sessions: 20; with vessel data: 11; vessels: 345
+Vessels dropped (row count != stack count): 6
+     mouse  vessel  rows  stacks
+20260901M4       7    51      52
+20260901M4       8    51      52
+20260901M4       9    51      52
+20260901M4      10    51      52
+20260901M4      11    51      52
+20260901M4      12    51      52
+Excluded after (s): {'20260903M9': 1040.0}
+Thresholds: 3 x baseline SD, sustained = 3 consecutive stacks; undershoot from recovery stack 5
+
+## CO2 timing from the sensor (s from first baseline frame)
+
+     mouse                       file  base_pct  plateau_pct  co2_on_s  co2_off_s  washout_s  ds2_start_s  ds2_end_s  ds3_start_s  on_after_ds2_start_s  off_after_ds2_end_s  off_after_ds3_start_s
+20260920M1            Qh_deep KX_.mat       0.0         10.8     313.6      616.6       40.0        295.8      577.4        608.0                  17.8                 39.2                    8.6
+20260920M4            Qh_deep KX_.mat       0.0         11.3     332.6      652.6       43.0        314.1      611.7        633.8                  18.5                 40.8                   18.7
+20260921M6            Qh_deep KX_.mat       0.0          9.7     347.6      737.6       40.0        377.0      677.1        719.9                 -29.4                 60.5                   17.6
+20260921M7            Qh_deep KX_.mat       0.0         10.2     331.8      649.8       40.0        314.0      613.7        637.3                  17.8                 36.1                   12.5
+20260921M8            Qh_deep KX_.mat       0.0         10.9     347.5      667.5       40.0        329.7      629.3        668.9                  17.9                 38.2                   -1.4
+20260921M9            Qh_deep KX_.mat       0.0         10.9     332.6      654.6       41.0        315.1      614.0        648.0                  17.5                 40.6                    6.6
+20260930M4 Qh_deep KX_with_redose.mat       0.0          6.8     339.6      681.6       34.0        323.8      622.6        684.0                  15.8                 58.9                   -2.5
+20260930M6 Qh_deep KX_with_redose.mat       0.0         13.4     329.7      645.7       40.0        312.0      611.2        639.1                  17.6                 34.4                    6.6
+20260908M1           Qh_light KX_.mat       0.0          9.8     348.6      648.6       41.0        331.0      613.0        641.8                  17.6                 35.6                    6.8
+20260902M6           Qh_light KX_.mat       0.0         10.3     321.6      638.6       35.0        305.0      586.7        622.8                  16.5                 51.9                   15.8
+20260903M9           Qh_light KX_.mat       0.0          9.8     333.8      642.8       33.0        317.2      616.0        656.0                  16.6                 26.8                  -13.2
+20260831M2           Qh_light KX_.mat       0.0         10.4     395.6      707.6       35.0        368.3      667.5        711.1                  27.3                 40.1                   -3.5
+20260901M4           Qh_light KX_.mat       0.0          9.5     339.5      682.5       36.0        318.7      617.8        654.8                  20.8                 64.7                   27.8
+
+
+## Per mouse (medians over vessels; frac = fraction of vessels)
+
+        group      mouse  n_vessels  base_um_median  base_cv_median  rel_C_early  rel_C_late  rel_R_early  rel_R_mid  rel_R_late  frac_dilates  frac_undershoot  frac_undershoot_10pct
+     deep/CO2 20260920M1         26           4.014           0.028        1.014       1.067        0.995      0.962       0.973         0.500            0.192                  0.115
+ deep/control 20260920M2         23           4.131           0.048        1.016       1.000        1.002      1.019       1.035         0.000            0.000                  0.000
+    light/CO2 20260831M2         52           4.234           0.030        1.032       1.090        1.002      0.951       0.980         0.577            0.231                  0.096
+    light/CO2 20260901M4         17           3.858           0.037        1.061       1.092        1.052      1.029       1.009         0.353            0.059                  0.000
+    light/CO2 20260902M6         27           4.725           0.029        1.062       1.161        1.057      0.995       0.978         0.889            0.222                  0.185
+    light/CO2 20260903M9         45           4.446           0.030        1.040       1.111        1.020      0.930       0.931         0.644            0.378                  0.289
+    light/CO2 20260908M1         29           4.394           0.034        1.085       1.160        1.032      1.002       1.027         0.724            0.138                  0.069
+light/control 20260831M3         29           4.482           0.056        0.991       0.988        0.989      0.985       0.955         0.000            0.000                  0.207
+light/control 20260901M5         15           3.747           0.036        0.994       0.974        0.997      1.014       1.035         0.000            0.000                  0.000
+light/control 20260902M7         36           4.135           0.020        0.998       0.989        0.987      0.981       0.969         0.000            0.194                  0.000
+light/control 20260903M8         40           4.157           0.018        0.990       0.982        0.979      0.976       0.986         0.000            0.225                  0.000
+
+
+## Per group (fraction of vessels)
+
+        group  dilates  undershoot  undershoot_10pct
+     deep/CO2     0.50        0.19              0.12
+ deep/control     0.00        0.00              0.00
+    light/CO2     0.65        0.24              0.15
+light/control     0.00        0.13              0.05
+
+
+## Median trace latencies, CO2 mice (s; relative to sensor on/off)
+
+     mouse  baseline_sd  onset_after_on_s  peak_rel  peak_after_off_s  back_after_off_s  min_rel_8min_after_off
+20260831M2        0.017            52.847     1.134            14.039            60.382                   0.929
+20260901M4        0.013            12.844     1.119          -214.230            98.578                   0.966
+20260902M6        0.009            37.172     1.227          -105.395           103.282                   0.969
+20260903M9        0.015            63.232     1.139            23.707            93.358                   0.907
+20260908M1        0.015            14.045     1.190          -154.876            68.924                   0.968
+20260920M1        0.011            35.714     1.103             1.258            44.935                   0.955

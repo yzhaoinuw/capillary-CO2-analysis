@@ -1,0 +1,132 @@
+# Project Overview
+
+This document orients a new agent (or human collaborator) to the codebase. It's the single most valuable artifact for getting useful work done quickly. Keep it current — when the active code path changes, update the relevant sections here.
+
+## What This Repo Is
+
+Analysis of 2-photon capillary diameter time series under inhaled CO2, for Mike G. (collaborator), started December 2026. Mice under light or deep ketamine/xylazine breathe ~10% CO2 for 5 min between a 5-min baseline and a 10-min recovery. Diameters were measured per z-stack with the Vasometrics plugin in FIJI and collated by Mike into MATLAB `ImagerStruct` files.
+
+Two steps: [`export_mat.m`](export_mat.m) (MATLAB) flattens the `.mat` files into CSVs in `data/export/`. [`capillary_co2.py`](capillary_co2.py) (Python 3.11: numpy, pandas, matplotlib) computes relative diameter, CO2 timing from the sensor, per-vessel and per-mouse summaries, and the figures. The current stage is a data overview. The per-vessel response features Mike asked for come next, once definitions are agreed with him.
+
+## Active Runtime Path
+
+Describe the path from "user invokes the app" to "result". List each layer briefly with a pointer to the relevant file.
+
+### 1. Entrypoint
+
+[`export_mat.m`](export_mat.m), `export_mat(SRC, OUT)`
+
+- Loads every `.mat` in SRC and writes `_mice.csv`, `_meta.csv`, `_cycles.csv`, one CSV per vessel and one raw CO2 log per session to OUT (default `data/export/`). See [User Data Expectations](#user-data-expectations).
+- Run only when the source data change.
+
+### 2. Main module
+
+[`capillary_co2.py`](capillary_co2.py), `main()`; options `--export DIR` and `--dataset NAME` (writes to `results/NAME/` and `figures/NAME/`).
+
+- `build_long`: one row per vessel × stack with time, run (dataset) and stack number. Drops vessels whose row count doesn't match the stack count, and blanks `EXCLUDE_FROM_S`.
+- `add_relative`: diameter ÷ the vessel's baseline mean; phase labels (`B`, `C_early`/`C_late` = CO2 stacks 1–4 / 5+, `R_early`/`R_mid`/`R_late` = recovery stacks 1–8 / 9–16 / 17+).
+- `co2_timing` / `timing_table`: CO2 on/off from the sensor log (halfway crossings), washout time.
+- `vessel_table`, `mouse_table`, `latency_table`: per-vessel phase medians and dilation/undershoot flags (3 baseline SDs, 3 consecutive stacks); per-mouse medians and fractions; onset/peak/recovery times of each CO2 mouse's median trace.
+- `plot_heatmaps`, `plot_traces`, `plot_co2`: the three figures (PNG + PDF).
+
+### 3. Outputs
+
+- `results/summary.txt`: every number in one text file. `vessel_summary.csv`, `mouse_summary.csv`, `co2_timing.csv` and `response_latencies.csv` hold the tables.
+- `figures/heatmaps_relative_diameter`, `traces_relative_diameter`, `co2_sensor` (`.png`, `.pdf`).
+- `reports/`: dated write-ups, written by hand from `results/` and `figures/`.
+
+## Repo Structure Map
+
+```text
+capillary-CO2-analysis/
+|- AGENTS.md
+|- CLAUDE.md                 # pointer to AGENTS.md
+|- project_overview.md
+|- README.md
+|- export_mat.m              # .mat -> CSV (MATLAB)
+|- capillary_co2.py          # the analysis
+|- tests/test_capillary_co2.py
+|- data/export/              # CSV export (git-ignored, regenerate)
+|- results/                  # tables + summary.txt (tracked)
+|- figures/                  # PNG/PDF (tracked)
+|- reports/                  # dated write-ups (Markdown)
+|- treaty_docs/
+|  |- treaty_conventions.md
+|  |- next_steps.md
+|  |- work_log.md
+|  |- work_log_archive/
+|- .copier-answers.yml       # treaty template pin
+```
+
+## What Looks Active vs. Legacy
+
+This section and the next are the two maps that keep an agent from editing the wrong file. Use whichever fits this repo — most benefit from both.
+
+Many repos accumulate parallel implementations during refactors; without an explicit map, an agent will frequently edit the superseded copy.
+
+### Active / relevant now
+
+- [`export_mat.m`](export_mat.m)
+- [`capillary_co2.py`](capillary_co2.py)
+- [`tests/test_capillary_co2.py`](tests/test_capillary_co2.py)
+
+### Likely older or secondary
+
+- None yet.
+
+## Authored vs. Derived
+
+The other axis: which files are written by hand, and which are regenerated from something else. Editing a derived file is worse than editing a legacy one — the change looks like it worked, then silently disappears the next time the generator runs.
+
+Applies to any repo with codegen, migrations, lockfiles, compiled assets, extracted state, or build output.
+
+### Authored — hand-edit these
+
+- [`export_mat.m`](export_mat.m): generates `data/export/`.
+- [`capillary_co2.py`](capillary_co2.py): generates `results/` and `figures/`.
+- [`reports/`](reports/): hand-written; quote numbers from `results/`.
+
+### Derived — never hand-edit; regenerate instead
+
+- `data/export/`: regenerate with `matlab -batch "export_mat"`. The source of truth is Mike's `.mat` files.
+- [`results/`](results/) and [`figures/`](figures/): regenerate with `python capillary_co2.py`.
+- [`.copier-answers.yml`](.copier-answers.yml): written by `treaty init` / `treaty update`.
+
+## Tests And Fixtures
+
+- [`tests/`](tests/): fast unit tests on synthetic inputs (run detection, CO2 on/off from a step, baseline normalisation, phase labels). They don't read real data.
+- No fixtures. The real data live outside the repo (below).
+
+## User Data Expectations
+
+If the application consumes external data, document the expected schema here.
+
+Source (read-only, Mike's): `/gpfs/fs3/archive/dkell12_lab/BrainFlowZZZ/Mike_G/Capillary Diameter CO2/` holds `Qh_light KX_.mat`, `Qh_deep KX_.mat` and `Qh_deep KX_with_redose.mat` (MATLAB v5). Each has one `ImagerStruct` with `NameOfImager`, `SessionName`, `Description` (empty), `Analysis` (empty) and `Mouse(ii)`, one entry per imaging session:
+
+- `Name` (`yyyymmddMn`; the same `Mn` on different dates may or may not be the same animal), `Path` (original Windows paths).
+- `Metadata`: Sex, Genotype, Weight, Dura, DateOfBirth, DateOfSurgery, ImageSession, TotalAnesthesia (= weight × 0.01), WakeUp, RecordingTime, CO2Determination (`CO2 Sensor - Tiff Avg` or `Only Baseline`), DateOfImaging, AnesthesiaClassification.
+- `Vessel(kk)`: `VasometricExcel` (table: `Var1`, `Frame`, `Mean_microns_`, `SD`, `Line1..LineN`; one row per z-stack), `Depth` (bottom of the 30-µm ROI band), `Artery`/`Vein`/`UnknownVesselDetermination` flags with orders, `Path` (ROI CSV). Empty for 9 of 20 sessions.
+- `ReadTables.ResultExcel`: Dataset, Cycle, HR, RESP, SensorMean, SensorMax per stack.
+- `ReadTables.Matlab`: `TiffDataset(k)` per run (folder name, `XML.timing.clockTime` per frame, `stackNumber`, scan/optics/imaging settings), `SensorDataset_CO2` (`TimeDateTime`, `CO2Signal` raw, ÷1000 = %; absent in `Only Baseline` sessions), `SensorToTiff` (CO2 per frame/stack), `result` (HR, RESP, sensor per stack), physiology settings.
+
+Exported CSV columns are documented at the top of [`export_mat.m`](export_mat.m).
+
+## Practical Mental Model
+
+If you only want to understand the current product, read files in this order:
+
+1. [`README.md`](README.md)
+2. [`reports/2026-12-09_data_overview.md`](reports/2026-12-09_data_overview.md): what the data look like and the open questions
+3. [`results/summary.txt`](results/summary.txt): the current numbers
+4. [`capillary_co2.py`](capillary_co2.py): top docstring, then `main`
+5. [`treaty_docs/next_steps.md`](treaty_docs/next_steps.md)
+
+## Questions Worth Clarifying Later
+
+Not blockers, just places where intent would help future agents:
+
+- The full list for Mike is in the [report](reports/2026-12-09_data_overview.md#questions-for-mike). Those that change the code:
+- Which mice are the same animal across light/deep/redose sessions (repeated-measures design?).
+- Whether the "Only Baseline" sessions 0831M3 and 0902M7 really had no CO2.
+- Frame clock vs. `TiffDataset.startTime` (~20 s apart) as the true run start.
+- Feature definitions (onset, peak, time dilated, recovery, constriction) and whether large (> 8 µm) vessels are excluded.

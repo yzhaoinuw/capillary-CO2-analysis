@@ -1,0 +1,122 @@
+# Guidelines and Tips for Agents
+
+This file is the first thing any agent (Claude, Codex, or other) should read when joining a session on this repo. It defines the runtime, the common tasks, the conventions, and the project-specific reminders.
+
+**Keep this file lean — aim for under 150 lines.** It is a quick-reference map, not a manual: when a topic needs more than a few tight lines, put the detail in the doc it points to and link there instead of growing this file. Generic treaty mechanics already live in [`treaty_docs/treaty_conventions.md`](treaty_docs/treaty_conventions.md); keep this file for the answers specific to *this* project.
+
+## Startup Rule
+
+At the beginning of a new chat or agent session for this project, read this file first and do not automatically read every markdown file in the repository. Use the [Documentation](#documentation) map below to decide which other files are relevant to the current task.
+
+## Runtime Environment
+
+When running code, tests, or the application for this repository, use:
+
+- **Python:** the conda env `glucose_ne_spectra` (Python 3.11: numpy, scipy, pandas, matplotlib, pytest, black), shared with the sibling `GlucoseProjectFiberNE` and `ne-sleep-state-analysis` repos. Or call `~/.conda/envs/glucose_ne_spectra/bin/python` directly. Don't use the cluster's base Python (no numpy).
+- **MATLAB:** `module load matlab/r2024b`, only for `export_mat.m`. The source `.mat` files hold MATLAB `table` objects that scipy can't read. `matlab -batch` takes a script or function name; multi-line inline code fails.
+- **Git:** RHEL 9 nodes have no system git; `module load git/2.50.1`.
+- **Treaty CLI:** its own venv, `~/.local/venvs/treaty/bin/treaty`.
+- The data are small (3 files, ~10 MB). The export takes ~1 min and the analysis seconds, on the login node; no SLURM needed.
+
+Typical startup:
+
+```
+module load git/2.50.1
+module load miniforge3/25.11.0-1 && conda activate glucose_ne_spectra
+```
+
+After activation, use that environment for commands such as the verification command below, the app launch, import checks, and one-off scripts.
+
+## Common Tasks
+
+Short recipes for the things you'll usually do in a session.
+
+Export the `.mat` files to CSV (only when the source data change; writes `data/export/`, git-ignored), then make the tables and figures (writes `results/` and `figures/`):
+
+```
+module load matlab/r2024b && matlab -batch "export_mat"
+python capillary_co2.py
+python capillary_co2.py --export <dir> --dataset <name>     # another data drop
+```
+
+Verify the repo is in good shape — the CI-equivalent check:
+
+```
+~/.local/venvs/treaty/bin/treaty validate .
+```
+
+Run the fuller / slower checks, if this repo has a longer pass:
+
+```
+python -m pytest -q tests
+```
+
+Pre-flight checklist before committing:
+
+- Formatter is clean: `black -l 110 --check capillary_co2.py tests`
+- Verification is green (matches the CI check job): `~/.local/venvs/treaty/bin/treaty validate .`
+- `git status` shows no data staged: no `.mat`, nothing under `data/` (see `.gitignore`). `results/` (CSV/TXT), `figures/` (PNG/PDF) and `reports/` are tracked on purpose.
+- A new `treaty_docs/work_log.md` entry records the decisions made and the verification commands actually run — see [When To Update Treaty Docs](#when-to-update-treaty-docs).
+
+If the change touches `capillary_co2.py`, run the tests and rerun it, and check that `results/summary.txt` changes only where you meant it to.
+
+## When To Update Treaty Docs
+
+At the end of any substantive work session, prepend an entry to `treaty_docs/work_log.md` and bring `treaty_docs/next_steps.md` in line with it — unless the user asks you not to document it, says it is off the book, or the exchange was clearly trivial.
+
+The rule that decides what goes in: **the work log records decisions about the project, not the content of the work produced.** The work itself is already in version control; the reasoning behind it is not. See [Work Log Discipline](treaty_docs/treaty_conventions.md#work-log-discipline) for what counts as substantive, what to skip, and how an entry is structured.
+
+## Branch Handoff Discipline
+
+Before switching away from an experimental or feature branch, fully resolve the work on that branch: confirm it holds all intended changes, that they are committed, and whether the user expects them merged, pushed, or intentionally parked.
+
+Do not switch to the integration branch (`main`) or start new work elsewhere while important experimental-branch changes are only local, unmerged, or unverified. Pre-switch checks and the recovery procedure: [Branch Handoff](treaty_docs/treaty_conventions.md#branch-handoff).
+
+## Updating The Treaty
+
+Pulling upstream treaty refinements into this project is a maintainer's call — only do it when asked, and note it is distinct from updating `treaty_docs/work_log.md` / `treaty_docs/next_steps.md` content (above).
+
+`treaty diff` shows this project's section-level drift from the template version it is pinned to; `treaty update --dry-run` previews the merge; `treaty update` applies it as a three-way merge and can leave conflict markers to resolve. Procedure: [Updating The Treaty](treaty_docs/treaty_conventions.md#updating-the-treaty).
+
+## Documentation
+
+Read these documents only as needed. The map below names each file and when it's worth opening.
+
+- `treaty_docs/treaty_conventions.md` — the generic treaty mechanics: work-log criteria and structure, dated-entry and rotation rules, branch handoff, and how `treaty update` behaves. Maintained upstream — prefer not to edit it.
+- `treaty_docs/work_log.md` and `treaty_docs/work_log_archive/` — recent implementation history, decisions, experiment outcomes, and verification breadcrumbs. Default to reading the two most recent dated entries; find anchors with `rg -n '^## [0-9]{4}-[0-9]{2}-[0-9]{2}' treaty_docs/work_log.md`.
+- `treaty_docs/next_steps.md` — unfinished work from previous sessions. The "Currently Hot" pointer at the top names the active threads; read it first.
+- `project_overview.md` — codebase structure, for onboarding or when a task touches an unfamiliar area. "What Looks Active vs. Legacy" and "Authored vs. Derived" are the two maps to check before editing anything.
+- `README.md` — user-facing setup, packaging, usage, and input-file expectations.
+- `CONTRIBUTING.md` (if present) — collaboration workflow, branch/test expectations, documentation conventions.
+
+The same anchor-grep pattern works for any structured Markdown doc in the repo — `grep -n '^## ' <file>` for the section map, then a targeted slice read rather than loading the whole file.
+
+## Commit Message Guidelines
+
+- A short title line.
+- A short body with flat bullet points when a commit bundles several user-requested changes.
+- Bullets describe high-level added or changed behavior, not implementation details. For feature commits, mention only the user-facing behavior.
+- Do not mention tests, docs, project memory updates, or behind-the-scenes implementation in a feature commit message unless that internal work is itself the commit's main purpose.
+
+## Git Ownership Note
+
+If Git reports a "detected dubious ownership" warning for this repo, mark the repository as safe rather than changing OS-level ownership:
+
+```
+git config --global --add safe.directory <absolute path to this repo>
+```
+
+Use forward slashes on Windows (`C:/path/to/repo`); quote the path on macOS / Linux (`"$HOME/path/to/repo"`).
+
+## Project-Specific Reminders
+
+Add domain-specific gotchas here. These are the things that aren't obvious from reading the code and that an agent would otherwise have to learn the hard way. This section, plus Runtime Environment and Common Tasks above, is where your project's own conventions belong — adding sections here always merges cleanly on `treaty update`.
+
+- **Purpose:** analysis for Mike G. (collaborator; imaging by Qinwen Huang). He wants per-vessel CO2 response features relative to baseline: diameter over time, dilation onset, time and size of the peak, time dilated, time to recover, and post-CO2 constriction. Then he wants trends against anesthesia depth and baseline diameter. Write anything meant for him in plain terms. The first write-up is [`reports/2026-12-09_data_overview.md`](reports/2026-12-09_data_overview.md), and its open questions are what to settle with him.
+- **Source data are Mike's and unpublished.** Read them in place (`BrainFlowZZZ/Mike_G/Capillary Diameter CO2/`), never modify them, and never copy `.mat` files or `data/export/` into git. The remote (`origin`, GitHub) is public: push code, `results/`, `figures/` and `reports/` only, never data.
+- **A row is a z-stack, not a frame.** `VasometricExcel` row i = the i-th stack of the session (about one every 22 s), across the three runs (dataset 1 baseline, 2 CO2 or a 2nd baseline, 3 recovery). Times come from `_cycles.csv` (frame clock, s from the first baseline frame). A vessel with a different row count can't be timed and is dropped (6 in 20260901M4).
+- **Use the sensor for CO2 times, not the run boundaries.** CO2 rises ~17 s into the CO2 run and goes off 27–65 s after it ends, often after recovery imaging has started. Raw sensor ÷ 1000 = %. The frame clock reproduces Mike's per-stack `SensorMean` to 0.004%. `TiffDataset.startTime` sits ~20 s later and is not used (open question for Mike).
+- **Controls:** `CO2Determination = "Only Baseline"` sessions have no sensor and are treated as no-CO2 controls (none dilate). Unconfirmed for 0831M3 and 0902M7, whose folders say "5min co2".
+- **Artifacts:** 20260903M9 woke up; its stacks after 1040 s are dropped (`EXCLUDE_FROM_S`). Vessels over 8 µm at baseline (14, up to 27 µm) are probably not capillaries but are kept for now.
+- **Stats unit:** vessels are nested in mice. Never treat vessels or stacks as independent mice. Post-CO2 constriction is about as large as control drift (±5%), so judge it against controls at matched time points.
+- **Anesthesia:** the file decides the group (`FILE_GROUP`). `Metadata.AnesthesiaClassification` disagrees for 20260920M4. `TotalAnesthesia` = weight × 0.01 is a dose, not a depth measure. Per-stack HR/RESP are in `_cycles.csv`.

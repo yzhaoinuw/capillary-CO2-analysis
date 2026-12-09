@@ -1,0 +1,43 @@
+# Capillary diameter under inhaled CO2
+
+Analysis of 2-photon capillary diameter measurements (Vasometrics plugin, FIJI) in mice that breathe ~10% CO2 for 5 min and then recover. Data from Mike G. (collaborator; imaging by Qinwen Huang), December 2026.
+
+The goal is per-vessel response measures relative to baseline: diameter over time, dilation onset, time and size of the peak, time spent dilated, time to recover, and any constriction after CO2. Mike then wants to relate these to anesthesia depth (light vs. deep ketamine/xylazine, KX) and baseline diameter.
+
+## Current state: data overview (2026-12-09)
+
+- 20 imaging sessions in 3 files. **11 have diameter data** (345 vessels): light KX 5 CO2 + 4 control sessions, deep KX 1 CO2 + 1 control. The other deep KX and redose sessions have CO2 and physiology logs but no vessel measurements yet.
+- One diameter per vessel about every 22 s (one z-stack): ~5 min baseline, ~5 min CO2, ~10 min recovery.
+- CO2 on/off times come from the sensor log. CO2 dilates 35–89% of vessels per mouse (median +7 to +16% at the end of CO2). No control vessel dilates. A small dip below baseline after CO2 is likely in some mice but is about as large as the drift in controls.
+
+Write-up and open questions for Mike: [`reports/2026-12-09_data_overview.md`](reports/2026-12-09_data_overview.md). All numbers: [`results/summary.txt`](results/summary.txt).
+
+| Figure | Files |
+|---|---|
+| Relative diameter, every vessel, per mouse | `figures/heatmaps_relative_diameter.{png,pdf}` |
+| Relative diameter traces and per-mouse median | `figures/traces_relative_diameter.{png,pdf}` |
+| CO2 sensor traces with the imaging runs shaded | `figures/co2_sensor.{png,pdf}` |
+
+## Run
+
+Two steps: MATLAB reads the `.mat` files (they hold MATLAB tables, which Python can't read) and writes CSVs to `data/export/`; Python does the rest.
+
+```
+module load matlab/r2024b && matlab -batch "export_mat"     # -> data/export/ (git-ignored)
+module load miniforge3/25.11.0-1 && conda activate glucose_ne_spectra
+python capillary_co2.py                                      # -> results/ + figures/
+python -m pytest -q tests
+```
+
+`export_mat(SRC, OUT)` and `python capillary_co2.py --export DIR --dataset NAME` handle another data drop.
+
+## Input
+
+`/gpfs/fs3/archive/dkell12_lab/BrainFlowZZZ/Mike_G/Capillary Diameter CO2/*.mat`, each with one `ImagerStruct`. Diameters are in `ImagerStruct.Mouse(ii).Vessel(kk).VasometricExcel`: one row per z-stack, one `Line<##>` column per cross-section, plus `Mean_microns_`. Timing, physiology and the CO2 sensor log are in `Mouse(ii).ReadTables.Matlab`. Details: [`project_overview.md`](project_overview.md#user-data-expectations). The data stay outside this repo.
+
+## Method in brief
+
+- Relative diameter = each stack's `Mean_microns_` ÷ that vessel's mean over the baseline run.
+- CO2 on/off = where the sensor crosses halfway between baseline and plateau.
+- "Dilates" = above baseline + 3 SD (the vessel's own baseline SD) for 3 stacks in a row during the CO2 run. "Undershoot" = below baseline − 3 SD for 3 stacks in a row, from the 5th recovery stack on.
+- Exclusions: 6 vessels in 20260901M4 have one row fewer than there are stacks, so they can't be timed. 20260903M9 woke up, and its stacks after 1040 s are dropped.

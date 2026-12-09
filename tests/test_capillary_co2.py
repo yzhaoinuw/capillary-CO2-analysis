@@ -1,0 +1,46 @@
+"""Fast checks on synthetic inputs; they do not read the real data."""
+
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import capillary_co2 as cc  # noqa: E402
+
+
+def test_sustained_needs_consecutive_run():
+    assert cc.sustained([1, 1, 1], k=3)
+    assert not cc.sustained([1, 1, 0, 1, 1, 0, 1, 1], k=3)
+    assert cc.sustained([0, 1, 0, 1, 1, 1, 0], k=3)
+
+
+def test_co2_timing_finds_half_crossings():
+    t = np.arange(0, 1200.0)
+    c = np.full_like(t, 0.04)
+    c[(t >= 320) & (t < 640)] = 10.0  # step on at 320 s, off at 640 s
+    r = cc.co2_timing(t, c, ds1_end=290, ds2_start=300, ds2_end=600)
+    assert r["co2_on_s"] == 320 and r["co2_off_s"] == 639
+    assert abs(r["plateau_pct"] - 10) < 1e-9 and r["washout_s"] == 1
+
+
+def test_relative_diameter_is_one_over_baseline():
+    rows = []
+    for ds, n in ((1, 13), (2, 13), (3, 26)):
+        for s in range(1, n + 1):
+            rows.append(dict(id="m_v1", dataset=ds, stack=s, diam=4.0 if ds != 2 else 4.8))
+    D = cc.add_relative(pd.DataFrame(rows))
+    assert np.allclose(D[D.dataset == 1].rel, 1)
+    assert np.allclose(D[D.dataset == 2].rel, 1.2)
+    assert set(D.phase) == {"B", "C_early", "C_late", "R_early", "R_mid", "R_late"}
+
+
+def test_phase_labels():
+    assert cc.phase_label(1, 13) == "B"
+    assert cc.phase_label(2, 4) == "C_early" and cc.phase_label(2, 5) == "C_late"
+    assert (
+        cc.phase_label(3, 8) == "R_early"
+        and cc.phase_label(3, 9) == "R_mid"
+        and cc.phase_label(3, 17) == "R_late"
+    )

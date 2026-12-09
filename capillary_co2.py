@@ -36,7 +36,7 @@ FILE_GROUP = {
     "Qh_deep KX_with_redose.mat": "deep_redose",
 }
 # Data after these times (s from the first baseline frame) are artifacts and dropped.
-# 20260903M9 woke up (Metadata.WakeUp = 'Yes'): from ~17.5 min every vessel reads ~12 um.
+# 20260903M9 woke up (Metadata.WakeUp = 'Yes'): from ~17.5 min the median vessel jumps from ~4 to ~10 um (timing inferred).
 EXCLUDE_FROM_S = {"20260903M9": 1040.0}
 N_SD = 3  # threshold, in SDs of the vessel's own baseline
 RUN = 3  # consecutive stacks needed for "sustained"

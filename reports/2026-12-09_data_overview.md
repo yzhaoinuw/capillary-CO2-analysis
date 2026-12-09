@@ -29,7 +29,7 @@
   - `Qh_deep KX_with_redose.mat` (2)
 
   Imager: Qinwen Huang. All mice are female, wild type, 20–28 g. Light KX was imaged 31 Aug–8 Sep, deep KX 20–21 Sep, redose 30 Sep.
-- **Imaging:** Bruker resonant-galvo, Nikon 25× at zoom 2 (0.35 µm/pixel, 360 × 180 µm field). Each stack is 151–171 slices 1 µm apart. Diameters are measured per 30-µm depth band (the ROI folders are named `1-30`, `31-60`, and so on). The `Depth` field is the bottom of that band.
+- **Imaging:** Bruker resonant-galvo, Nikon 25× at zoom 2 (0.35 µm/pixel, 360 × 180 µm field). Each stack is 151–171 slices 1 µm apart. Vessels are grouped by depth band: the ROI folder names give slice ranges, mostly 30 slices (`1-30`, `31-60`, …, `121-161`), but 40 in 0901M4, 50 in 0901M5, and overlapping (`40-70`, `61-90`) in 0831M3. How each band is turned into the measured image is not stated in the data. The `Depth` field is the bottom of the band.
 - **Per vessel and stack:** Vasometrics `Mean_microns_`, the mean over 5–28 cross-section lines. Median baseline diameter is 4.3 µm, and 90% of vessels fall between 3.1 and 7.2 µm.
 - **Relative diameter:** each value ÷ the vessel's mean over the baseline run. Within a vessel, baseline noise is 3% of its diameter (median), and consecutive stacks jump by 3% (median) to 10% (90th percentile).
 - **The two clocks agree.** The per-stack CO2 values in Mike's tables (`ReadTables.ResultExcel.SensorMean`) are reproduced to within 0.004% by averaging the raw sensor log over each stack's frame times. So the sensor and image times used here are the same ones his pipeline used.
@@ -90,7 +90,7 @@
 
 ## Data issues
 
-- **20260903M9 woke up** (`WakeUp = "Yes"`). From about 17.5 min, every vessel reads about 12 µm. Dropped from 1040 s on.
+- **20260903M9 woke up** (`WakeUp = "Yes"`). Between 1026 s and 1050 s (about 17.5 min) the median vessel jumps from 4.1 to about 10 µm and individual readings scatter (0.5–15 µm). We assume this is when it woke; the metadata does not give a time. Dropped from 1040 s on.
 - **20260901M4:** 6 vessels (v7–v12) have 51 rows for 52 stacks. Which stack is missing is unknown, so these vessels are left out.
 - **14 vessels have a baseline diameter over 8 µm,** up to 27 µm (0901M5 v4; 0920M1 v19/v22 about 14–15 µm). These are probably not capillaries.
 - **Artery/vein flags** are filled in only for 20260908M1 (6 artery, 18 vein, 6 unknown; one vessel carries two flags). Everything else is "unknown".
@@ -106,7 +106,7 @@
 3. Are the light, deep and redose sessions the same animals? Can we get a mapping between mouse IDs across sessions?
 4. How should anesthesia depth be defined beyond the light/deep label? Is it OK to use heart rate and breathing rate as a continuous measure?
 5. Is the CO2 sensor clock synced to the microscope? Is the steady ~17 s delay from run start to CO2 rise just gas travelling down the line? Which is the right start time: frame clock or `startTime`?
-6. Is each diameter measured on a maximum projection of a 30-µm depth band? Can the same capillary appear in two bands?
+6. How is each depth band turned into the image Vasometrics measures, and why do band sizes differ between mice? Can the same capillary appear in two bands?
 7. Is 0903M9 usable up to the point it woke up? Which stack is missing for 0901M4 v7–v12?
 8. Should vessels over about 8 µm be excluded? What do the artery/vein flags in 0908M1 mean? Are those capillaries on the arterial or venous side?
 9. How should dilation onset and recovery be defined (a threshold relative to baseline noise)? Should constriction be judged against the controls at matching time points?

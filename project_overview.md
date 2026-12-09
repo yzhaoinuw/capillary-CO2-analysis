@@ -105,7 +105,7 @@ Source (read-only, Mike's): `/gpfs/fs3/archive/dkell12_lab/BrainFlowZZZ/Mike_G/C
 
 - `Name` (`yyyymmddMn`; the same `Mn` on different dates may or may not be the same animal), `Path` (original Windows paths).
 - `Metadata`: Sex, Genotype, Weight, Dura, DateOfBirth, DateOfSurgery, ImageSession, TotalAnesthesia (= weight × 0.01), WakeUp, RecordingTime, CO2Determination (`CO2 Sensor - Tiff Avg` or `Only Baseline`), DateOfImaging, AnesthesiaClassification.
-- `Vessel(kk)`: `VasometricExcel` (table: `Var1`, `Frame`, `Mean_microns_`, `SD`, `Line1..LineN`; one row per z-stack), `Depth` (bottom of the 30-µm ROI band), `Artery`/`Vein`/`UnknownVesselDetermination` flags with orders, `Path` (ROI CSV). Empty for 9 of 20 sessions.
+- `Vessel(kk)`: `VasometricExcel` (table: `Var1`, `Frame`, `Mean_microns_`, `SD`, `Line1..LineN`; one row per z-stack), `Depth` (bottom of the ROI depth band; bands are mostly 30 slices but 40/50 in some mice), `Artery`/`Vein`/`UnknownVesselDetermination` flags with orders, `Path` (ROI CSV). Empty for 9 of 20 sessions.
 - `ReadTables.ResultExcel`: Dataset, Cycle, HR, RESP, SensorMean, SensorMax per stack.
 - `ReadTables.Matlab`: `TiffDataset(k)` per run (folder name, `XML.timing.clockTime` per frame, `stackNumber`, scan/optics/imaging settings), `SensorDataset_CO2` (`TimeDateTime`, `CO2Signal` raw, ÷1000 = %; absent in `Only Baseline` sessions), `SensorToTiff` (CO2 per frame/stack), `result` (HR, RESP, sensor per stack), physiology settings.
 

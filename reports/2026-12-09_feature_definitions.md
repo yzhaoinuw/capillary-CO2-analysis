@@ -4,7 +4,7 @@
 
 ## Summary
 
-- **Threshold onset at z ≥ 2 picks up too much noise as written.** A single stack above 2 SD "finds" an onset in 20% of light-KX control vessels and 55% of the deep-KX control's vessels. Requiring **2 stacks in a row** cuts this to 3% (light) and 18% (deep) while still catching 87% of light-KX CO2 vessels.
+- **Threshold onset at z ≥ 2 picks up too much noise as written.** A single stack above 2 SD "finds" an onset in 20% of light-KX control vessels and 55% of the deep-KX control's vessels. Requiring **2 stacks in a row** (two measurements ~22 s apart, not continuous dilation; see [below](#how-often-each-definition-finds-a-response)) cuts this to 3% (light) and 18% (deep) while still catching 87% of light-KX CO2 vessels.
 - **A model fit, as in the paper, works on our data and gives earlier onsets.** The fitted onset (10% of the fitted peak) is a median of **21 s** after CO2 on, versus 37 s for the first stack above 2 SD. The fit only "finds" a response in 5–7% of control vessels. But our sampling is one point every ~22 s, so any onset is uncertain by about ±10 s.
 - **Relative diameter is better for response size, z-score for detection.** A vessel's z-score peak mostly reflects how quiet its baseline was (Spearman r = −0.54 with baseline noise). That also makes larger vessels look more responsive in z-score than in relative terms.
 - **No constriction after CO2 compared with controls at matched times.** From 2 to 10 min after CO2 off, light-KX CO2 vessels are within about ±1.5% of the controls (95% CIs about ±3–5%). Single vessels do dip, but the average does not.
@@ -45,6 +45,8 @@ The model fit: diameter stays at baseline until a delay after CO2 on, rises expo
 | Deep KX, control (1 mouse) | 22 | **55%** | 18% | 5% |
 
 The deep control (0920M2) drifts upward during the run (Figure 1), which is why the threshold rules fire. With 13 baseline stacks, the SD itself is uncertain by about ±20%, and slow drift is not part of it.
+
+**What "2 stacks in a row" means.** Each vessel is measured once per z-stack, and stacks start about every 22 s. A vessel's depth band takes only about 4 s of each ~20 s stack, so each measurement is close to a snapshot. Two stacks in a row therefore means the vessel was above 2 SD at two moments about 22 s apart. It does not mean it stayed dilated for 44 s: we can't see what happens between the measurements. Random noise crosses 2 SD once in 13 stacks fairly often (about 26% of the time for Gaussian noise; 20% of light-KX controls), but rarely twice in a row. The CO2 vessels that cross only on single, separate stacks (10 of 120 light, 4 of 23 deep) cross 2–3 times and have small fitted responses (about +7%). They look like weak responses near the threshold, not brief spikes. Real responders are above 2 SD for a median of 11 of the 13 CO2 stacks. At this sampling, a real dilation shorter than about 20 s could not be told apart from noise.
 
 ### Features per mouse
 

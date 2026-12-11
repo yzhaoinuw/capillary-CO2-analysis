@@ -10,6 +10,19 @@ Update this log at the end of any substantive work session unless the user expli
 
 ## 2026-12-11
 
+### Sensor on a second axis in the traces; clean heatmaps; CO2 timing report folded into the background doc (claude-opus-5-5, effort low)
+
+- Request (user), from reading the data overview: (1) in the traces, put the CO2 curve in the same panel as the diameters, above them, on a right-hand axis. The separate strip was a miscommunication. (2) Drop the CO2 sensor figure (old Figure 2) from the report, since Figure 1 now covers it. (3) Heatmaps: either drop the strip and keep only a line, or keep the strip and clear all markings from the heatmap, because the grey breaks and lines cover it. (4) Is `reports/2026-12-11_co2_timing.md` really a report? It explains the setup rather than reporting results.
+- Traces: diameter on the left axis in the lower ~65% of each panel, sensor (0–15%) on a blue right axis in the top ~30%. The median is now black, since blue is the sensor. This reverses the previous session's choice of separate strips over a dual axis.
+- Heatmaps: the user offered two options. I kept the strip with the sensor, the three lines and the grey breaks, and removed everything from the heatmap itself: the timing stays readable, and nothing covers the data. The breaks are blank (unimaged) columns.
+- `co2_sensor.png` is out of the report but still made, because it is the only figure with the 7 sessions that have no diameter data yet, plus the excluded 0903M9. `experiment_background.md` links to it.
+- CO2 timing report deleted, as the user suggested: it was setup explanation, mostly already in `experiment_background.md`. Moved what was only in the report: the rise start's robustness to the cut-off, the 0831M2 example, the old halfway reference, and the 4 questions for Mike. The questions are now under "What We Don't Know Yet", their only copy. The onset shift (37 → 53 s, 22 → 33 s) was already in the older reports' update notes. The per-session table is in `results/co2_timing.csv`. Links in `AGENTS.md`, `README.md`, `project_overview.md`, the reports and `next_steps.md` now point to the background doc.
+- Verification:
+  - `python -m pytest -q tests`: 11 passed
+  - `black -l 110 --check capillary_co2.py features.py tests`
+  - `python capillary_co2.py`: `results/summary.txt` unchanged; trace and heatmap figures looked at
+  - `~/.local/venvs/treaty/bin/treaty validate .`
+
 ### Experiment background doc; CO2 timing report (claude-opus-5-5, effort low)
 
 - Request (user): spell out the new CO2 start definition in a report, and move the background from `project_overview.md` into its own doc. Its purpose: cover the user's blind spots on the experiment and the neuroscience, so they can explain the experiment and the analysis to others.

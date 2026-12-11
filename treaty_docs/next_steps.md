@@ -28,7 +28,7 @@ Status: first pass done 2026-12-09. Qinwen's answers applied the same day. Repor
 
 Remaining work:
 
-- [ ] Send Mike [`reports/2026-12-11_co2_timing.md`](../reports/2026-12-11_co2_timing.md) (how CO2 is now timed, with the sensor strips in the heatmaps) and its 4 questions.
+- [ ] Send Mike the 4 [CO2-timing questions](../experiment_background.md#what-we-dont-know-yet) (onset reference, 0831M2's stepped CO2, 9% floor / 13.4% top, gas off at recovery start), with the updated [data overview](../reports/2026-12-09_data_overview.md) figures. The CO2 definitions are in [`experiment_background.md`](../experiment_background.md#the-gas-what-10-co2-means).
 - [ ] When Mike or Qinwen answer an item in [`experiment_background.md`](../experiment_background.md#what-we-dont-know-yet) (dye, gas delivery, window/dura, depth setting, redose, projection), update it there.
 - [x] Qinwen answered Q1–3, 5–7 and part of 8. Applied: 0903M9 excluded, vessels > 8 µm out, light-KX controls confirmed, sensor timing kept (±3 s).
 - [ ] Send Qinwen the [follow-up questions](../reports/2026-12-09_data_overview.md#follow-up-questions): the deep-KX control mismatch (M7/M8 got CO2, M2 "Only Baseline"), the redose animal IDs, diameter-group cut-offs, and the projection type.

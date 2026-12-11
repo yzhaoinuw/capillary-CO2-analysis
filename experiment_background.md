@@ -57,10 +57,12 @@ The mouse breathes a gas mix in which **10% of the gas, by volume, is CO2**. It 
 
 Why these:
 - They are things the sensor directly shows, not modelled times.
+- The rise start is sharp: any cut-off from 0.1% to 0.2% gives the same time within ~1 s.
 - The 9% margin keeps sessions that plateau just under 10% (9.5–9.9% in four of them).
-- Onset is measured from the rise start because capillaries often start widening while CO2 is still climbing, before it reaches 9%.
+- Onset is measured from the rise start because capillaries often start widening while CO2 is still climbing, before it reaches 9%. In 0831M2, measured from 9%, the onsets looked like 12 s, but its capillaries were already widening during the minute at ~7%.
+- The reports of 2026-12-09 and 2026-12-10 first used the halfway point of the climb (~5%), which has no direct meaning and fell ~18 s after the rise start. Their update notes give the shift.
 
-Sessions that don't fit cleanly get a footnote in the figures and in `results/co2_timing.csv`: a peak under 10%, a plateau outside 9–11%, or a slow climb. The redose session that never reached 9% has a rise start but no ~10% period. Details for Mike: [`reports/2026-12-11_co2_timing.md`](reports/2026-12-11_co2_timing.md).
+Sessions that don't fit cleanly get a footnote in the figures and in `results/co2_timing.csv`: a peak under 10%, a plateau outside 9–11%, or a slow climb. The redose session that never reached 9% has a rise start but no ~10% period. Per-session times: `results/co2_timing.csv`. The trace and heatmap figures show the sensor for every mouse with vessel data; [`figures/co2_sensor.png`](figures/co2_sensor.png) shows all 13 sensor logs, including the 7 sessions without diameter data yet and the excluded 0903M9.
 
 **Gas in the line is not CO2 in the blood.** The mouse's blood CO2, and then the tissue's, lag behind the inhaled gas. The median capillary starts widening roughly 30–60 s after the rise start (fitted onset ~33 s, first clear crossing ~53 s).
 
@@ -134,7 +136,7 @@ The runs are recording starts and stops, not gas events. The gas goes on as run 
 
 ## What We Don't Know Yet
 
-These are open questions for Mike or Qinwen. The lists in the reports are the master copies.
+These are open questions for Mike or Qinwen. The lists in the reports are the master copies, except for the CO2-timing questions at the end, which live only here.
 - How the gas is delivered, and the rest of the mix.
 - Which dye is used.
 - Whether the surgery is a cranial window, and what the `Dura` field means.
@@ -145,3 +147,9 @@ These are open questions for Mike or Qinwen. The lists in the reports are the ma
 - Whether a stack is scanned top to bottom: the analysis assumes plane 1 comes first.
 - Which z-projection is used for the depth bands.
 - Deep-KX vessel measurements beyond 0920M1 and 0920M2 are still being made.
+
+**CO2 timing, to confirm with Mike:**
+- Should dilation onset be measured from the rise start (CO2 starts to arrive), or from when CO2 reaches its target level?
+- 0831M2 got CO2 in two steps (~7%, then 10–13%). Keep it in the onset comparisons, or flag it?
+- Is 9% an acceptable floor for "10% CO2"? Four sessions plateau at 9.5–9.9%. Redose 0930M6 sits at 13.4%: same question at the top.
+- The gas goes off around when recovery imaging starts, not when the CO2 run ends, so the first recovery stack is usually still under CO2. Is that the intended protocol?

@@ -421,10 +421,13 @@ def _session_rows(r, cycles, timing, export_dir):
     return c, tr, load_sensor(export_dir, c)
 
 
+CO2_LINES = (
+    f"dotted = CO2 rise start (the climb from room air begins), solid / dashed = first / last reading "
+    f"≥ {CO2_LO_PCT:g}% (the ~10% CO2 period)"
+)
 CO2_LEGEND = (
-    f"Top strips: CO2 sensor (dotted: {CO2_LO_PCT:g}%). Lines: dotted = CO2 rise start (the climb from room air "
-    f"begins), solid / dashed = first / last reading ≥ {CO2_LO_PCT:g}% (the ~10% CO2 period).\n"
-    "Grey columns = breaks between the 3 imaging runs (not imaged)."
+    f"Top strips: CO2 sensor (dotted: {CO2_LO_PCT:g}%), with the CO2 times as vertical lines: {CO2_LINES}.\n"
+    "Grey columns in the strips = breaks between the 3 imaging runs (not imaged; blank in the heatmaps)."
 )
 
 
@@ -446,9 +449,8 @@ def plot_heatmaps(D, cycles, timing, export_dir, fig_dir):
             cmap=DIVERGING,
             norm=TwoSlopeNorm(1, 0.7, 1.3),
         )
-        _mark_gaps(ax, c)
         _sensor_strip(sx, S, c)
-        _mark_co2((sx, ax), tr)
+        _mark_co2((sx,), tr)  # lines in the sensor strip only: nothing drawn over the heatmap
         note = f" · {tr.note}" if tr is not None and tr.note else ""
         for a in (sx, ax):
             a.set_xlim(0, xmax)
@@ -465,32 +467,50 @@ def plot_heatmaps(D, cycles, timing, export_dir, fig_dir):
 
 
 def plot_traces(D, cycles, timing, export_dir, fig_dir):
+    """One panel per mouse: diameter traces on the left axis, the CO2 sensor above them on a right axis."""
     order = _mouse_order(D)
-    fig, panels = _mouse_panels(len(order), 8, 1.3)
+    n = len(order)
+    fig, axs = plt.subplots(n, 1, figsize=(8, 2.2 * n), sharex=True, gridspec_kw={"hspace": 0.45})
     xmax = cycles.t_end_s.max() / 60 + 0.3
-    for (sx, ax), r in zip(panels, order.itertuples()):
+    for ax, r in zip(axs, order.itertuples()):
         d = D[D.mouse == r.mouse]
         c, tr, S = _session_rows(r, cycles, timing, export_dir)
         _mark_gaps(ax, c)
-        _sensor_strip(sx, S, c)
-        _mark_co2((sx, ax), tr)
+        _mark_co2((ax,), tr)
         for _, g in d.groupby("id"):
             ax.plot(g.t / 60, g.rel, color="#b5b5b5", lw=0.5, zorder=1)
         mm = d.groupby("row").agg(t=("t", "first"), rel=("rel", "median"))
-        ax.plot(mm.t / 60, mm.rel, color=BLUE, lw=2, zorder=3)
+        ax.plot(mm.t / 60, mm.rel, color=TEXT, lw=2, zorder=3)
         ax.axhline(1, color=TEXT2, lw=0.8, ls=":")
-        ax.set_ylim(0.75, 1.4)
-        ax.set_yticks([0.8, 1.0, 1.2])
+        # Diameter fills the lower ~65% of the panel, the sensor (0-15%) the top ~30%.
+        ax.set_ylim(0.75, 1.85)
+        ax.set_yticks([0.8, 1.0, 1.2, 1.4])
+        ax.spines["left"].set_bounds(0.75, 1.45)
         ax.set_ylabel("× baseline", fontsize=8)
-        for a in (sx, ax):
-            a.set_xlim(0, xmax)
-        ax.tick_params(labelbottom=ax is panels[-1][1])
+        tx = ax.twinx()
+        tx.set_ylim(-32, 15)
+        tx.set_yticks([0, 10])
+        tx.spines["right"].set_visible(True)
+        tx.spines["right"].set_bounds(0, 15)
+        tx.spines["right"].set_color(BLUE)
+        tx.tick_params(axis="y", colors=BLUE, labelsize=7)
+        tx.set_ylabel("CO2 %", fontsize=8, color=BLUE)
+        tx.yaxis.set_label_coords(1.04, 0.85)
+        if S is None:
+            ax.text(0.5, 0.86, "no CO2 sensor log (control)", transform=ax.transAxes, ha="center",
+                    va="center", fontsize=8, color=TEXT2)  # fmt: skip
+        else:
+            tx.axhline(CO2_LO_PCT, color=BLUE, lw=0.6, ls=":", alpha=0.6)
+            tx.plot(S.t_s / 60, S.pct, color=BLUE, lw=1.3)
+        ax.set_xlim(0, xmax)
         note = f" · {tr.note}" if tr is not None and tr.note else ""
-        sx.set_title(
-            f"{r.mouse} · {r.group} · {d.id.nunique()} vessels{note}", loc="left", fontsize=9, color=TEXT
-        )
-    panels[-1][1].set_xlabel(
-        "time (min); diameter / baseline mean: grey = vessels, blue = median\n" + CO2_LEGEND, fontsize=8
+        ax.set_title(f"{r.mouse} · {r.group} · {d.id.nunique()} vessels{note}", loc="left", fontsize=9,
+                     color=TEXT)  # fmt: skip
+    axs[-1].set_xlabel(
+        "time from start of baseline (min). Left axis: diameter / baseline mean, grey = vessels, black = median. "
+        f"Right axis (blue): CO2 sensor, dotted at {CO2_LO_PCT:g}%.\n"
+        f"Vertical lines: {CO2_LINES}. Grey columns = breaks between the 3 imaging runs (not imaged).",
+        fontsize=8,
     )
     _save(fig, fig_dir, "traces_relative_diameter")
 

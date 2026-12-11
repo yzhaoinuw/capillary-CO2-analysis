@@ -10,6 +10,30 @@ Update this log at the end of any substantive work session unless the user expli
 
 ## 2026-12-11
 
+### Deep KX complete: analysis under working assumptions (claude-opus-5-5, effort low)
+
+- Request (user): Qinwen filled in the deep-KX file. Confirm that every deep-KX session has diameters, then run the analysis for a Monday meeting, assuming the most sensible answer to each open question and writing it down. Redose and light KX: not a focus now.
+- Data: `Qh_deep KX_.mat` changed 2026-12-11 16:06; all 9 sessions have vessels (7 new), 52 rows each, no gaps. 0920M1/M2, the sensor logs, `_cycles` and the metadata are byte-identical to the old export.
+- The user's rules: M7/M8 count as CO2 if the sensor looks normal *and* the capillaries respond, otherwise control; 0920M4 follows its "Light KX" label.
+  - 0921M7: both checks pass, so CO2.
+  - 0921M8: the sensor is normal, but only 24% of its capillaries respond (+2–3%, time-locked to the gas). I kept it as CO2 and told the user, because assigning a group by its response is circular. Breathing rate didn't help: it moves both ways in clear CO2 sessions.
+  - 0920M2 stays a control: no sensor, no response.
+  - 0920M4 → light (`SESSION_ANES`).
+- Also decided:
+  - 0921M6's gas rose 46 s before its CO2 run (in the break; the baseline is clean): onsets masked in the per-mouse medians and latencies (`ONSET_NOT_IMAGED`); peak and recovery kept.
+  - 0921M8's single-number band folders are read as band middles (`band_center`).
+  - The constriction model and the group-trace SEM now cover deep KX as well, since it has 5 vs. 3 mice.
+  - The fit's starting peak is clipped to the bound: 0921M7 v4 reaches 3× baseline, a sustained widening flagged for Qinwen.
+- Found: control drift goes in opposite directions. During the CO2 window the deep-KX controls sit 0–2% above baseline (0920M2 and 0921M5 end ~3% above), while light-KX controls sit 1–2% below. So 14% of deep-KX control capillaries pass the 2-in-a-row rule (light 4%); the 3-SD sustained rule still gives 0%. The deep-KX constriction comparison inherits the upward drift; the light-KX one, the downward drift.
+- Report names (the user's call): `2026-12-09_data_overview.md` → `2026-12-09_capillary_diam_response.md`, because it is the analysis the project was asked for, not an overview. The new report is the same analysis with more data, so it gets the same name plus `_updated_data`. Links across the repo are updated.
+- New `reports/2026-12-11_capillary_diam_response_updated_data.md`: the results, an assumptions table with the effect of each being wrong, caveats, and 6 questions. The update notes in the older reports point to it.
+- Verification:
+  - `python -m pytest -q tests`: 12 passed (new: the anesthesia override and the onset mask; single-number band folders)
+  - `black -l 110 --check capillary_co2.py features.py tests`
+  - `matlab -batch "export_mat"`, then `python capillary_co2.py` and `python features.py`. Summaries changed only through the new sessions and the regrouping of 0920M4. Trace, group-trace and constriction figures looked at.
+  - report numbers checked against `mouse_summary.csv`, `vessel_features.csv` and `features_summary.txt`
+  - `~/.local/venvs/treaty/bin/treaty validate .`
+
 ### Sensor on a second axis in the traces; clean heatmaps; CO2 timing report folded into the background doc (claude-opus-5-5, effort low)
 
 - Request (user), from reading the data overview: (1) in the traces, put the CO2 curve in the same panel as the diameters, above them, on a right-hand axis. The separate strip was a miscommunication. (2) Drop the CO2 sensor figure (old Figure 2) from the report, since Figure 1 now covers it. (3) Heatmaps: either drop the strip and keep only a line, or keep the strip and clear all markings from the heatmap, because the grey breaks and lines cover it. (4) Is `reports/2026-12-11_co2_timing.md` really a report? It explains the setup rather than reporting results.
@@ -115,7 +139,7 @@ Update this log at the end of any substantive work session unless the user expli
 - Exclusions: 6 vessels of 20260901M4 (51 rows for 52 stacks, so they can't be timed); 20260903M9 after 1040 s (woke up, median vessel jumps from ~4 to ~10 µm).
 - Noise yardstick: each vessel's own baseline SD (median CV 3%). "Dilates"/"undershoot" = beyond 3 SD for 3 consecutive stacks. Zero control vessels dilate (0/143), so the rule is specific. The undershoot rate (24% CO2 vs. 13% control vessels, light KX) is not yet tested against control drift.
 - GitHub remote `origin` created **private** at `yzhaoinuw/capillary-CO2-analysis`. The user first asked for public, then chose private: the figures, per-vessel results and report expose Mike's unpublished data, and he hasn't been asked. It can be flipped to public later.
-- Report `reports/2026-12-09_data_overview.md`, following the sibling repos' style. Numbers in it were checked against `results/` after regeneration; four first-draft statements (timing counts, exposure length, flag counts) were corrected.
+- Report `reports/2026-12-09_capillary_diam_response.md`, following the sibling repos' style. Numbers in it were checked against `results/` after regeneration; four first-draft statements (timing counts, exposure length, flag counts) were corrected.
 - Verification:
   - `matlab -batch "export_mat"`: output identical to the exploration exports
   - `python capillary_co2.py`: summary numbers match the exploration

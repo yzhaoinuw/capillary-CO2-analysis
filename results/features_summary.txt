@@ -15,42 +15,59 @@ Threshold z >= 2.0; fitted onset = 10% of fitted peak; peak window = CO2 on to o
 20260908M1   332.6 371.6  634.6 sensor
 20260920M1   296.6 326.6  607.6 sensor
 20260920M2   297.8 328.7  609.2 pseudo
+20260920M3   316.6 347.5  644.4 pseudo
+20260920M4   315.6 343.6  643.6 sensor
+20260921M5   327.0 358.0  655.1 pseudo
+20260921M6   330.6 365.6  725.6 sensor
+20260921M7   315.8 348.8  638.8 sensor
+20260921M8   330.5 360.5  657.5 sensor
+20260921M9   315.6 345.6  644.6 sensor
 
 
 ## Fraction of vessels in which each definition finds a response (controls = false positives)
 
         group  n_vessels  onset_z2  onset_z2x2  fit_ok  dilates
-     deep/CO2         22      0.95        0.73    0.82     0.41
- deep/control         22      0.55        0.18    0.05     0.00
-    light/CO2        110      0.95        0.86    0.85     0.63
+     deep/CO2        134      0.85        0.61    0.57     0.36
+ deep/control         56      0.55        0.14    0.09     0.00
+    light/CO2        128      0.93        0.83    0.82     0.58
 light/control        112      0.22        0.04    0.04     0.00
 
 
-## Per CO2 mouse: medians over responding vessels (2 stacks >= 2 SD during CO2)
+## Per CO2 mouse: medians over responding vessels (2 stacks >= 2 SD during CO2); onsets blank where the onset was not imaged: ['20260921M6']
 
     group      mouse  n_vessels  n_resp  onset_z2_s  onset_z2x2_s  onset_fit_s  peak_rel  peak_z  peak_after_off_s  recovery_after_off_s  recovery2_after_off_s  dilated_s
  deep/CO2 20260920M1         22      16       68.52         92.31        32.71      1.16    5.69              8.24                 46.04                  48.00     290.45
+ deep/CO2 20260921M6         33      31         NaN           NaN          NaN      1.22    6.24           -106.31                 27.38                  46.69        NaN
+ deep/CO2 20260921M7          9       9       50.67         50.67         4.25      1.40   13.63           -106.01                 50.66                  97.11     346.07
+ deep/CO2 20260921M8         50      12       95.10        204.25        56.71      1.08    3.36            -93.67                -49.14                  -7.22     204.40
+ deep/CO2 20260921M9         20      14       90.47        130.59        25.48      1.17    5.09           -122.90                 25.10                  32.37     263.65
 light/CO2 20260831M2         46      35       66.30         74.13        42.31      1.16    6.08            -60.47                 61.83                  69.66     319.53
 light/CO2 20260901M4         15      13       28.84         75.17         8.66      1.17    5.57           -202.23                -63.20                  64.25     231.78
 light/CO2 20260902M6         23      23       53.17         53.17        36.81      1.26    9.46              5.08                 70.58                  70.58     339.41
 light/CO2 20260908M1         26      24       24.11         44.06        13.98      1.24    5.55            -57.24                 36.88                  54.93     310.86
+light/CO2 20260920M4         18      11       54.47         58.39        23.48      1.19    5.31            -89.02                 27.04                  27.04     296.65
 
 
 ## Normalization: Spearman correlations, CO2-session capillaries
 
  measure against  spearman_r      p   n
-peak_rel base_um        0.16 0.0680 132
-peak_rel base_cv        0.24 0.0054 132
-  peak_z base_um        0.28 0.0014 132
-  peak_z base_cv       -0.51 0.0000 132
- base_cv base_um       -0.17 0.0564 132
+peak_rel base_um        0.10 0.1141 262
+peak_rel base_cv        0.39 0.0000 262
+  peak_z base_um        0.19 0.0020 262
+  peak_z base_cv       -0.22 0.0004 262
+ base_cv base_um       -0.15 0.0137 262
 
 
-## Constriction at matched times, light KX (CO2 - control; mixed model, mouse intercept)
+## Constriction at matched times, per anesthesia group (CO2 - control; mixed model, mouse intercept)
 
-     bin  n_co2_mice  n_ctrl_mice  rel_co2_mice  rel_ctrl_mice  rel_diff  rel_ci_lo  rel_ci_hi  rel_p  z_co2_mice  z_ctrl_mice  z_diff  z_ci_lo  z_ci_hi   z_p
- 0-2 min           4            4         1.072          0.986     0.087      0.052      0.122  0.000       1.965       -0.405   2.795    1.602    3.987 0.000
- 2-4 min           4            4         0.993          0.983     0.010     -0.021      0.040  0.540      -0.226       -0.767   0.373   -0.759    1.505 0.518
- 4-6 min           4            4         1.005          0.981    -0.003     -0.036      0.030  0.859       0.098       -0.714  -0.035   -1.281    1.210 0.955
- 6-8 min           4            4         0.997          0.978     0.014     -0.031      0.058  0.551      -0.191       -0.973   0.343   -0.922    1.607 0.595
-8-10 min           4            4         0.999          0.981     0.017     -0.029      0.063  0.461      -0.088       -0.682   0.518   -0.962    1.997 0.493
+ anes      bin  n_co2_mice  n_ctrl_mice  rel_co2_mice  rel_ctrl_mice  rel_diff  rel_ci_lo  rel_ci_hi  rel_p  z_co2_mice  z_ctrl_mice  z_diff  z_ci_lo  z_ci_hi   z_p
+ deep  0-2 min           5            3         1.020          1.005     0.037     -0.019      0.094  0.198       0.756        0.100   1.166   -0.616    2.947 0.200
+ deep  2-4 min           5            3         0.989          1.015    -0.023     -0.061      0.016  0.246      -0.351        0.240  -0.659   -1.882    0.563 0.290
+ deep  4-6 min           5            3         0.982          1.013    -0.024     -0.058      0.011  0.178      -0.507        0.280  -0.670   -1.877    0.538 0.277
+ deep  6-8 min           5            3         0.981          1.016    -0.041     -0.083      0.001  0.057      -0.653        0.279  -1.123   -2.403    0.157 0.085
+ deep 8-10 min           5            3         0.995          1.033    -0.030     -0.074      0.014  0.176      -0.223        0.771  -0.772   -2.215    0.672 0.295
+light  0-2 min           5            4         1.061          0.986     0.077      0.040      0.114  0.000       1.887       -0.405   2.482    1.225    3.739 0.000
+light  2-4 min           5            4         0.992          0.983     0.007     -0.017      0.032  0.558      -0.261       -0.767   0.328   -0.674    1.331 0.521
+light  4-6 min           5            4         1.003          0.981    -0.007     -0.034      0.021  0.638       0.066       -0.714  -0.133   -1.251    0.985 0.815
+light  6-8 min           5            4         0.994          0.978     0.008     -0.033      0.049  0.707      -0.360       -0.973   0.210   -0.942    1.361 0.721
+light 8-10 min           5            4         0.988          0.981     0.011     -0.032      0.054  0.609      -0.367       -0.682   0.349   -1.008    1.707 0.614

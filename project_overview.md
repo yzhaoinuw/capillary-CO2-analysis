@@ -136,7 +136,7 @@ If you only want to understand the current product, read files in this order:
 
 1. [`README.md`](README.md)
 2. [`experiment_background.md`](experiment_background.md): the experiment and the biology in plain terms
-3. [`reports/2026-12-09_data_overview.md`](reports/2026-12-09_data_overview.md): what the data look like and the open questions
+3. [`reports/2026-12-09_capillary_diam_response.md`](reports/2026-12-09_capillary_diam_response.md): what the data look like and the open questions
 4. [`results/summary.txt`](results/summary.txt): the current numbers
 5. [`capillary_co2.py`](capillary_co2.py): top docstring, then `main`
 6. [`treaty_docs/next_steps.md`](treaty_docs/next_steps.md)
@@ -145,7 +145,7 @@ If you only want to understand the current product, read files in this order:
 
 Not blockers, just places where intent would help future agents:
 
-- The full list for Mike is in the [report](reports/2026-12-09_data_overview.md#questions-for-mike). Those that change the code:
+- The full list for Mike is in the [report](reports/2026-12-09_capillary_diam_response.md#questions-for-mike). Those that change the code:
 - Which mice are the same animal across light/deep/redose sessions (repeated-measures design?).
 - Whether the "Only Baseline" sessions 0831M3 and 0902M7 really had no CO2.
 - Frame clock vs. `TiffDataset.startTime` (~20 s apart) as the true run start.

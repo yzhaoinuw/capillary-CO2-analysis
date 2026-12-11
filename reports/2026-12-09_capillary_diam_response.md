@@ -6,6 +6,8 @@
 
 > **Update 2026-12-11:** the CO2 times are no longer the halfway crossings. Dilation onsets are now timed from the CO2 rise start (the sensor leaves room air, ~18 s before the old halfway time), so they come out 11–16 s longer than below (median over responding vessels: first stack above 2 SD 37 → 53 s, fitted onset 22 → 33 s). CO2 on/off is now the first / last sensor reading ≥ 9% (the ~10% period), so peak and recovery times shift by about 10 s. Detection rates and conclusions hold. The traces (Figure 1) now show the sensor on a right-hand axis above each mouse's diameter traces, and the heatmaps (Figure 2) in a strip above each mouse, with the rise start dotted and the ~10% period solid/dashed. The heatmaps themselves carry no lines. The separate sensor figure is no longer in this report; [`co2_sensor.png`](../figures/co2_sensor.png) still shows all 13 sensor logs. Definitions: [`experiment_background.md`](../experiment_background.md#the-gas-what-10-co2-means); per-session times: [`co2_timing.csv`](../results/co2_timing.csv).
 
+> **Update 2026-12-11 (later):** all 9 deep-KX sessions now have diameters. 0920M4 now counts as light KX (its metadata label), so light KX has 5 CO2 mice, and deep KX has 5 CO2 and 3 control mice. `results/` and `figures/` include them, so their numbers differ from those below. Results and the assumptions behind them: [updated-data report](2026-12-11_capillary_diam_response_updated_data.md).
+
 ## Summary
 
 - **What's there:** 3 files, 20 imaging sessions, but **diameter data for only 11 of them** (345 vessels). After the exclusions, 10 sessions and 282 capillaries (14–51 per mouse) remain:

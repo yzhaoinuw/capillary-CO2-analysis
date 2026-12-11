@@ -4,13 +4,14 @@ Analysis of 2-photon capillary diameter measurements (Vasometrics plugin, FIJI) 
 
 The goal is per-vessel response measures relative to baseline: diameter over time, dilation onset, time and size of the peak, time spent dilated, time to recover, and any constriction after CO2. Mike then wants to relate these to anesthesia depth (light vs. deep ketamine/xylazine, KX) and baseline diameter.
 
-## Current state: data overview (2026-12-09)
+## Current state: capillary diameter response (2026-12-11)
 
-- 20 imaging sessions in 3 files. **11 have diameter data** (345 vessels): light KX 5 CO2 + 4 control sessions, deep KX 1 CO2 + 1 control. The other deep KX and redose sessions have CO2 and physiology logs but no vessel measurements yet.
+- 20 imaging sessions in 3 files; **18 have diameter data**. Analysed: light KX 5 CO2 + 4 control sessions, deep KX 5 CO2 + 3 control (430 capillaries). The two redose sessions have no vessel measurements yet; 0903M9 is excluded (woke up). The group assignments rest on working assumptions, listed in the updated-data report.
 - One diameter per vessel about every 22 s (one z-stack): ~5 min baseline, ~5 min CO2, ~10 min recovery.
-- CO2 times come from the sensor log: the rise start (when it leaves room air) and the ~10% period, from the first to the last reading ≥ 9%. Dilation onsets are timed from the rise start. CO2 dilates 35–88% of capillaries per mouse (median +7 to +16% at the end of CO2). No control vessel dilates. A small dip below baseline after CO2 is likely in some mice but is about as large as the drift in controls.
+- CO2 times come from the sensor log: the rise start (when it leaves room air) and the ~10% period, from the first to the last reading ≥ 9%. Dilation onsets are timed from the rise start.
+- CO2 dilates capillaries under both light and deep KX: the median responding capillary peaks at +19% (light) and +17% (deep), and no control capillary shows sustained dilation. A small dip below baseline after CO2 is not yet distinguishable from the drift in controls.
 
-Write-up and open questions for Mike: [`reports/2026-12-09_data_overview.md`](reports/2026-12-09_data_overview.md). All numbers: [`results/summary.txt`](results/summary.txt). First pass at the response features (onset, peak, recovery, constriction vs. controls): [`reports/2026-12-09_feature_definitions.md`](reports/2026-12-09_feature_definitions.md), numbers in [`results/features_summary.txt`](results/features_summary.txt).
+Write-ups for Mike: [`reports/2026-12-09_capillary_diam_response.md`](reports/2026-12-09_capillary_diam_response.md) (the first analysis, with Qinwen's answers) and [`reports/2026-12-11_capillary_diam_response_updated_data.md`](reports/2026-12-11_capillary_diam_response_updated_data.md) (the same analysis with all deep-KX sessions, its assumptions and questions). All numbers: [`results/summary.txt`](results/summary.txt). Response features (onset, peak, recovery, constriction vs. controls): [`reports/2026-12-09_feature_definitions.md`](reports/2026-12-09_feature_definitions.md), numbers in [`results/features_summary.txt`](results/features_summary.txt).
 
 | Figure | Files |
 |---|---|

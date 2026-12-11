@@ -21,8 +21,11 @@ Times: each vessel is timed at the middle of its depth band within the stack (a 
 bottom). Controls have no CO2, so they get "pseudo" CO2 times: their run boundaries plus the CO2 sessions'
 median offsets from theirs. Applying the same definitions to controls gives each definition's false-positive rate.
 
-Constriction: per-vessel mean rel and z in 2-min bins after CO2 off, CO2 vs. control at the same bins (light
-KX only: deep KX has one mouse per group), with a mixed model (random intercept per mouse).
+Constriction: per-vessel mean rel and z in 2-min bins after CO2 off, CO2 vs. control at the same bins, per
+anesthesia group, with a mixed model (random intercept per mouse).
+
+Sessions in cc.ONSET_NOT_IMAGED keep their peak and recovery, but their onsets (and time dilated) are left out of
+the per-mouse medians.
 
 Usage: python features.py [--export DIR] [--dataset NAME]
 """
@@ -51,9 +54,14 @@ CO2_C, CTRL_C = "#257de0", "#f47230"  # categorical slots 1 and 2
 
 
 def band_center(path):
-    """Middle slice of the ROI depth band from the ROI path ('...\\roi\\31-60\\5.csv' -> 45.5)."""
+    """Middle slice of the ROI depth band from the ROI path ('...\\roi\\31-60\\5.csv' -> 45.5). 20260921M8's
+    folders are single numbers ('...\\roi\\45\\1.csv'), which look like band middles (45, 75, ..., 151): taken
+    as the middle slice."""
     m = re.search(r"roi\\(\d+)-(\d+)\\", path)
-    return (int(m[1]) + int(m[2])) / 2 if m else np.nan
+    if m:
+        return (int(m[1]) + int(m[2])) / 2
+    m = re.search(r"roi\\(\d+)\\", path)
+    return float(m[1]) if m else np.nan
 
 
 def add_vessel_times(D, meta, cycles):
@@ -119,7 +127,7 @@ def fit_onset(t, y, T):
                     lambda tt, A, d, t1, t2: response_model(tt, A, d, t1, t2, T),
                     t,
                     y,
-                    p0=[max(y.max(), 0.02), d0, 60, 60],
+                    p0=[min(max(y.max(), 0.02), 1.9), d0, 60, 60],  # a single outlier can exceed the bound
                     bounds=([-0.5, -60, 5, 5], [2.0, T, 3000, 1500]),
                     maxfev=4000,
                 )
@@ -204,13 +212,17 @@ def detection_rates(F):
 
 def mouse_medians(F):
     """Medians over the vessels that respond (2 stacks >= 2 SD during CO2), per CO2 mouse."""
-    R = F[F.co2 & F.onset_z2x2_s.notna()]
+    R = F[F.co2 & F.onset_z2x2_s.notna()].copy()
+    R.loc[R.mouse.isin(list(cc.ONSET_NOT_IMAGED)), ONSET_COLS] = np.nan
     cols = ["onset_z2_s", "onset_z2x2_s", "onset_fit_s", "peak_rel", "peak_z", "peak_after_off_s",
             "recovery_after_off_s", "recovery2_after_off_s", "dilated_s"]  # fmt: skip
     out = R.groupby(["group", "mouse"])[cols].median().round(2)
     out.insert(0, "n_resp", R.groupby(["group", "mouse"]).size())
     out.insert(0, "n_vessels", F[F.co2].groupby(["group", "mouse"]).size())
     return out.reset_index()
+
+
+ONSET_COLS = ["onset_z2_s", "onset_z2x2_s", "onset_fit_s", "dilated_s"]
 
 
 def normalization_table(F):
@@ -240,12 +252,13 @@ def matched_bins(D, events):
 
 
 def constriction_table(V):
-    """Light KX: CO2 - control per bin, mixed model with a random intercept per mouse."""
+    """Per anesthesia group: CO2 - control per bin, mixed model with a random intercept per mouse."""
     out = []
-    L = V[V.anes == "light"].assign(co2=lambda x: x.co2.astype(int))
-    for b, g in L.groupby("bin"):
+    L = V[V.anes.isin(["light", "deep"])].assign(co2=lambda x: x.co2.astype(int))
+    for (anes, b), g in L.groupby(["anes", "bin"], sort=False):
         n = g.groupby("co2").mouse.nunique()
         row = dict(
+            anes=anes,
             bin=f"{b * BIN_S // 60}-{(b + 1) * BIN_S // 60} min",
             n_co2_mice=n.get(1, 0),
             n_ctrl_mice=n.get(0, 0),
@@ -287,8 +300,7 @@ def plot_group_traces(D, events, fig_dir):
                 m = s.groupby(["mouse", "tb"])[y].median().groupby("tb")
                 mu, se, n = m.mean(), m.sem(), m.size()
                 ax.plot(mu.index / 60, mu, color=col, lw=2, ls=ls, label=f"{anes} KX {name} ({n.max()} mice)")
-                if anes == "light":
-                    ax.fill_between(mu.index / 60, mu - se, mu + se, color=col, alpha=0.15, lw=0)
+                ax.fill_between(mu.index / 60, mu - se, mu + se, color=col, alpha=0.15, lw=0)
         ax.axvspan(ev.on_s.sub(ev.rise_s).median() / 60, ev.off_s.sub(ev.rise_s).median() / 60, color="#efefef",
                    zorder=0, lw=0)  # fmt: skip
         ax.axvline(0, color=cc.TEXT, lw=1, ls=":")
@@ -300,7 +312,7 @@ def plot_group_traces(D, events, fig_dir):
     axs[0].legend(frameon=False, fontsize=8, loc="upper right")
     axs[0].set_title("Relative diameter", loc="left", fontsize=9, color=cc.TEXT)
     axs[1].set_title("z-score (dashed: z = 2)", loc="left", fontsize=9, color=cc.TEXT)
-    fig.text(0.01, -0.04, "Line: mean over mice of each mouse's median capillary; band: ± SEM (light KX only). Dotted: CO2 rise start "
+    fig.text(0.01, -0.04, "Line: mean over mice of each mouse's median capillary; band: ± SEM over mice. Dotted: CO2 rise start "
              "(sensor leaves room air); grey: CO2 sensor ≥ 9% (median times over CO2 sessions).",
              fontsize=8, color=cc.TEXT2)  # fmt: skip
     cc._save(fig, fig_dir, "features_group_traces")
@@ -363,20 +375,26 @@ def plot_example_fits(D, F, events, fig_dir):
 
 
 def plot_constriction(K, fig_dir):
-    fig, axs = plt.subplots(1, 2, figsize=(9, 3))
-    x = np.arange(len(K))
-    for ax, y, lab in (
-        (axs[0], "rel", "CO2 − control (× baseline)"),
-        (axs[1], "z", "CO2 − control (z-score)"),
-    ):
-        ax.errorbar(x, K[f"{y}_diff"], yerr=[K[f"{y}_diff"] - K[f"{y}_ci_lo"], K[f"{y}_ci_hi"] - K[f"{y}_diff"]],
-                    fmt="o", color=CO2_C, ms=6, capsize=0, lw=2)  # fmt: skip
-        ax.axhline(0, color=cc.TEXT2, lw=0.8, ls=":")
-        ax.set_xticks(x, K.bin)
+    groups = list(dict.fromkeys(K.anes))
+    fig, axs = plt.subplots(len(groups), 2, figsize=(9, 2.8 * len(groups)), squeeze=False, sharey="col")
+    for row, anes in zip(axs, groups):
+        k = K[K.anes == anes].reset_index(drop=True)
+        x = np.arange(len(k))
+        for ax, y, lab in (
+            (row[0], "rel", "CO2 − control (× baseline)"),
+            (row[1], "z", "CO2 − control (z-score)"),
+        ):
+            ax.errorbar(x, k[f"{y}_diff"], yerr=[k[f"{y}_diff"] - k[f"{y}_ci_lo"], k[f"{y}_ci_hi"] - k[f"{y}_diff"]],
+                        fmt="o", color=CO2_C, ms=6, capsize=0, lw=2)  # fmt: skip
+            ax.axhline(0, color=cc.TEXT2, lw=0.8, ls=":")
+            ax.set_xticks(x, k.bin)
+            ax.set_ylabel(lab)
+            ax.set_title(f"{anes} KX: {k.n_co2_mice.iloc[0]} CO2 vs. {k.n_ctrl_mice.iloc[0]} control mice", loc="left",
+                         fontsize=9, color=cc.TEXT)  # fmt: skip
+    for ax in axs[-1]:
         ax.set_xlabel("time after CO2 off")
-        ax.set_ylabel(lab)
-    fig.text(0.01, -0.06, f"Light KX, {K.n_co2_mice.iloc[0]} CO2 vs. {K.n_ctrl_mice.iloc[0]} control mice; mixed model with a random intercept per mouse; "
-             "bars = 95% CI. Below 0 = narrower than controls.", fontsize=8, color=cc.TEXT2)  # fmt: skip
+    fig.text(0.01, -0.03, "Mixed model with a random intercept per mouse; bars = 95% CI. Below 0 = narrower than controls.",
+             fontsize=8, color=cc.TEXT2)  # fmt: skip
     fig.tight_layout()
     cc._save(fig, fig_dir, "features_constriction")
 
@@ -428,10 +446,19 @@ def main():
     s.append(
         block("Fraction of vessels in which each definition finds a response (controls = false positives)", R)
     )
-    s.append(block("Per CO2 mouse: medians over responding vessels (2 stacks >= 2 SD during CO2)", M))
+    s.append(
+        block(
+            "Per CO2 mouse: medians over responding vessels (2 stacks >= 2 SD during CO2); onsets blank where the "
+            f"onset was not imaged: {list(cc.ONSET_NOT_IMAGED)}",
+            M,
+        )
+    )
     s.append(block("Normalization: Spearman correlations, CO2-session capillaries", N))
     s.append(
-        block("Constriction at matched times, light KX (CO2 - control; mixed model, mouse intercept)", K)
+        block(
+            "Constriction at matched times, per anesthesia group (CO2 - control; mixed model, mouse intercept)",
+            K,
+        )
     )
     (res_dir / "features_summary.txt").write_text("\n".join(s))
 

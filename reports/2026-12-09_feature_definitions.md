@@ -1,10 +1,12 @@
 # Response features: trying Mike's definitions on our data
 
-*2026-12-09. Code: [`features.py`](../features.py), run after [`capillary_co2.py`](../capillary_co2.py). All numbers: [`results/features_summary.txt`](../results/features_summary.txt); per vessel: [`results/vessel_features.csv`](../results/vessel_features.csv). Preliminary, for discussion with Mike. Same data as the [overview](2026-12-09_data_overview.md): 10 sessions and 282 capillaries (0903M9 and vessels over 8 µm left out).*
+*2026-12-09. Code: [`features.py`](../features.py), run after [`capillary_co2.py`](../capillary_co2.py). All numbers: [`results/features_summary.txt`](../results/features_summary.txt); per vessel: [`results/vessel_features.csv`](../results/vessel_features.csv). Preliminary, for discussion with Mike. Same data as the [overview](2026-12-09_capillary_diam_response.md): 10 sessions and 282 capillaries (0903M9 and vessels over 8 µm left out).*
 
 > **Update 2026-12-10:** the capillary cut-off is now 6 µm (Mike), not 8 µm. `results/` and `figures/` now use it, so their counts differ slightly from the numbers below; the conclusions hold. See the [2026-12-10 report](2026-12-10_other_imagers_and_updates.md#capillary-cut-off-6-µm).
 
 > **Update 2026-12-11:** the CO2 times are no longer the halfway crossings. Dilation onsets are now timed from the CO2 rise start (the sensor leaves room air, ~18 s before the old halfway time), so they come out 11–16 s longer than below (median over responding vessels: first stack above 2 SD 37 → 53 s, fitted onset 22 → 33 s). CO2 on/off is now the first / last sensor reading ≥ 9% (the ~10% period), so peak and recovery times shift by about 10 s. Detection rates and conclusions hold. The heatmaps and traces now show the sensor above each mouse, with the rise start dotted and the ~10% period solid/dashed; the dotted 10% line is gone. Definitions: [`experiment_background.md`](../experiment_background.md#the-gas-what-10-co2-means); per-session times: [`co2_timing.csv`](../results/co2_timing.csv).
+
+> **Update 2026-12-11 (later):** all 9 deep-KX sessions now have diameters. 0920M4 now counts as light KX (its metadata label), so light KX has 5 CO2 mice, and deep KX has 5 CO2 and 3 control mice. `results/` and `figures/` include them, so their numbers differ from those below. Results and the assumptions behind them: [updated-data report](2026-12-11_capillary_diam_response_updated_data.md).
 
 ## Summary
 

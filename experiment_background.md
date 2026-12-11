@@ -123,7 +123,7 @@ The runs are recording starts and stops, not gas events. The gas goes on as run 
    - **Constriction afterwards:** whether it dips below rest.
 5. **Controls as a check:** every rule is also run on the control capillaries, using the CO2 sessions' typical timing. How often a rule "finds" a response in controls is its false-positive rate.
 6. **Constriction is compared with controls at the same time points**, because the dip after CO2 (a few %) is about as large as control drift.
-7. **Mice are the unit:** capillaries are summarized per mouse first. With 4 CO2 and 4 control mice in light KX (1 and 1 in deep KX so far), group comparisons are still thin.
+7. **Mice are the unit:** capillaries are summarized per mouse first. With 5 CO2 and 4 control mice in light KX, and 5 and 3 in deep KX, group comparisons are still thin.
 
 ## Words That Mean Different Things Here
 
@@ -142,11 +142,11 @@ These are open questions for Mike or Qinwen. The lists in the reports are the ma
 - Whether the surgery is a cranial window, and what the `Dura` field means.
 - How anesthesia depth was set and checked.
 - What the "redose" was.
-- Whether the deep-KX controls are labelled correctly (M7/M8 have CO2 traces; M2 is "Only Baseline").
+- Whether the deep-KX controls are labelled correctly (M7/M8 have CO2 traces; M2 is "Only Baseline"). For now 0921M7 and 0921M8 count as CO2 sessions and 0920M2 as a control; see the [updated-data report](reports/2026-12-11_capillary_diam_response_updated_data.md#assumptions-made-to-run-the-analysis).
 - Which animals the redose sessions are.
 - Whether a stack is scanned top to bottom: the analysis assumes plane 1 comes first.
 - Which z-projection is used for the depth bands.
-- Deep-KX vessel measurements beyond 0920M1 and 0920M2 are still being made.
+- Whether 0920M4 is light KX (its label, assumed for now) or deep KX (its file).
 
 **CO2 timing, to confirm with Mike:**
 - Should dilation onset be measured from the rise start (CO2 starts to arrive), or from when CO2 reaches its target level?

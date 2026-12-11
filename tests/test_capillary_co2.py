@@ -114,6 +114,20 @@ def test_first_run_and_band_center():
     assert ft.first_run(t, [0, 1, 0, 1, 1, 0], 1) == 1 and ft.first_run(t, [0, 1, 0, 1, 1, 0], 2) == 3
     assert np.isnan(ft.first_run(t, [0, 0, 0, 0, 0, 0], 1))
     assert ft.band_center(r"Z:\x\roi\31-60\5.csv") == 45.5 and np.isnan(ft.band_center("no band"))
+    assert ft.band_center(r"Z:\x\roi\45\1.csv") == 45.0  # 20260921M8's single-number band folders
+
+
+def test_session_anes_override_and_onset_mask():
+    assert cc.anes_group("Qh_deep KX_.mat", "20260920M4") == "light"
+    assert cc.anes_group("Qh_deep KX_.mat", "20260920M1") == "deep"
+    import features as ft
+
+    F = pd.DataFrame(dict(mouse=["20260921M6", "x"], group="deep/CO2", co2=True, onset_z2x2_s=[40.0, 50.0],
+                          onset_z2_s=40.0, onset_fit_s=30.0, dilated_s=300.0, peak_rel=1.2, peak_z=5.0,
+                          peak_after_off_s=0.0, recovery_after_off_s=60.0, recovery2_after_off_s=60.0))  # fmt: skip
+    M = ft.mouse_medians(F).set_index("mouse")
+    assert np.isnan(M.loc["20260921M6", "onset_z2_s"]) and M.loc["20260921M6", "peak_rel"] == 1.2
+    assert M.loc["x", "onset_z2x2_s"] == 50.0
 
 
 def test_fit_onset_recovers_synthetic_response():

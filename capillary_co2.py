@@ -41,6 +41,14 @@ FILE_GROUP = {
     "Qh_deep KX_.mat": "deep",
     "Qh_deep KX_with_redose.mat": "deep_redose",
 }
+# Sessions whose anesthesia group is not their file's. 20260920M4 sits in the deep-KX file, but its metadata says
+# "Light KX"; the user's call (2026-12-11): trust the label, the file placement is the error.
+SESSION_ANES = {"20260920M4": "light"}
+# Sessions whose CO2 started before the CO2 imaging run (in the unimaged break): the dilation onset was not
+# imaged, so onset times are left out of the summaries (peak and recovery are kept).
+ONSET_NOT_IMAGED = {
+    "20260921M6": "CO2 rose 46 s before the CO2 run, during the break; 9.7% by its first stack"
+}
 # Sessions dropped from the analysis, with the reason.
 EXCLUDE_MICE = {
     # Metadata.WakeUp = 'Yes'; from ~17.5 min the median vessel jumps from ~4 to ~10 um. The imager confirmed the
@@ -52,6 +60,9 @@ EXCLUDE_MICE = {
 MAX_CAPILLARY_UM = 6.0
 # Control animals per the imager (2026-12-09); light- and deep-KX sessions with the same Mx are the same animal.
 # The CO2/control group still comes from each session's metadata and sensor; the summary lists disagreements.
+# Deep KX disagrees (decided 2026-12-11, pending the imager's answer): 0921M7 and 0921M8 have a normal ~10% sensor
+# trace and stay CO2 sessions (M7 dilates clearly, M8 only weakly, +2-3%); 0920M2 has no sensor log and no
+# response and stays a control.
 CONTROL_ANIMALS = {"M3", "M5", "M7", "M8"}
 # The ~10% CO2 period = first to last sensor reading >= CO2_LO_PCT (the user's choice, 2026-12-11: the valve times
 # are not recorded, and 9% keeps sessions that peak just under 10%). A plateau outside CO2_LO_PCT-CO2_HI_PCT, or a
@@ -113,12 +124,16 @@ def build_long(meta, cycles, mice, export_dir):
         rows.append(d)
     D = pd.concat(rows, ignore_index=True)
     info = mice.set_index("mouse")
-    D["anes"] = D.file.map(FILE_GROUP)
+    D["anes"] = [anes_group(f, m) for f, m in zip(D.file, D.mouse)]
     D["co2"] = info.CO2Determination.reindex(D.mouse).str.startswith("CO2").to_numpy()
     D["group"] = D.anes + "/" + np.where(D.co2, "CO2", "control")
     D["id"] = D.mouse + "_v" + D.vessel.astype(str)
     D = D[~D.mouse.isin(list(EXCLUDE_MICE))].reset_index(drop=True)
     return D, pd.DataFrame(dropped)
+
+
+def anes_group(file, mouse):
+    return SESSION_ANES.get(mouse, FILE_GROUP[file])
 
 
 def animal_id(mouse):
@@ -321,7 +336,7 @@ def latency_table(D, timing):
             dict(
                 mouse=m,
                 baseline_sd=sd,
-                onset_after_rise_s=after_rise.t.min() - o.co2_rise_s,
+                onset_after_rise_s=np.nan if m in ONSET_NOT_IMAGED else after_rise.t.min() - o.co2_rise_s,
                 peak_rel=mm.rel[pk],
                 peak_after_off_s=mm.t[pk] - o.co2_off_s,
                 back_after_off_s=back.t.min() - o.co2_off_s,
@@ -536,7 +551,7 @@ def plot_co2(cycles, timing, export_dir, fig_dir):
         ax.text(
             0.995,
             0.85,
-            f"{c.mouse.iloc[0]} ({FILE_GROUP[c.file.iloc[0]]} KX)",
+            f"{c.mouse.iloc[0]} ({anes_group(c.file.iloc[0], c.mouse.iloc[0])} KX)",
             transform=ax.transAxes,
             ha="right",
             va="top",
@@ -570,6 +585,8 @@ def write_summary(path, mice, meta, dropped, D, timing, M, L, V):
     if len(dropped):
         s.append(dropped.to_string(index=False))
     s.append(f"Excluded mice: {EXCLUDE_MICE}")
+    s.append(f"Anesthesia group overrides (metadata label, not the file): {SESSION_ANES}")
+    s.append(f"Onset not imaged (onset times left out): {ONSET_NOT_IMAGED}")
     big = V[~V.capillary]
     s.append(
         f"Not capillaries (baseline > {MAX_CAPILLARY_UM:g} um), left out below: {len(big)} of {len(V)} vessels"

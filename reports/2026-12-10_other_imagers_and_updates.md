@@ -62,7 +62,7 @@ The names say "shallow" and "deep" KX, but Yingshan's "shallow" file includes ve
 
 Mike's cut-off. Vessels wider than 6 µm at baseline are still listed in [`vessel_summary.csv`](../results/vessel_summary.csv) (`capillary = False`), but they are left out of everything else. In Qinwen's data (without 0903M9), this removes 28 of 294 vessels instead of 12, leaving 266 capillaries.
 
-What changes: the light-KX CO2 group goes from 120 to 110 capillaries and the light-KX controls from 117 to 112. The share of vessels with sustained dilation is 63% (was 64%) in light KX and 41% (was 43%) in deep KX. The feature report's conclusions all hold: false-positive rates, fitted onsets, z vs. relative size, and no constriction vs. controls at matched times. The numbers in the [2026-12-09 reports](2026-12-09_data_overview.md) were computed with the 8 µm cut. The current numbers are in [`summary.txt`](../results/summary.txt) and [`features_summary.txt`](../results/features_summary.txt).
+What changes: the light-KX CO2 group goes from 120 to 110 capillaries and the light-KX controls from 117 to 112. The share of vessels with sustained dilation is 63% (was 64%) in light KX and 41% (was 43%) in deep KX. The feature report's conclusions all hold: false-positive rates, fitted onsets, z vs. relative size, and no constriction vs. controls at matched times. The numbers in the [2026-12-09 reports](2026-12-09_capillary_diam_response.md) were computed with the 8 µm cut. The current numbers are in [`summary.txt`](../results/summary.txt) and [`features_summary.txt`](../results/features_summary.txt).
 
 ## 10% CO2 line in the heatmaps
 

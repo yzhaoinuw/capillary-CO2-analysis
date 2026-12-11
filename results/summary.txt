@@ -10,16 +10,32 @@ Vessels dropped (row count != stack count): 6
 20260901M4      11    51      52
 20260901M4      12    51      52
 Excluded mice: {'20260903M9': 'woke up at ~17.5 min'}
-Not capillaries (baseline > 8 um), left out below: 12 of 294 vessels
+Not capillaries (baseline > 6 um), left out below: 28 of 294 vessels
             id         group  base_um  dilates
+20260831M2_v10     light/CO2     7.13     True
+20260831M2_v12     light/CO2     6.28     True
+20260831M2_v15     light/CO2     6.73     True
+20260831M2_v23     light/CO2     6.17     True
 20260831M2_v43     light/CO2     8.15    False
+ 20260831M2_v5     light/CO2     7.39     True
+20260831M3_v14 light/control     6.09    False
+ 20260901M4_v4     light/CO2     6.06    False
+ 20260901M4_v6     light/CO2     6.03    False
  20260901M5_v4 light/control    27.33    False
+ 20260901M5_v8 light/control     6.41    False
  20260902M6_v1     light/CO2    10.60     True
+20260902M6_v14     light/CO2     6.60     True
 20260902M6_v19     light/CO2     8.51     True
+20260902M6_v23     light/CO2     6.13     True
 20260902M7_v17 light/control    11.28    False
+20260902M7_v18 light/control     6.79    False
+20260902M7_v28 light/control     6.06    False
+ 20260902M7_v8 light/control     7.05    False
  20260903M8_v1 light/control     8.38    False
 20260908M1_v22     light/CO2     9.78     True
 20260908M1_v28     light/CO2     8.48     True
+20260908M1_v29     light/CO2     7.66     True
+20260920M1_v13      deep/CO2     7.01     True
 20260920M1_v19      deep/CO2    14.43     True
 20260920M1_v22      deep/CO2    14.95     True
  20260920M1_v6      deep/CO2     9.26     True
@@ -36,51 +52,51 @@ Thresholds: 3 x baseline SD, sustained = 3 consecutive stacks; undershoot from r
 
 ## CO2 timing from the sensor (s from first baseline frame)
 
-     mouse                       file  base_pct  plateau_pct  co2_on_s  co2_off_s  washout_s  ds2_start_s  ds2_end_s  ds3_start_s  on_after_ds2_start_s  off_after_ds2_end_s  off_after_ds3_start_s
-20260920M1            Qh_deep KX_.mat       0.0         10.8     313.6      616.6       40.0        295.8      577.4        608.0                  17.8                 39.2                    8.6
-20260920M4            Qh_deep KX_.mat       0.0         11.3     332.6      652.6       43.0        314.1      611.7        633.8                  18.5                 40.8                   18.7
-20260921M6            Qh_deep KX_.mat       0.0          9.7     347.6      737.6       40.0        377.0      677.1        719.9                 -29.4                 60.5                   17.6
-20260921M7            Qh_deep KX_.mat       0.0         10.2     331.8      649.8       40.0        314.0      613.7        637.3                  17.8                 36.1                   12.5
-20260921M8            Qh_deep KX_.mat       0.0         10.9     347.5      667.5       40.0        329.7      629.3        668.9                  17.9                 38.2                   -1.4
-20260921M9            Qh_deep KX_.mat       0.0         10.9     332.6      654.6       41.0        315.1      614.0        648.0                  17.5                 40.6                    6.6
-20260930M4 Qh_deep KX_with_redose.mat       0.0          6.8     339.6      681.6       34.0        323.8      622.6        684.0                  15.8                 58.9                   -2.5
-20260930M6 Qh_deep KX_with_redose.mat       0.0         13.4     329.7      645.7       40.0        312.0      611.2        639.1                  17.6                 34.4                    6.6
-20260908M1           Qh_light KX_.mat       0.0          9.8     348.6      648.6       41.0        331.0      613.0        641.8                  17.6                 35.6                    6.8
-20260902M6           Qh_light KX_.mat       0.0         10.3     321.6      638.6       35.0        305.0      586.7        622.8                  16.5                 51.9                   15.8
-20260903M9           Qh_light KX_.mat       0.0          9.8     333.8      642.8       33.0        317.2      616.0        656.0                  16.6                 26.8                  -13.2
-20260831M2           Qh_light KX_.mat       0.0         10.4     395.6      707.6       35.0        368.3      667.5        711.1                  27.3                 40.1                   -3.5
-20260901M4           Qh_light KX_.mat       0.0          9.5     339.5      682.5       36.0        318.7      617.8        654.8                  20.8                 64.7                   27.8
+     mouse                       file  base_pct  plateau_pct  max_pct  co2_on_s  co2_off_s  reach_target_s  washout_s  ds2_start_s  ds2_end_s  ds3_start_s  on_after_ds2_start_s  off_after_ds2_end_s  off_after_ds3_start_s  target_after_on_s
+20260920M1            Qh_deep KX_.mat       0.0         10.8     10.8     313.6      616.6           336.6       40.0        295.8      577.4        608.0                  17.8                 39.2                    8.6               23.0
+20260920M4            Qh_deep KX_.mat       0.0         11.3     11.4     332.6      652.6           349.6       43.0        314.1      611.7        633.8                  18.5                 40.8                   18.7               17.0
+20260921M6            Qh_deep KX_.mat       0.0          9.7     10.0     347.6      737.6           717.6       40.0        377.0      677.1        719.9                 -29.4                 60.5                   17.6              370.0
+20260921M7            Qh_deep KX_.mat       0.0         10.2     10.3     331.8      649.8           385.8       40.0        314.0      613.7        637.3                  17.8                 36.1                   12.5               54.0
+20260921M8            Qh_deep KX_.mat       0.0         10.9     11.0     347.5      667.5           370.5       40.0        329.7      629.3        668.9                  17.9                 38.2                   -1.4               23.0
+20260921M9            Qh_deep KX_.mat       0.0         10.9     11.0     332.6      654.6           355.6       41.0        315.1      614.0        648.0                  17.5                 40.6                    6.6               23.0
+20260930M4 Qh_deep KX_with_redose.mat       0.0          6.8      6.9     339.6      681.6             NaN       34.0        323.8      622.6        684.0                  15.8                 58.9                   -2.5                NaN
+20260930M6 Qh_deep KX_with_redose.mat       0.0         13.4     13.6     329.7      645.7           338.7       40.0        312.0      611.2        639.1                  17.6                 34.4                    6.6                9.0
+20260908M1           Qh_light KX_.mat       0.0          9.8      9.9     348.6      648.6             NaN       41.0        331.0      613.0        641.8                  17.6                 35.6                    6.8                NaN
+20260902M6           Qh_light KX_.mat       0.0         10.3     10.4     321.6      638.6           358.6       35.0        305.0      586.7        622.8                  16.5                 51.9                   15.8               37.0
+20260903M9           Qh_light KX_.mat       0.0          9.8      9.9     333.8      642.8             NaN       33.0        317.2      616.0        656.0                  16.6                 26.8                  -13.2                NaN
+20260831M2           Qh_light KX_.mat       0.0         10.4     13.0     395.6      707.6           471.6       35.0        368.3      667.5        711.1                  27.3                 40.1                   -3.5               76.0
+20260901M4           Qh_light KX_.mat       0.0          9.5      9.7     339.5      682.5             NaN       36.0        318.7      617.8        654.8                  20.8                 64.7                   27.8                NaN
 
 
 ## Per mouse (medians over vessels; frac = fraction of vessels)
 
         group      mouse  n_vessels  base_um_median  base_cv_median  rel_C_early  rel_C_late  rel_R_early  rel_R_mid  rel_R_late  frac_dilates  frac_undershoot  frac_undershoot_10pct
-     deep/CO2 20260920M1         23           3.889           0.028        1.012       1.066        0.995      0.963       0.981         0.435            0.130                  0.043
+     deep/CO2 20260920M1         22           3.720           0.029        1.012       1.067        0.995      0.963       0.978         0.409            0.136                  0.045
  deep/control 20260920M2         22           4.116           0.047        1.019       0.999        1.002      1.018       1.032         0.000            0.000                  0.000
-    light/CO2 20260831M2         51           4.229           0.030        1.033       1.093        0.998      0.951       0.981         0.588            0.235                  0.098
-    light/CO2 20260901M4         17           3.858           0.037        1.061       1.092        1.052      1.029       1.009         0.353            0.059                  0.000
-    light/CO2 20260902M6         25           4.673           0.029        1.060       1.161        1.053      0.995       0.978         0.880            0.200                  0.160
-    light/CO2 20260908M1         27           4.358           0.036        1.077       1.160        1.027      1.002       1.024         0.704            0.148                  0.074
-light/control 20260831M3         29           4.482           0.056        0.991       0.988        0.989      0.985       0.955         0.000            0.000                  0.207
-light/control 20260901M5         14           3.718           0.036        0.995       0.979        0.995      1.014       1.035         0.000            0.000                  0.000
-light/control 20260902M7         35           4.112           0.020        0.998       0.989        0.986      0.980       0.968         0.000            0.200                  0.000
+    light/CO2 20260831M2         46           4.065           0.031        1.030       1.086        0.996      0.953       0.974         0.543            0.217                  0.109
+    light/CO2 20260901M4         15           3.741           0.035        1.064       1.095        1.052      1.024       1.010         0.400            0.067                  0.000
+    light/CO2 20260902M6         23           4.647           0.029        1.055       1.144        1.057      0.995       0.984         0.870            0.130                  0.130
+    light/CO2 20260908M1         26           4.282           0.035        1.088       1.160        1.024      0.998       1.022         0.692            0.154                  0.077
+light/control 20260831M3         28           4.439           0.056        0.989       0.985        0.986      0.985       0.955         0.000            0.000                  0.214
+light/control 20260901M5         13           3.688           0.036        0.996       0.974        0.994      1.013       1.035         0.000            0.000                  0.000
+light/control 20260902M7         32           4.058           0.020        0.997       0.988        0.982      0.977       0.967         0.000            0.219                  0.000
 light/control 20260903M8         39           4.081           0.018        0.990       0.982        0.977      0.976       0.985         0.000            0.231                  0.000
 
 
 ## Per group (fraction of vessels)
 
         group  dilates  undershoot  undershoot_10pct
-     deep/CO2     0.43        0.13              0.04
+     deep/CO2     0.41        0.14              0.05
  deep/control     0.00        0.00              0.00
-    light/CO2     0.64        0.18              0.09
+    light/CO2     0.63        0.16              0.09
 light/control     0.00        0.14              0.05
 
 
 ## Median trace latencies, CO2 mice (s; relative to sensor on/off)
 
      mouse  baseline_sd  onset_after_on_s  peak_rel  peak_after_off_s  back_after_off_s  min_rel_8min_after_off
-20260831M2        0.017            52.847     1.135            14.039            60.382                   0.928
-20260901M4        0.013            12.844     1.119          -214.230            98.578                   0.966
-20260902M6        0.009            37.172     1.227          -105.395           103.282                   0.969
-20260908M1        0.016            14.045     1.190          -154.876            68.924                   0.968
-20260920M1        0.011            35.714     1.099             1.258            44.935                   0.960
+20260831M2        0.018            52.847     1.133            14.039            60.382                   0.924
+20260901M4        0.012            12.844     1.121          -214.230            98.578                   0.964
+20260902M6        0.010            37.172     1.232          -105.395            81.366                   0.968
+20260908M1        0.015            14.045     1.190          -154.876            68.924                   0.961
+20260920M1        0.012            57.457     1.103             1.258            44.935                   0.955

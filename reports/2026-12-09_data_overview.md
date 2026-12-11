@@ -2,6 +2,8 @@
 
 *2026-12-09. Code: [`export_mat.m`](../export_mat.m) then [`capillary_co2.py`](../capillary_co2.py). Results: [`results/`](../results/) and [`figures/`](../figures/), all numbers in [`summary.txt`](../results/summary.txt). Preliminary. Written to get oriented before the first call with Mike. Updated the same day with Qinwen's answers ([below](#answers-from-qinwen-2026-12-09)): 0903M9 and vessels over 8 µm are now left out, and the numbers below reflect that.*
 
+> **Update 2026-12-10:** the capillary cut-off is now 6 µm (Mike), not 8 µm. `results/` and `figures/` now use it, so their counts differ slightly from the numbers below; the conclusions hold. See the [2026-12-10 report](2026-12-10_other_imagers_and_updates.md#capillary-cut-off-6-µm).
+
 ## Summary
 
 - **What's there:** 3 files, 20 imaging sessions, but **diameter data for only 11 of them** (345 vessels). After the exclusions, 10 sessions and 282 capillaries (14–51 per mouse) remain:
@@ -56,7 +58,7 @@
 
 ![Heatmaps](../figures/heatmaps_relative_diameter.png)
 
-*Figure 3. Every vessel, per mouse (rows sorted by response at the end of CO2). Red = wider than baseline, blue = narrower. Lines: start (solid) and end (dashed) of the second imaging run.*
+*Figure 3. Every vessel, per mouse (rows sorted by response at the end of CO2). Red = wider than baseline, blue = narrower. Lines: start (solid) and end (dashed) of the second imaging run; dotted (added 2026-12-10) = CO2 sensor first reads 10%.*
 
 | Mouse | KX | Vessels | Median at end of CO2 | Sustained dilation | Peak of median trace | Onset after CO2 on | Peak vs. CO2 off |
 |---|---|---|---|---|---|---|---|

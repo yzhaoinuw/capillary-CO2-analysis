@@ -8,6 +8,22 @@ If today's date already has a `## YYYY-MM-DD` header at the top, add a new `###`
 
 Update this log at the end of any substantive work session unless the user explicitly asks not to document it. **The log records decisions about the project, not the content of the work produced** — the diff already says what changed. See [Work Log Discipline](treaty_conventions.md#work-log-discipline) for what counts as substantive and what to skip.
 
+## 2026-12-10
+
+### Other imagers' data, 6 µm cut-off, 10% CO2 line (claude-opus-5-5, effort low)
+
+- Requests (from Mike and Qinwen, via the user): compare the 6 new `.mat` files from the other imagers (Stella, Yingshan) with Qinwen's; use 6 µm as the capillary cut-off; mark when CO2 reaches 10% in the heatmaps. The user also made the GitHub repo public with Mike's OK, and `AGENTS.md` now says so.
+- New files compared, not analysed: they have no `ReadTables` (no frame clock, sensor log, HR/RESP or imaging settings), only an Air/CO2_10 label per row. Times can't be put in seconds, so folding them into `capillary_co2.py` waits on Mike's answer about timing. The report's comparison came from a one-off script on the export, not repo code.
+- `export_mat` now takes file patterns and defaults to `Qh_*.mat`. Otherwise a plain rerun would pull the new files into `data/export/` and break the main analysis. It also records the imager and skips sessions without timing tables. Qinwen's re-export is byte-identical except for the new `imager` column in `_mice.csv`.
+- 10% line = the first sensor sample ≥ 10% (`reach_target_s`). The sensor is clean at 1 Hz: a 5-sample median gives the same times. Two CO2 sessions in the heatmap peak at 9.7% and 9.9%, so they get no line and a title note, rather than a made-up crossing. A plateau-based fallback is left for Mike to decide.
+- The heatmap's solid and dashed lines are still the CO2 run boundaries, not the sensor's on/off. They were left unchanged because the request treated them as CO2 start/end. The new report points out the difference and offers to switch.
+- 6 µm: 28 of 294 vessels out (was 12). The group fractions and all of the feature report's conclusions hold. The 2026-12-09 reports keep their 8 µm numbers, with an update note at the top, instead of being rewritten.
+- Verification:
+  - `matlab -batch "export_mat"` (Qinwen's export compared with a copy of the previous one: only `_mice.csv` differs) and the `export_others` call from the report header
+  - `python -m pytest -q tests`: 8 passed (new: the 10% time, and the case where 10% is never reached); `black -l 110 --check capillary_co2.py features.py tests`
+  - `python capillary_co2.py`, `python features.py`: the diffs of `summary.txt` and `features_summary.txt` change only through the 6 µm cut and the new timing columns. The heatmap was looked at.
+  - `~/.local/venvs/treaty/bin/treaty validate .`
+
 ## 2026-12-09
 
 ### First pass at the response features (claude-opus-5-5, effort low)

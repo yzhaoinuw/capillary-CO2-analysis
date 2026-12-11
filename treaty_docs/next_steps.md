@@ -6,10 +6,21 @@ Use this checklist alongside `work_log.md`.
 
 Active threads — read these first to know what work is in flight:
 
+- [Other imagers' data](#other-imagers-data-claude-opus-5-5-effort-low): Stella's and Yingshan's files compared with Qinwen's on 2026-12-10. They have no timing or sensor data. Next: send the report's questions to Mike, starting with timing.
 - [Data overview and questions for Mike](#data-overview-and-questions-for-mike-claude-opus-5-5-effort-low): Qinwen (imager) answered most questions on 2026-12-09, and the analysis now applies his answers. Next: send him the follow-up questions (deep-KX control mismatch first). Settle the anesthesia measure with Mike.
 - [Response features](#response-features-claude-opus-5-5-effort-low): first pass at Mike's definitions done; next, discuss the report with him.
 
 When an agent (or human) creates or significantly updates a thread/plan here, include model + version, effort/thinking mode, and token budget (if known) in parentheses after the thread name or at the end of the status line, using the same compact convention as `work_log.md`.
+
+## Other imagers' data (claude-opus-5-5, effort low)
+
+Status: compared 2026-12-10 (`reports/2026-12-10_other_imagers_and_updates.md`). Exported to `data/export_others/`, not in the analysis. The same session also switched the capillary cut-off to 6 µm and added the 10% CO2 line to the heatmaps, both at Mike's request.
+
+Remaining work:
+
+- [ ] Send Mike the report's [questions](../reports/2026-12-10_other_imagers_and_updates.md#questions-for-mike-and-the-imagers). Timing comes first: the original microscope files or the time per row, and the CO2 sensor logs.
+- [ ] Ask whether the 10% line should fall back to a share of the plateau for sessions that peak just under 10% (0901M4 9.7%, 0908M1 9.9%). Also ask whether the heatmap's solid and dashed lines should move from run boundaries to the sensor's on/off times.
+- [ ] Once timing is settled: load the label-only format in `capillary_co2.py` (row labels instead of `_cycles.csv` datasets, per-vessel diameter column names), with unique animal IDs across imagers and imager as a factor.
 
 ## Data overview and questions for Mike (claude-opus-5-5, effort low)
 

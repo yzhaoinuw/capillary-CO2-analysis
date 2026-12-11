@@ -14,9 +14,9 @@ Describe the path from "user invokes the app" to "result". List each layer brief
 
 ### 1. Entrypoint
 
-[`export_mat.m`](export_mat.m), `export_mat(SRC, OUT)`
+[`export_mat.m`](export_mat.m), `export_mat(SRC, OUT, PATTERNS)`
 
-- Loads every `.mat` in SRC and writes `_mice.csv`, `_meta.csv`, `_cycles.csv`, one CSV per vessel and one raw CO2 log per session to OUT (default `data/export/`). See [User Data Expectations](#user-data-expectations).
+- Loads the `.mat` files in SRC that match PATTERNS (default `Qh_*.mat`, Qinwen's) and writes `_mice.csv`, `_meta.csv`, `_cycles.csv`, one CSV per vessel and one raw CO2 log per session to OUT (default `data/export/`). See [User Data Expectations](#user-data-expectations).
 - Run only when the source data change.
 
 ### 2. Main module
@@ -25,7 +25,7 @@ Describe the path from "user invokes the app" to "result". List each layer brief
 
 - `build_long`: one row per vessel × stack with time, run (dataset) and stack number. Drops vessels whose row count doesn't match the stack count, and the sessions in `EXCLUDE_MICE`. Vessels over `MAX_CAPILLARY_UM` are flagged in `vessel_table` and left out of the rest.
 - `add_relative`: diameter ÷ the vessel's baseline mean; phase labels (`B`, `C_early`/`C_late` = CO2 stacks 1–4 / 5+, `R_early`/`R_mid`/`R_late` = recovery stacks 1–8 / 9–16 / 17+).
-- `co2_timing` / `timing_table`: CO2 on/off from the sensor log (halfway crossings), washout time.
+- `co2_timing` / `timing_table`: CO2 on/off from the sensor log (halfway crossings), first time at `CO2_TARGET_PCT` (10%), washout time.
 - `vessel_table`, `mouse_table`, `latency_table`: per-vessel phase medians and dilation/undershoot flags (3 baseline SDs, 3 consecutive stacks); per-mouse medians and fractions; onset/peak/recovery times of each CO2 mouse's median trace.
 - `plot_heatmaps`, `plot_traces`, `plot_co2`: the three figures (PNG + PDF).
 
@@ -137,4 +137,4 @@ Not blockers, just places where intent would help future agents:
 - Which mice are the same animal across light/deep/redose sessions (repeated-measures design?).
 - Whether the "Only Baseline" sessions 0831M3 and 0902M7 really had no CO2.
 - Frame clock vs. `TiffDataset.startTime` (~20 s apart) as the true run start.
-- Feature definitions (onset, peak, time dilated, recovery, constriction) and whether large (> 8 µm) vessels are excluded.
+- Feature definitions (onset, peak, time dilated, recovery, constriction). The capillary cut-off is 6 µm (Mike, 2026-12-10).

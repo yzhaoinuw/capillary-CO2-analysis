@@ -34,7 +34,7 @@ python features.py                                           # response features
 python -m pytest -q tests
 ```
 
-`export_mat(SRC, OUT)` and `python capillary_co2.py --export DIR --dataset NAME` handle another data drop.
+`export_mat(SRC, OUT)` and `python capillary_co2.py --export DIR --dataset NAME` handle another data drop. `export_mat` reads only Qinwen's `Qh_*.mat` files by default; `export_mat(SRC, OUT, PATTERNS)` exports others (the other imagers' files have no timing or sensor data, so `capillary_co2.py` can't analyse them yet).
 
 ## Input
 

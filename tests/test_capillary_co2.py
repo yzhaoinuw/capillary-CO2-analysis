@@ -23,6 +23,15 @@ def test_co2_timing_finds_half_crossings():
     r = cc.co2_timing(t, c, ds1_end=290, ds2_start=300, ds2_end=600)
     assert r["co2_on_s"] == 320 and r["co2_off_s"] == 639
     assert abs(r["plateau_pct"] - 10) < 1e-9 and r["washout_s"] == 1
+    assert r["reach_target_s"] == 320 and r["max_pct"] == 10
+
+
+def test_co2_timing_target_never_reached():
+    t = np.arange(0, 1200.0)
+    c = np.full_like(t, 0.04)
+    c[(t >= 320) & (t < 640)] = 9.7
+    r = cc.co2_timing(t, c, ds1_end=290, ds2_start=300, ds2_end=600)
+    assert np.isnan(r["reach_target_s"]) and r["co2_on_s"] == 320
 
 
 def test_relative_diameter_is_one_over_baseline():

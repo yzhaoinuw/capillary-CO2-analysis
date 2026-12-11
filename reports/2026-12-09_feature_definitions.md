@@ -2,6 +2,8 @@
 
 *2026-12-09. Code: [`features.py`](../features.py), run after [`capillary_co2.py`](../capillary_co2.py). All numbers: [`results/features_summary.txt`](../results/features_summary.txt); per vessel: [`results/vessel_features.csv`](../results/vessel_features.csv). Preliminary, for discussion with Mike. Same data as the [overview](2026-12-09_data_overview.md): 10 sessions and 282 capillaries (0903M9 and vessels over 8 µm left out).*
 
+> **Update 2026-12-10:** the capillary cut-off is now 6 µm (Mike), not 8 µm. `results/` and `figures/` now use it, so their counts differ slightly from the numbers below; the conclusions hold. See the [2026-12-10 report](2026-12-10_other_imagers_and_updates.md#capillary-cut-off-6-µm).
+
 ## Summary
 
 - **Threshold onset at z ≥ 2 picks up too much noise as written.** A single stack above 2 SD "finds" an onset in 20% of light-KX control vessels and 55% of the deep-KX control's vessels. Requiring **2 stacks in a row** (two measurements ~22 s apart, not continuous dilation; see [below](#how-often-each-definition-finds-a-response)) cuts this to 3% (light) and 18% (deep) while still catching 87% of light-KX CO2 vessels.

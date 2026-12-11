@@ -36,6 +36,24 @@
 | 5 | In 0921M6 the gas started 46 s before the CO2 imaging run, during the break. The sensor already read 9.7% at the run's first stack. | **0921M6's onset times are left out.** Its peak and recovery are kept. Its baseline is unaffected: the gas came on 30 s after the baseline run ended. | The dilation started while nothing was imaged. | None for peak and recovery. |
 | 6 | 0921M8's depth-band folders are single numbers (45, 75, 105, 135, 151) instead of slice ranges (`1-30`, `31-60`, …). | **Each number is the middle slice of its band.** | 45, 75, 105, 135 are the middles of 31–60, 61–90, … | Its capillaries' times within the stack shift by ~2 s (15 slices of a ~21 s stack). |
 
+## How the response rules came about
+
+Every rule measures a capillary against its own baseline: z = (diameter − baseline mean) ÷ baseline SD, using the 13 baseline stacks. So z = 2 means 2 baseline SDs above the capillary's usual width. The rules mix Mike's definitions with a few we added:
+
+| Rule | Used for | Source |
+|---|---|---|
+| **Onset:** first stack with z ≥ 2 | onset time | Mike (2026-12-09) |
+| **Recovery:** back within 2 SD (z < 2) | recovery time, time dilated | Mike |
+| **Peak:** the maximum | peak size and time | Mike |
+| **Constriction:** CO2 vs. controls at matched times | constriction | Mike |
+| **Fitted onset:** time to 10% of a fitted peak | fitted onset | the Nature Comms 2024 paper Mike pointed to |
+| **2 stacks in a row at z ≥ 2** | "Responding" (which capillaries count, and whose onsets and peaks go into the medians) | ours. Mike's single-stack rule also fires in 22–55% of control capillaries (table below); requiring 2 in a row cuts that to 4–14%. |
+| **Accept a fit only if its peak is ≥ 2 SD** | fitted onset | ours, to keep fits to noise out |
+| **Sustained dilation:** z ≥ 3 for 3 stacks in a row during CO2 | the "Sustained dilation" column | ours, from the first look at the data, before Mike's definitions. A strict check that CO2 and control separate: no control capillary passes it. |
+| **Sustained undershoot:** z ≤ −3 for 3 stacks, from the 5th recovery stack on | the undershoot counts in [`summary.txt`](../results/summary.txt) | ours, same origin |
+
+So "Responding" and "Sustained dilation" in the tables below are two different rules: the first is Mike's 2-SD threshold plus our 2-in-a-row requirement, the second is our stricter 3-SD rule. If Mike prefers one scale, the other can be dropped.
+
 ## Results
 
 ### Light vs. deep KX
@@ -109,3 +127,4 @@ Control capillaries drift slowly over the ~20 min, without any CO2. During the C
 4. **0921M8's band folders** (45, 75, 105, 135, 151): is each the middle slice of a 30-slice band?
 5. **0921M6:** the gas went on ~46 s before the CO2 imaging run. Was that intended?
 6. **Control drift:** deep-KX controls drift slightly upward over 20 min (0920M2 and 0921M5 end ~3% above baseline), and most light-KX controls slightly downward (0831M3 ends 4% below). Is anything known that would explain it, such as the anesthesia wearing off or the focus drifting?
+7. **Response rules** ([how they came about](#how-the-response-rules-came-about)): keep both the 2-SD rule (with 2 stacks in a row) and our 3-SD sustained rule, or settle on one?

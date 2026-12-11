@@ -19,7 +19,7 @@ Status: compared 2026-12-10 (`reports/2026-12-10_other_imagers_and_updates.md`).
 Remaining work:
 
 - [ ] Send Mike the report's [questions](../reports/2026-12-10_other_imagers_and_updates.md#questions-for-mike-and-the-imagers). Timing comes first: the original microscope files or the time per row, and the CO2 sensor logs.
-- [ ] Ask whether the 10% line should fall back to a share of the plateau for sessions that peak just under 10% (0901M4 9.7%, 0908M1 9.9%). Also ask whether the heatmap's solid and dashed lines should move from run boundaries to the sensor's on/off times.
+- [x] 10% line and heatmap lines: settled by the user on 2026-12-11. CO2 on/off = first / last sensor reading ≥ 9%, with notes; run breaks drawn as grey columns.
 - [ ] Once timing is settled: load the label-only format in `capillary_co2.py` (row labels instead of `_cycles.csv` datasets, per-vessel diameter column names), with unique animal IDs across imagers and imager as a factor.
 
 ## Data overview and questions for Mike (claude-opus-5-5, effort low)
@@ -28,6 +28,8 @@ Status: first pass done 2026-12-09. Qinwen's answers applied the same day. Repor
 
 Remaining work:
 
+- [ ] Send Mike [`reports/2026-12-11_co2_timing.md`](../reports/2026-12-11_co2_timing.md) (how CO2 is now timed, with the sensor strips in the heatmaps) and its 4 questions.
+- [ ] When Mike or Qinwen answer an item in [`experiment_background.md`](../experiment_background.md#what-we-dont-know-yet) (dye, gas delivery, window/dura, depth setting, redose, projection), update it there.
 - [x] Qinwen answered Q1–3, 5–7 and part of 8. Applied: 0903M9 excluded, vessels > 8 µm out, light-KX controls confirmed, sensor timing kept (±3 s).
 - [ ] Send Qinwen the [follow-up questions](../reports/2026-12-09_data_overview.md#follow-up-questions): the deep-KX control mismatch (M7/M8 got CO2, M2 "Only Baseline"), the redose animal IDs, diameter-group cut-offs, and the projection type.
 - [ ] Waiting on Qinwen: the deep-KX vessel measurements, and which stack is missing in 0901M4 v7–v12.

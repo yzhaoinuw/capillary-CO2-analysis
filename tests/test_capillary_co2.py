@@ -16,22 +16,56 @@ def test_sustained_needs_consecutive_run():
     assert cc.sustained([0, 1, 0, 1, 1, 1, 0], k=3)
 
 
-def test_co2_timing_finds_half_crossings():
+def test_co2_timing_is_first_and_last_reading_at_9_pct():
     t = np.arange(0, 1200.0)
     c = np.full_like(t, 0.04)
-    c[(t >= 320) & (t < 640)] = 10.0  # step on at 320 s, off at 640 s
+    c[(t >= 300) & (t < 330)] = np.linspace(0, 10, 30)  # 30-s rise: 9% is reached at 327 s
+    c[(t >= 330) & (t < 640)] = 10.0
     r = cc.co2_timing(t, c, ds1_end=290, ds2_start=300, ds2_end=600)
-    assert r["co2_on_s"] == 320 and r["co2_off_s"] == 639
-    assert abs(r["plateau_pct"] - 10) < 1e-9 and r["washout_s"] == 1
-    assert r["reach_target_s"] == 320 and r["max_pct"] == 10
+    assert r["co2_on_s"] == 327 and r["co2_off_s"] == 639
+    assert abs(r["plateau_pct"] - 10) < 1e-9 and r["washout_s"] == 1 and r["max_pct"] == 10
+    assert r["co2_rise_s"] == 301 and r["rise_to_9_s"] == 26  # first reading >= 0.1% of the climb
+    assert cc.co2_note(r["plateau_pct"], r["max_pct"], r["rise_to_9_s"]) == ""
+    assert cc.co2_note(10.4, 13.0, 94) == "slow rise: 94 s from rise start to 9%"
 
 
-def test_co2_timing_target_never_reached():
+def test_co2_rise_start_is_the_unbroken_climb_to_9_pct():
+    t = np.arange(0, 1200.0)
+    c = np.full_like(t, 0.04)
+    c[100:103] = 0.5  # a brief blip back to room air is not the rise
+    c[(t >= 310) & (t < 360)] = 7.0  # a shelf at 7% before 9% is part of the climb
+    c[(t >= 360) & (t < 640)] = 10.0
+    r = cc.co2_timing(t, c, ds1_end=290, ds2_start=300, ds2_end=600)
+    assert r["co2_rise_s"] == 310 and r["co2_on_s"] == 360 and r["rise_to_9_s"] == 50
+
+
+def test_co2_timing_just_under_10_pct_is_kept_with_a_note():
     t = np.arange(0, 1200.0)
     c = np.full_like(t, 0.04)
     c[(t >= 320) & (t < 640)] = 9.7
     r = cc.co2_timing(t, c, ds1_end=290, ds2_start=300, ds2_end=600)
-    assert np.isnan(r["reach_target_s"]) and r["co2_on_s"] == 320
+    assert r["co2_on_s"] == 320 and r["co2_off_s"] == 639
+    assert cc.co2_note(r["plateau_pct"], r["max_pct"]) == "sensor peaks at 9.7%"
+
+
+def test_co2_timing_never_at_9_pct():
+    t = np.arange(0, 1200.0)
+    c = np.full_like(t, 0.04)
+    c[(t >= 320) & (t < 640)] = 6.8
+    r = cc.co2_timing(t, c, ds1_end=290, ds2_start=300, ds2_end=600)
+    assert np.isnan(r["co2_on_s"]) and np.isnan(r["co2_off_s"]) and np.isnan(r["washout_s"])
+    assert r["co2_rise_s"] == 320  # still marked: CO2 did arrive
+    assert "no ~10% period" in cc.co2_note(r["plateau_pct"], r["max_pct"])
+    assert cc.co2_note(13.4, 13.6) == "plateau 13.4%"
+
+
+def test_heatmap_cells_leave_the_run_breaks_empty():
+    c = pd.DataFrame(
+        dict(dataset=[1, 1, 2, 2], stack=[1, 2, 1, 2], t_start_s=[0, 22, 60, 82], t_end_s=[20, 42, 80, 102])
+    )
+    edges, vals = cc._cell_edges(c, np.array([[1.0, 2.0, 3.0, 4.0]]))
+    assert list(edges) == [0, 22, 42, 60, 82, 102]
+    assert np.isnan(vals[0, 2]) and list(vals[0, [0, 1, 3, 4]]) == [1, 2, 3, 4]
 
 
 def test_relative_diameter_is_one_over_baseline():

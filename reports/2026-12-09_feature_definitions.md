@@ -4,6 +4,8 @@
 
 > **Update 2026-12-10:** the capillary cut-off is now 6 µm (Mike), not 8 µm. `results/` and `figures/` now use it, so their counts differ slightly from the numbers below; the conclusions hold. See the [2026-12-10 report](2026-12-10_other_imagers_and_updates.md#capillary-cut-off-6-µm).
 
+> **Update 2026-12-11:** the CO2 times are no longer the halfway crossings. Dilation onsets are now timed from the CO2 rise start (the sensor leaves room air, ~18 s before the old halfway time), so they come out 11–16 s longer than below (median over responding vessels: first stack above 2 SD 37 → 53 s, fitted onset 22 → 33 s). CO2 on/off is now the first / last sensor reading ≥ 9% (the ~10% period), so peak and recovery times shift by about 10 s. Detection rates and conclusions hold. The heatmaps and traces now show the sensor above each mouse, with the rise start dotted and the ~10% period solid/dashed; the dotted 10% line is gone. Definitions and per-session numbers: [2026-12-11 report](2026-12-11_co2_timing.md).
+
 ## Summary
 
 - **Threshold onset at z ≥ 2 picks up too much noise as written.** A single stack above 2 SD "finds" an onset in 20% of light-KX control vessels and 55% of the deep-KX control's vessels. Requiring **2 stacks in a row** (two measurements ~22 s apart, not continuous dilation; see [below](#how-often-each-definition-finds-a-response)) cuts this to 3% (light) and 18% (deep) while still catching 87% of light-KX CO2 vessels.

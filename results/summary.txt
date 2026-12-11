@@ -50,22 +50,22 @@ Not capillaries (baseline > 6 um), left out below: 28 of 294 vessels
 
 Thresholds: 3 x baseline SD, sustained = 3 consecutive stacks; undershoot from recovery stack 5
 
-## CO2 timing from the sensor (s from first baseline frame)
+## CO2 from the sensor: rise start (climb from room air, >= 0.1%) and the ~10% period (first / last reading >= 9%); s from first baseline frame
 
-     mouse                       file  base_pct  plateau_pct  max_pct  co2_on_s  co2_off_s  reach_target_s  washout_s  ds2_start_s  ds2_end_s  ds3_start_s  on_after_ds2_start_s  off_after_ds2_end_s  off_after_ds3_start_s  target_after_on_s
-20260920M1            Qh_deep KX_.mat       0.0         10.8     10.8     313.6      616.6           336.6       40.0        295.8      577.4        608.0                  17.8                 39.2                    8.6               23.0
-20260920M4            Qh_deep KX_.mat       0.0         11.3     11.4     332.6      652.6           349.6       43.0        314.1      611.7        633.8                  18.5                 40.8                   18.7               17.0
-20260921M6            Qh_deep KX_.mat       0.0          9.7     10.0     347.6      737.6           717.6       40.0        377.0      677.1        719.9                 -29.4                 60.5                   17.6              370.0
-20260921M7            Qh_deep KX_.mat       0.0         10.2     10.3     331.8      649.8           385.8       40.0        314.0      613.7        637.3                  17.8                 36.1                   12.5               54.0
-20260921M8            Qh_deep KX_.mat       0.0         10.9     11.0     347.5      667.5           370.5       40.0        329.7      629.3        668.9                  17.9                 38.2                   -1.4               23.0
-20260921M9            Qh_deep KX_.mat       0.0         10.9     11.0     332.6      654.6           355.6       41.0        315.1      614.0        648.0                  17.5                 40.6                    6.6               23.0
-20260930M4 Qh_deep KX_with_redose.mat       0.0          6.8      6.9     339.6      681.6             NaN       34.0        323.8      622.6        684.0                  15.8                 58.9                   -2.5                NaN
-20260930M6 Qh_deep KX_with_redose.mat       0.0         13.4     13.6     329.7      645.7           338.7       40.0        312.0      611.2        639.1                  17.6                 34.4                    6.6                9.0
-20260908M1           Qh_light KX_.mat       0.0          9.8      9.9     348.6      648.6             NaN       41.0        331.0      613.0        641.8                  17.6                 35.6                    6.8                NaN
-20260902M6           Qh_light KX_.mat       0.0         10.3     10.4     321.6      638.6           358.6       35.0        305.0      586.7        622.8                  16.5                 51.9                   15.8               37.0
-20260903M9           Qh_light KX_.mat       0.0          9.8      9.9     333.8      642.8             NaN       33.0        317.2      616.0        656.0                  16.6                 26.8                  -13.2                NaN
-20260831M2           Qh_light KX_.mat       0.0         10.4     13.0     395.6      707.6           471.6       35.0        368.3      667.5        711.1                  27.3                 40.1                   -3.5               76.0
-20260901M4           Qh_light KX_.mat       0.0          9.5      9.7     339.5      682.5             NaN       36.0        318.7      617.8        654.8                  20.8                 64.7                   27.8                NaN
+     mouse                       file  base_pct  plateau_pct  max_pct  co2_rise_s  co2_on_s  co2_off_s  co2_s  rise_to_9_s  washout_s  ds2_start_s  ds2_end_s  ds3_start_s  rise_after_ds2_start_s  on_after_ds2_start_s  off_after_ds2_end_s  off_after_ds3_start_s                                           note
+20260920M1            Qh_deep KX_.mat       0.0         10.8     10.8       296.6     326.6      607.6  281.0         30.0       49.0        295.8      577.4        608.0                     0.8                  30.8                 30.2                   -0.4                                               
+20260920M4            Qh_deep KX_.mat       0.0         11.3     11.4       315.6     343.6      643.6  300.0         28.0       52.0        314.1      611.7        633.8                     1.5                  29.5                 31.8                    9.7                                  plateau 11.3%
+20260921M6            Qh_deep KX_.mat       0.0          9.7     10.0       330.6     365.6      725.6  360.0         35.0       52.0        377.0      677.1        719.9                   -46.4                 -11.4                 48.5                    5.6                                               
+20260921M7            Qh_deep KX_.mat       0.0         10.2     10.3       315.8     348.8      638.8  290.0         33.0       51.0        314.0      613.7        637.3                     1.8                  34.8                 25.1                    1.5                                               
+20260921M8            Qh_deep KX_.mat       0.0         10.9     11.0       330.5     360.5      657.5  297.0         30.0       50.0        329.7      629.3        668.9                     0.9                  30.9                 28.2                  -11.4                                               
+20260921M9            Qh_deep KX_.mat       0.0         10.9     11.0       315.6     345.6      644.6  299.0         30.0       51.0        315.1      614.0        648.0                     0.5                  30.5                 30.6                   -3.4                                               
+20260930M4 Qh_deep KX_with_redose.mat       0.0          6.8      6.9       322.6       NaN        NaN    NaN          NaN        NaN        323.8      622.6        684.0                    -1.2                   NaN                  NaN                    NaN sensor peaks at 6.9%, never 9%: no ~10% period
+20260930M6 Qh_deep KX_with_redose.mat       0.0         13.4     13.6       312.7     335.7      640.7  305.0         23.0       45.0        312.0      611.2        639.1                     0.6                  23.6                 29.4                    1.6                                  plateau 13.4%
+20260908M1           Qh_light KX_.mat       0.0          9.8      9.9       332.6     371.6      634.6  263.0         39.0       55.0        331.0      613.0        641.8                     1.6                  40.6                 21.6                   -7.2                           sensor peaks at 9.9%
+20260902M6           Qh_light KX_.mat       0.0         10.3     10.4       305.6     337.6      627.6  290.0         32.0       46.0        305.0      586.7        622.8                     0.5                  32.5                 40.9                    4.8                                               
+20260903M9           Qh_light KX_.mat       0.0          9.8      9.9       317.8     354.8      630.8  276.0         37.0       45.0        317.2      616.0        656.0                     0.6                  37.6                 14.8                  -25.2                           sensor peaks at 9.9%
+20260831M2           Qh_light KX_.mat       0.0         10.4     13.0       373.6     467.6      697.6  230.0         94.0       45.0        368.3      667.5        711.1                     5.3                  99.3                 30.1                  -13.5          slow rise: 94 s from rise start to 9%
+20260901M4           Qh_light KX_.mat       0.0          9.5      9.7       323.5     366.5      670.5  304.0         43.0       48.0        318.7      617.8        654.8                     4.8                  47.8                 52.7                   15.8                           sensor peaks at 9.7%
 
 
 ## Per mouse (medians over vessels; frac = fraction of vessels)
@@ -92,11 +92,11 @@ light/control 20260903M8         39           4.081           0.018        0.990
 light/control     0.00        0.14              0.05
 
 
-## Median trace latencies, CO2 mice (s; relative to sensor on/off)
+## Median trace latencies, CO2 mice (s; onset from the CO2 rise start, the rest from the end of the ~10% period)
 
-     mouse  baseline_sd  onset_after_on_s  peak_rel  peak_after_off_s  back_after_off_s  min_rel_8min_after_off
-20260831M2        0.018            52.847     1.133            14.039            60.382                   0.924
-20260901M4        0.012            12.844     1.121          -214.230            98.578                   0.964
-20260902M6        0.010            37.172     1.232          -105.395            81.366                   0.968
-20260908M1        0.015            14.045     1.190          -154.876            68.924                   0.961
-20260920M1        0.012            57.457     1.103             1.258            44.935                   0.955
+     mouse  baseline_sd  onset_after_rise_s  peak_rel  peak_after_off_s  back_after_off_s  min_rel_8min_after_off
+20260831M2        0.018              74.847     1.133            24.039            70.382                   0.924
+20260901M4        0.012               5.681     1.121          -202.230           110.578                   0.964
+20260902M6        0.010              53.172     1.232           -94.395            92.366                   0.968
+20260908M1        0.015               8.242     1.190          -140.876            82.924                   0.961
+20260920M1        0.012              74.457     1.103            10.258            53.935                   0.955

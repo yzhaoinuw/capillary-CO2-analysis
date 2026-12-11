@@ -2,6 +2,8 @@
 
 *2026-12-10. Code: [`export_mat.m`](../export_mat.m), [`capillary_co2.py`](../capillary_co2.py). The new files are exported with `export_mat(SRC, 'data/export_others', {'Baseline*.mat', 'Capillary*.mat', '*summary.mat'})`. They are not in the analysis yet; the comparison below was run as a one-off script on that export.*
 
+> **Update 2026-12-11:** the CO2 times are no longer the halfway crossings. Dilation onsets are now timed from the CO2 rise start (the sensor leaves room air, ~18 s before the old halfway time), so they come out 11–16 s longer than below (median over responding vessels: first stack above 2 SD 37 → 53 s, fitted onset 22 → 33 s). CO2 on/off is now the first / last sensor reading ≥ 9% (the ~10% period), so peak and recovery times shift by about 10 s. Detection rates and conclusions hold. The heatmaps and traces now show the sensor above each mouse, with the rise start dotted and the ~10% period solid/dashed; the dotted 10% line is gone. Definitions and per-session numbers: [2026-12-11 report](2026-12-11_co2_timing.md).
+
 ## Summary
 
 - **Six new files from two more imagers:** Stella (3 files, one per depth band: 0–100, 100–200 and 200–300 µm) and Yingshan (light KX, deep KX and one baseline-only session). Together they add 28 sessions and 263 vessels, against Qinwen's 11 sessions and 339 vessels with data.

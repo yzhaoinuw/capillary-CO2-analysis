@@ -8,6 +8,15 @@ Analysis of 2-photon capillary diameter time series under inhaled CO2, for Mike 
 
 Two steps: [`export_mat.m`](export_mat.m) (MATLAB) flattens the `.mat` files into CSVs in `data/export/`. [`capillary_co2.py`](capillary_co2.py) (Python 3.11: numpy, pandas, matplotlib) computes relative diameter, CO2 timing from the sensor, per-vessel and per-mouse summaries, and the figures. [`features.py`](features.py) then computes the per-vessel response features Mike asked for (onset, peak, recovery, time dilated, matched-time constriction). This is a first pass at his proposed definitions, not yet final.
 
+## Data Conventions
+
+The experiment itself (what 10% CO2 means, the runs and breaks, z-stacks, depth bands, Vasometrics, the biology) is explained in [`experiment_background.md`](experiment_background.md). What the code assumes:
+
+- **Run = `dataset`** 1 / 2 / 3 = baseline / CO2 (a 2nd baseline in controls) / recovery. The breaks between runs are not imaged; the figures show them as grey columns.
+- **Row = stack = time point.** `VasometricExcel` row i is the i-th stack of the session across all runs, timed from `_cycles.csv`. Times are s from the first baseline frame. `capillary_co2.py` uses the stack midpoint (`t`); `features.py` uses the middle of the vessel's depth band within the stack (`t_v`, from the ROI path), assuming plane 1 is imaged first.
+- **CO2 times come from the sensor log** (2 readings per s, sharing 1-s time stamps: keep both). There are no valve times. `co2_rise_s` = first reading of the unbroken climb ≥ `CO2_RISE_PCT` (0.1%); `co2_on_s` / `co2_off_s` = first / last reading ≥ `CO2_LO_PCT` (9%). Onsets are timed from the rise start; peak and recovery from `co2_off_s`. Controls get pseudo times from the CO2 sessions' median offsets to the run boundaries. Definitions and per-session numbers: [`reports/2026-12-11_co2_timing.md`](reports/2026-12-11_co2_timing.md).
+- **Relative diameter** = `Mean_microns_` ÷ the vessel's dataset-1 mean; capillary = baseline ≤ `MAX_CAPILLARY_UM` (6 µm).
+
 ## Active Runtime Path
 
 Describe the path from "user invokes the app" to "result". List each layer briefly with a pointer to the relevant file.
@@ -25,13 +34,13 @@ Describe the path from "user invokes the app" to "result". List each layer brief
 
 - `build_long`: one row per vessel × stack with time, run (dataset) and stack number. Drops vessels whose row count doesn't match the stack count, and the sessions in `EXCLUDE_MICE`. Vessels over `MAX_CAPILLARY_UM` are flagged in `vessel_table` and left out of the rest.
 - `add_relative`: diameter ÷ the vessel's baseline mean; phase labels (`B`, `C_early`/`C_late` = CO2 stacks 1–4 / 5+, `R_early`/`R_mid`/`R_late` = recovery stacks 1–8 / 9–16 / 17+).
-- `co2_timing` / `timing_table`: CO2 on/off from the sensor log (halfway crossings), first time at `CO2_TARGET_PCT` (10%), washout time.
+- `co2_timing` / `timing_table`: the CO2 rise start (≥ `CO2_RISE_PCT`, 0.1%) and the ~10% CO2 period from the sensor log (first / last reading ≥ `CO2_LO_PCT`, 9%), rise and washout times, and a `note` for sessions not cleanly at ~10% (`co2_note`). See [Data Conventions](#data-conventions).
 - `vessel_table`, `mouse_table`, `latency_table`: per-vessel phase medians and dilation/undershoot flags (3 baseline SDs, 3 consecutive stacks); per-mouse medians and fractions; onset/peak/recovery times of each CO2 mouse's median trace.
-- `plot_heatmaps`, `plot_traces`, `plot_co2`: the three figures (PNG + PDF).
+- `plot_heatmaps`, `plot_traces`, `plot_co2`: the three figures (PNG + PDF). Heatmaps and traces have a CO2 sensor strip above each mouse (`_mouse_panels`, `_sensor_strip`); the three CO2 times are lines (`CO2_MARKS`, `_mark_co2`); breaks between runs are grey columns (`_cell_edges`, `_mark_gaps`).
 
 [`features.py`](features.py), `main()`; same options. Imports the loading from `capillary_co2.py`.
 
-- `add_vessel_times`: times each vessel at its depth band within the stack. `event_times`: sensor CO2 on/off, or pseudo on/off for controls.
+- `add_vessel_times`: times each vessel at its depth band within the stack. `event_times`: the rise start and the ~10% period's start/end for CO2 sessions, or pseudo times for controls (run boundaries + the CO2 sessions' median offsets). Onsets and fits are timed from the rise start.
 - `vessel_features`: threshold onsets (z ≥ 2, one stack or two in a row), fitted onset (`response_model`/`fit_onset`), peak, recovery, time dilated.
 - `detection_rates` (controls = false positives), `mouse_medians`, `normalization_table`, `matched_bins`/`constriction_table` (mixed model per 2-min bin, light KX).
 
@@ -48,6 +57,7 @@ capillary-CO2-analysis/
 |- AGENTS.md
 |- CLAUDE.md                 # pointer to AGENTS.md
 |- project_overview.md
+|- experiment_background.md  # the experiment and the biology, plain terms (authored)
 |- README.md
 |- export_mat.m              # .mat -> CSV (MATLAB)
 |- capillary_co2.py          # the analysis: loading, overview tables and figures
@@ -93,6 +103,7 @@ Applies to any repo with codegen, migrations, lockfiles, compiled assets, extrac
 - [`export_mat.m`](export_mat.m): generates `data/export/`.
 - [`capillary_co2.py`](capillary_co2.py) and [`features.py`](features.py): generate `results/` and `figures/`.
 - [`reports/`](reports/): hand-written; quote numbers from `results/`.
+- [`experiment_background.md`](experiment_background.md): hand-written; update it when Mike or Qinwen answer one of its open questions.
 
 ### Derived — never hand-edit; regenerate instead
 
@@ -102,7 +113,7 @@ Applies to any repo with codegen, migrations, lockfiles, compiled assets, extrac
 
 ## Tests And Fixtures
 
-- [`tests/`](tests/): fast unit tests on synthetic inputs (run detection, CO2 on/off from a step, baseline normalisation, phase labels). They don't read real data.
+- [`tests/`](tests/): fast unit tests on synthetic inputs (run detection, the CO2 rise start, the ~10% CO2 period and its notes, heatmap break columns, baseline normalisation, phase labels). They don't read real data.
 - No fixtures. The real data live outside the repo (below).
 
 ## User Data Expectations
@@ -124,10 +135,11 @@ Exported CSV columns are documented at the top of [`export_mat.m`](export_mat.m)
 If you only want to understand the current product, read files in this order:
 
 1. [`README.md`](README.md)
-2. [`reports/2026-12-09_data_overview.md`](reports/2026-12-09_data_overview.md): what the data look like and the open questions
-3. [`results/summary.txt`](results/summary.txt): the current numbers
-4. [`capillary_co2.py`](capillary_co2.py): top docstring, then `main`
-5. [`treaty_docs/next_steps.md`](treaty_docs/next_steps.md)
+2. [`experiment_background.md`](experiment_background.md): the experiment and the biology in plain terms
+3. [`reports/2026-12-09_data_overview.md`](reports/2026-12-09_data_overview.md): what the data look like and the open questions
+4. [`results/summary.txt`](results/summary.txt): the current numbers
+5. [`capillary_co2.py`](capillary_co2.py): top docstring, then `main`
+6. [`treaty_docs/next_steps.md`](treaty_docs/next_steps.md)
 
 ## Questions Worth Clarifying Later
 

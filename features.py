@@ -4,17 +4,22 @@ Builds on capillary_co2.py (same loading, exclusions and capillary cut-off). For
 
 - two scales: relative diameter rel = x / baseline mean, and z = (x - baseline mean) / baseline SD,
   with the baseline = the vessel's dataset-1 stacks (13 stacks, ~5 min);
-- onset (threshold): first stack after CO2 on with z >= 2 (Mike), and a stricter variant needing 2 stacks in a row;
+- CO2 times from the sensor (capillary_co2.co2_timing; the valve times are not recorded): "rise start" = where
+  the sensor's climb from room air begins (first reading >= 0.1%); "CO2 on" / "CO2 off" = start / end of the
+  ~10% CO2 period, the first / last reading >= 9%;
+- onsets are timed from the rise start, because vessels often widen before the sensor reaches 9%;
+- onset (threshold): first stack after the rise start with z >= 2 (Mike), and a stricter variant needing 2 stacks
+  in a row, searched up to CO2 off;
 - onset (fit): time to 10% of the fitted peak of a delayed rise/decay model (as in Nature Comms 2024,
   doi 10.1038/s41467-024-49698-9), accepted only when the fitted peak is >= 2 baseline SDs;
-- peak: maximum of the trace from CO2 on to 2 min after CO2 off, and its time;
+- peak: maximum of the trace from the rise start to 2 min after CO2 off, and its time (peak_t_s from the rise
+  start);
 - recovery: first stack after the peak back within 2 SD of baseline (z < 2), relative to CO2 off;
 - time dilated: recovery - onset (time spent above baseline + 2 SD, from first crossing to return).
 
 Times: each vessel is timed at the middle of its depth band within the stack (a stack takes ~20 s, top to
-bottom), relative to the sensor CO2 on/off. Controls have no CO2, so they get "pseudo" on/off times: their run
-boundaries plus the median sensor offsets of the CO2 sessions. Applying the same definitions to controls gives
-each definition's false-positive rate.
+bottom). Controls have no CO2, so they get "pseudo" CO2 times: their run boundaries plus the CO2 sessions'
+median offsets from theirs. Applying the same definitions to controls gives each definition's false-positive rate.
 
 Constriction: per-vessel mean rel and z in 2-min bins after CO2 off, CO2 vs. control at the same bins (light
 KX only: deep KX has one mouse per group), with a mixed model (random intercept per mouse).
@@ -63,17 +68,20 @@ def add_vessel_times(D, meta, cycles):
 
 
 def event_times(cycles, timing):
-    """CO2 on/off per session: the sensor for CO2 sessions; run boundaries + median sensor offsets for controls."""
-    on_off = timing.set_index("mouse")[["co2_on_s", "co2_off_s"]]
-    d_on, d_off = timing.on_after_ds2_start_s.median(), timing.off_after_ds2_end_s.median()
+    """CO2 rise start and ~10% period (on/off) per session: the sensor for CO2 sessions; run boundaries + the
+    CO2 sessions' median offsets for controls."""
+    tim = timing.set_index("mouse")[["co2_rise_s", "co2_on_s", "co2_off_s"]]
+    d_rise, d_on = timing.rise_after_ds2_start_s.median(), timing.on_after_ds2_start_s.median()
+    d_off = timing.off_after_ds2_end_s.median()
     out = []
     for m, c in cycles.groupby("mouse"):
         ds2 = c[c.dataset == 2]
-        if m in on_off.index:
-            on, off, src = *on_off.loc[m], "sensor"
+        if m in tim.index:
+            rise, on, off, src = *tim.loc[m], "sensor"
         else:
-            on, off, src = ds2.t_start_s.min() + d_on, ds2.t_end_s.max() + d_off, "pseudo"
-        out.append(dict(mouse=m, on_s=on, off_s=off, source=src))
+            t0, t1 = ds2.t_start_s.min(), ds2.t_end_s.max()
+            rise, on, off, src = t0 + d_rise, t0 + d_on, t1 + d_off, "pseudo"
+        out.append(dict(mouse=m, rise_s=rise, on_s=on, off_s=off, source=src))
     return pd.DataFrame(out)
 
 
@@ -91,8 +99,8 @@ def first_run(t, mask, k=1):
 
 
 def response_model(t, A, d, tau1, tau2, T):
-    """Rise toward A after the delayed CO2 on (t = d), and decay after the delayed CO2 off (t = T + d).
-    t in s from the sensor CO2 on; T = CO2 duration. Returns relative diameter - 1."""
+    """Rise toward A after the delayed CO2 start (t = d), and decay after the delayed CO2 off (t = T + d).
+    t in s from the CO2 rise start; T = rise start to CO2 off. Returns relative diameter - 1."""
     t = np.asarray(t, float)
     g = np.where(t < d, 0.0, 1 - np.exp(-(t - d) / tau1))
     g_off = 1 - np.exp(-T / tau1)
@@ -132,14 +140,14 @@ def fit_onset(t, y, T):
     )
 
 
-def vessel_features(g, on, off):
-    """Features of one vessel; g = its rows sorted by time. All times in s (onset/peak from CO2 on, recovery
-    from CO2 off)."""
+def vessel_features(g, rise, off):
+    """Features of one vessel; g = its rows sorted by time. All times in s (onset/peak from the CO2 rise start,
+    peak/recovery also from CO2 off)."""
     sd = g.base_sd_rel.iloc[0]
-    t = g.t_v.to_numpy() - on
+    t = g.t_v.to_numpy() - rise
     rel = g.rel.to_numpy()
     z = (rel - 1) / sd
-    T = off - on
+    T = off - rise
     ok = ~np.isnan(rel)
     co2 = (t >= 0) & (t <= T)
     win = ok & (t >= 0) & (t <= T + PEAK_AFTER_OFF_S)
@@ -177,7 +185,7 @@ def feature_table(D, events):
                 base_um=g.base_um.iloc[0],
                 base_cv=g.base_sd_rel.iloc[0],
                 band_center=g.band_center.iloc[0],
-                **vessel_features(g, e.on_s, e.off_s),
+                **vessel_features(g, e.rise_s, e.off_s),
             )
         )
     return pd.DataFrame(out)
@@ -262,9 +270,9 @@ def constriction_table(V):
 
 
 def plot_group_traces(D, events, fig_dir):
-    """Mean over mice (each mouse = median over its capillaries) on both scales, aligned to CO2 on."""
+    """Mean over mice (each mouse = median over its capillaries) on both scales, aligned to the CO2 rise start."""
     ev = events.set_index("mouse")
-    d = D.assign(t_on=D.t_v - D.mouse.map(ev.on_s), z=(D.rel - 1) / D.base_sd_rel)
+    d = D.assign(t_on=D.t_v - D.mouse.map(ev.rise_s), z=(D.rel - 1) / D.base_sd_rel)
     d["tb"] = (d.t_on // 45) * 45 + 22.5  # ~2 stacks per bin
     fig, axs = plt.subplots(1, 2, figsize=(10, 3.4), sharex=True)
     for ax, y, lab, ref in (
@@ -281,16 +289,19 @@ def plot_group_traces(D, events, fig_dir):
                 ax.plot(mu.index / 60, mu, color=col, lw=2, ls=ls, label=f"{anes} KX {name} ({n.max()} mice)")
                 if anes == "light":
                     ax.fill_between(mu.index / 60, mu - se, mu + se, color=col, alpha=0.15, lw=0)
-        ax.axvspan(0, ev.off_s.sub(ev.on_s).median() / 60, color="#efefef", zorder=0, lw=0)
+        ax.axvspan(ev.on_s.sub(ev.rise_s).median() / 60, ev.off_s.sub(ev.rise_s).median() / 60, color="#efefef",
+                   zorder=0, lw=0)  # fmt: skip
+        ax.axvline(0, color=cc.TEXT, lw=1, ls=":")
         ax.axhline(ref, color=cc.TEXT2, lw=0.8, ls=":")
         if y == "z":
             ax.axhline(Z_THR, color=cc.TEXT2, lw=0.8, ls="--")
         ax.set_ylabel(lab)
-        ax.set_xlabel("time from CO2 on (min); grey = CO2 on")
+        ax.set_xlabel("time from CO2 rise start (min)")
     axs[0].legend(frameon=False, fontsize=8, loc="upper right")
     axs[0].set_title("Relative diameter", loc="left", fontsize=9, color=cc.TEXT)
     axs[1].set_title("z-score (dashed: z = 2)", loc="left", fontsize=9, color=cc.TEXT)
-    fig.text(0.01, -0.04, "Line: mean over mice of each mouse's median capillary; band: ± SEM (light KX only).",
+    fig.text(0.01, -0.04, "Line: mean over mice of each mouse's median capillary; band: ± SEM (light KX only). Dotted: CO2 rise start "
+             "(sensor leaves room air); grey: CO2 sensor ≥ 9% (median times over CO2 sessions).",
              fontsize=8, color=cc.TEXT2)  # fmt: skip
     cc._save(fig, fig_dir, "features_group_traces")
 
@@ -325,15 +336,15 @@ def plot_example_fits(D, F, events, fig_dir):
     fig, axs = plt.subplots(2, 3, figsize=(11, 5), sharex=True)
     for ax, f in zip(axs.flat, pick.itertuples()):
         g = D[D.id == f.id].sort_values("t_v")
-        on, off = ev.loc[f.mouse, ["on_s", "off_s"]]
-        t = g.t_v - on
+        rise, on, off = ev.loc[f.mouse, ["rise_s", "on_s", "off_s"]]
+        t = g.t_v - rise
         sd = g.base_sd_rel.iloc[0]
-        ax.axvspan(0, (off - on) / 60, color="#efefef", lw=0, zorder=0)
+        ax.axvspan((on - rise) / 60, (off - rise) / 60, color="#efefef", lw=0, zorder=0)
         ax.axhline(1 + Z_THR * sd, color=cc.TEXT2, lw=0.8, ls="--")
         ax.plot(t / 60, g.rel, "o", ms=3, color="#9c9c9c")
         tt = np.linspace(t.min(), t.max(), 400)
         if np.isfinite(f.fit_A):
-            ax.plot(tt / 60, 1 + response_model(tt, f.fit_A, f.fit_delay_s, f.fit_tau_on_s, f.fit_tau_off_s, off - on),
+            ax.plot(tt / 60, 1 + response_model(tt, f.fit_A, f.fit_delay_s, f.fit_tau_on_s, f.fit_tau_off_s, off - rise),
                     color=CO2_C, lw=2)  # fmt: skip
         for x, ls in ((f.onset_z2_s, ":"), (f.onset_fit_s, "-")):
             if np.isfinite(x):
@@ -342,11 +353,11 @@ def plot_example_fits(D, F, events, fig_dir):
             f"{f.id} · fit {'accepted' if f.fit_ok else 'rejected'}", loc="left", fontsize=8, color=cc.TEXT
         )
     for ax in axs[1]:
-        ax.set_xlabel("time from CO2 on (min)")
+        ax.set_xlabel("time from CO2 rise start (min)")
     for ax in axs[:, 0]:
         ax.set_ylabel("diameter / baseline mean")
     fig.text(0.01, -0.03, "Dots: data; blue: model fit; dashed: baseline + 2 SD; dotted line: first z ≥ 2 stack; "
-             "solid line: fitted onset (10% of fitted peak); grey: CO2 on.", fontsize=8, color=cc.TEXT2)  # fmt: skip
+             "solid line: fitted onset (10% of fitted peak); grey: CO2 sensor ≥ 9%; time 0 = CO2 rise start.", fontsize=8, color=cc.TEXT2)  # fmt: skip
     fig.tight_layout()
     cc._save(fig, fig_dir, "features_example_fits")
 
@@ -407,7 +418,13 @@ def main():
     s.append(
         f"Threshold z >= {Z_THR}; fitted onset = {FIT_FRAC:.0%} of fitted peak; peak window = CO2 on to off + {PEAK_AFTER_OFF_S} s"
     )
-    s.append(block("CO2 on/off used (s from first baseline frame; pseudo = controls)", events.round(1)))
+    s.append(
+        block(
+            "CO2 times used (s from first baseline frame; pseudo = controls): rise = climb from room air starts "
+            "(onsets are timed from it); on / off = first / last reading >= 9%",
+            events.round(1),
+        )
+    )
     s.append(
         block("Fraction of vessels in which each definition finds a response (controls = false positives)", R)
     )

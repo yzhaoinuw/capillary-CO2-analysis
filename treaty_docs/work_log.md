@@ -8,6 +8,46 @@ If today's date already has a `## YYYY-MM-DD` header at the top, add a new `###`
 
 Update this log at the end of any substantive work session unless the user explicitly asks not to document it. **The log records decisions about the project, not the content of the work produced** — the diff already says what changed. See [Work Log Discipline](treaty_conventions.md#work-log-discipline) for what counts as substantive and what to skip.
 
+## 2026-12-11
+
+### Experiment background doc; CO2 timing report (claude-opus-5-5, effort low)
+
+- Request (user): spell out the new CO2 start definition in a report, and move the background from `project_overview.md` into its own doc. Its purpose: cover the user's blind spots on the experiment and the neuroscience, so they can explain the experiment and the analysis to others.
+- New `experiment_background.md`, written for the user: a one-minute version of the project, the biology (CO2 vasodilation, the vessel tree, capillary order, pericytes, KX anesthesia, controls), animals and preparation, the gas and sensor, the microscope and Vasometrics, a worked session timeline, the analysis step by step, overloaded terms, and open questions. It keeps facts from the data or the imager apart from textbook background, and lists unknowns (dye, gas delivery, window/dura, depth setting, projection type) rather than guessing. `project_overview.md` keeps a short "Data Conventions" section for code navigation and links there. `AGENTS.md`'s doc map lists it.
+- New `reports/2026-12-11_co2_timing.md` for Mike: the three CO2 times and why, a per-session sensor table, what changed in the onsets, and 4 questions (rise start vs. target level as the onset reference, 0831M2's stepped CO2, 9% floor / 13.4% top, gas off at recovery start). The update notes in the older reports now link to it.
+- Facts checked against the data while writing: 20 sessions, all female wild type; surgery 2–7 weeks before imaging; heart rate ~190–210/min in every anesthesia group (light vs. deep barely differ); ImageSession is mostly 1 for light KX and 2–3 for deep KX.
+- Verification (no code changed):
+  - `~/.local/venvs/treaty/bin/treaty validate .`
+  - the report's per-session table checked against `results/co2_timing.csv`
+
+### CO2 rise start for dilation onset; sensor strips above the diameter plots (claude-opus-5-5, effort low)
+
+- Request (user): dilation onset matters, so put the CO2 sensor above the diameter plots and also mark an earlier CO2 onset, "a continued rise from CO2 baseline", in addition to the ~10% period.
+- Decision: CO2 rise start = the first reading of the unbroken run ≥ 0.1% that leads to 9% (`CO2_RISE_PCT`). Room air reads 0.04% (never > 0.051%, SD ~0.002%), and the sensor jumps 0.045 → 0.064 → 0.127% in 2 s. So any threshold from 0.1 to 0.2% gives the same time within ~1 s, and the result is an observed time, not a fitted one. "Unbroken" means a brief blip earlier doesn't count, and a shelf (0831M2 at ~7%) stays part of the climb. The rise start falls −1 to +5 s from the CO2 run start (0921M6: −46 s).
+- Dilation onsets (threshold and fitted; `features.py`, and `latency_table`) are now timed and searched from the rise start; the fit's input runs from rise start to CO2 off. Peak and recovery stay relative to the end of the ~10% period. This removes the truncation noted in the previous session: only 8% of CO2 vessels now cross in the first stack after the reference. Medians over responding vessels: threshold onset 37 → 53 s, fitted 22 → 33 s, against the old halfway reference (~18 s later than the rise start). Detection rates are unchanged.
+- Figures: a strip above each mouse in the heatmaps and traces (gridspec rows, rather than a dual y-axis, so % and relative diameter don't share an axis). Dotted line = rise start; solid / dashed = the ~10% period. Controls' strips say there is no sensor log; no pseudo times are drawn. The group traces and example fits are aligned to the rise start.
+- Found: the sensor logs 2 readings per second with time stamps at 1-s resolution, so pairs share a time. Don't drop duplicate `t_s` rows; that loses half the samples and moved the 9% time by 1 s.
+- Verification:
+  - `python -m pytest -q tests`: 11 passed (new: the unbroken-climb rise start with a blip and a 7% shelf)
+  - `black -l 110 --check capillary_co2.py features.py tests`
+  - `python capillary_co2.py`, `python features.py`: diffs in the timing table (new `co2_rise_s`, `rise_to_9_s`, `rise_after_ds2_start_s`), the latencies (`onset_after_rise_s`) and the onset/fit features. Heatmap, traces, sensor and group-trace figures looked at.
+  - `~/.local/venvs/treaty/bin/treaty validate .`
+
+### CO2 times = the ~10% period; run breaks in the figures; experiment background (claude-opus-5-5, effort low)
+
+- Request (user): stop deriving a "CO2 on" time. Use when CO2 is near 10%, with a 9–11% margin so sessions peaking just under 10% count, plus a footnote. Mark run starts subtly and the CO2 time prominently. Write the experiment background (runs, breaks, gas timing, what 10% means, z-stacks, depth bands, the meanings of "line") into `project_overview.md`.
+- Decision: CO2 on/off = first / last sensor reading ≥ 9% (`CO2_LO_PCT`). The 11% upper bound only triggers a note, because 3 sessions plateau or peak above it (0920M4 11.3%, 0930M6 13.4%, 0831M2 overshoot to 13%), and excluding them wasn't asked for. "Off" as the last ≥ 9% reading was my symmetric choice; the user asked only about "on". The halfway crossings, the dotted 10% line and `reach_target_s` are gone.
+- Notes go in the `co2_timing.csv` `note` column and the heatmap panel titles: peak < 10%, plateau outside 9–11%, or a 1%→9% rise over 60 s (normal is 19–38 s; 0831M2 takes 88 s because it sat at ~7% first). 0930M4 never reaches 9% and has no CO2 times (no vessel data, so no effect on features).
+- Consequence to watch: vessels often start dilating while the sensor is still rising, before 9%. The threshold onsets are searched only from the 9% time on, so they are truncated at 0 (0831M2: median onset 12 s, was 44 s). The fitted onset can go negative. Left as is; raise with Mike if onset matters.
+- Figures: the breaks between runs are grey columns (heatmaps: empty cells; traces: bands). Bold solid/dashed lines mark the ~10% period. Run boundaries are no longer drawn as lines. The traces shade the ~10% period, not run 2. The sensor figure is zoomed to the imaging window: two logs run to 45 and 200 min.
+- Run structure checked across all 20 sessions: breaks of 6–86 s (1→2) and 15–68 s (2→3); stacks within a run ~2.15 s apart. The gas goes on 3–8 s before the sensor moves after the CO2 run starts (0921M6: 43 s before the run) and off around the recovery run start (−25 to +16 s).
+- The dated reports keep their numbers, with an update note at the top. Detection rates and the matched-time constriction conclusions are unchanged (light-KX 0–2 min difference 0.074 → 0.087, as off is now ~10 s earlier).
+- Verification:
+  - `python -m pytest -q tests`: 10 passed (new: the 9% period, the just-under-10% note, never at 9%, heatmap break columns)
+  - `black -l 110 --check capillary_co2.py features.py tests`
+  - `python capillary_co2.py`, `python features.py`: `summary.txt` / `features_summary.txt` diffs only in the CO2 timing table, latencies, onset/peak/recovery medians, small detection-rate and constriction shifts. Heatmap, traces and sensor figures looked at.
+  - `~/.local/venvs/treaty/bin/treaty validate .`
+
 ## 2026-12-10
 
 ### Other imagers' data, 6 µm cut-off, 10% CO2 line (claude-opus-5-5, effort low)

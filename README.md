@@ -8,13 +8,13 @@ The goal is per-vessel response measures relative to baseline: diameter over tim
 
 - 20 imaging sessions in 3 files. **11 have diameter data** (345 vessels): light KX 5 CO2 + 4 control sessions, deep KX 1 CO2 + 1 control. The other deep KX and redose sessions have CO2 and physiology logs but no vessel measurements yet.
 - One diameter per vessel about every 22 s (one z-stack): ~5 min baseline, ~5 min CO2, ~10 min recovery.
-- CO2 on/off times come from the sensor log. CO2 dilates 35–88% of capillaries per mouse (median +7 to +16% at the end of CO2). No control vessel dilates. A small dip below baseline after CO2 is likely in some mice but is about as large as the drift in controls.
+- CO2 times come from the sensor log: the rise start (when it leaves room air) and the ~10% period, from the first to the last reading ≥ 9%. Dilation onsets are timed from the rise start. CO2 dilates 35–88% of capillaries per mouse (median +7 to +16% at the end of CO2). No control vessel dilates. A small dip below baseline after CO2 is likely in some mice but is about as large as the drift in controls.
 
 Write-up and open questions for Mike: [`reports/2026-12-09_data_overview.md`](reports/2026-12-09_data_overview.md). All numbers: [`results/summary.txt`](results/summary.txt). First pass at the response features (onset, peak, recovery, constriction vs. controls): [`reports/2026-12-09_feature_definitions.md`](reports/2026-12-09_feature_definitions.md), numbers in [`results/features_summary.txt`](results/features_summary.txt).
 
 | Figure | Files |
 |---|---|
-| Relative diameter, every vessel, per mouse | `figures/heatmaps_relative_diameter.{png,pdf}` |
+| Relative diameter, every vessel, per mouse, with the CO2 sensor above | `figures/heatmaps_relative_diameter.{png,pdf}` |
 | Relative diameter traces and per-mouse median | `figures/traces_relative_diameter.{png,pdf}` |
 | CO2 sensor traces with the imaging runs shaded | `figures/co2_sensor.{png,pdf}` |
 | Mean response per group, relative and z-score | `figures/features_group_traces.{png,pdf}` |
@@ -43,6 +43,6 @@ python -m pytest -q tests
 ## Method in brief
 
 - Relative diameter = each stack's `Mean_microns_` ÷ that vessel's mean over the baseline run.
-- CO2 on/off = where the sensor crosses halfway between baseline and plateau.
+- CO2 rise start = the first reading of the sensor's unbroken climb from room air (≥ 0.1%); dilation onsets are timed from it. CO2 on/off = the first and last reading ≥ 9% (the ~10% CO2 period); peak and recovery are timed from the end. The gas valve times are not recorded. Sessions that peak under 10%, plateau outside 9–11% or rise slowly get a note. The imaging runs are recording starts and stops, not gas events: see [`experiment_background.md`](experiment_background.md). Definitions and per-session numbers: [`reports/2026-12-11_co2_timing.md`](reports/2026-12-11_co2_timing.md).
 - "Dilates" = above baseline + 3 SD (the vessel's own baseline SD) for 3 stacks in a row during the CO2 run. "Undershoot" = below baseline − 3 SD for 3 stacks in a row, from the 5th recovery stack on.
-- Exclusions: 6 vessels in 20260901M4 have one row fewer than there are stacks, so they can't be timed. 20260903M9 woke up, and its stacks after 1040 s are dropped.
+- Exclusions: 6 vessels in 20260901M4 have one row fewer than there are stacks, so they can't be timed. 20260903M9 woke up at ~17.5 min and is left out.

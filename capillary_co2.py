@@ -10,11 +10,14 @@ What this script does (exploratory, not the final feature extraction):
   vessel_summary.csv (capillary = False) but left out of every other table and figure;
 - diameter per vessel per stack = Vasometrics `Mean_microns_` (mean over its cross-section lines),
   divided by that vessel's mean over dataset 1 ("relative diameter");
-- CO2 on/off times from the raw sensor log (50 % crossings of the baseline->plateau step), and when the
-  sensor first reaches CO2_TARGET_PCT (10 %);
+- CO2 times from the raw sensor log (the gas valve times are not recorded): the CO2 rise start = the first
+  reading of the unbroken climb from room air (>= CO2_RISE_PCT, 0.1 %) that leads to 9 %, and the ~10 % CO2
+  period = first to last reading >= CO2_LO_PCT (9 %). Sessions whose sensor peaks below 10 %, plateaus
+  outside 9-11 % or rises slowly get a note;
 - per-vessel phase medians, a sustained-dilation flag and a sustained post-CO2 undershoot flag,
   with each vessel's own baseline SD as the noise yardstick;
-- figures: per-mouse heatmaps and traces of relative diameter, and the CO2 sensor traces.
+- figures: per-mouse heatmaps and traces of relative diameter, each with the CO2 sensor above it, and
+  the CO2 sensor traces.
 
 Usage: python capillary_co2.py [--export DIR] [--dataset NAME]
 Writes tables to results/ and figures to figures/ (or results/NAME/ and figures/NAME/).
@@ -50,7 +53,16 @@ MAX_CAPILLARY_UM = 6.0
 # Control animals per the imager (2026-12-09); light- and deep-KX sessions with the same Mx are the same animal.
 # The CO2/control group still comes from each session's metadata and sensor; the summary lists disagreements.
 CONTROL_ANIMALS = {"M3", "M5", "M7", "M8"}
-CO2_TARGET_PCT = 10.0  # heatmaps mark when the sensor first reaches this
+# The ~10% CO2 period = first to last sensor reading >= CO2_LO_PCT (the user's choice, 2026-12-11: the valve times
+# are not recorded, and 9% keeps sessions that peak just under 10%). A plateau outside CO2_LO_PCT-CO2_HI_PCT, or a
+# peak under 10%, only adds a note.
+CO2_LO_PCT, CO2_HI_PCT = 9.0, 11.0
+# CO2 rise start: where the climb to 9% leaves room air (0.04%; room-air readings never exceed 0.051%). The sensor
+# jumps 0.045 -> 0.064 -> 0.127% within 2 s, so this is the first sample that moves. Dilation onsets are timed from it.
+CO2_RISE_PCT = 0.1
+SLOW_RISE_S = 60  # note sessions taking longer than this from rise start to CO2_LO_PCT (most take 23-43 s)
+# Line styles for the three CO2 times in every figure.
+CO2_MARKS = (("co2_rise_s", ":", 1.5), ("co2_on_s", "-", 1.8), ("co2_off_s", "--", 1.8))
 N_SD = 3  # threshold, in SDs of the vessel's own baseline
 RUN = 3  # consecutive stacks needed for "sustained"
 UNDERSHOOT_FROM_STACK = 5  # recovery stacks before this still carry residual CO2 / dilation
@@ -155,37 +167,70 @@ def sustained(mask, k=RUN):
 
 
 def co2_timing(t, co2_pct, ds1_end, ds2_start, ds2_end):
-    """CO2 on/off from the sensor log: 50 % crossings of the baseline->plateau step. Baseline = median
-    before the end of dataset 1; plateau = median from 2 min into dataset 2 to its end. Also the first time
-    the sensor reaches CO2_TARGET_PCT (NaN if it never does) and the sensor maximum."""
+    """CO2 times from the sensor log (NaN where the sensor never gets there):
+    co2_rise_s = first reading of the unbroken run >= CO2_RISE_PCT that leads to co2_on_s (if 9 % is never
+    reached: the first reading >= CO2_RISE_PCT); co2_on_s / co2_off_s = first / last reading >= CO2_LO_PCT.
+    Baseline = median before the end of dataset 1; plateau = median from 2 min into dataset 2 to its end;
+    washout = from co2_off_s until the sensor is back within 10 % of the baseline->plateau step."""
     t, c = np.asarray(t, float), np.asarray(co2_pct, float)
     base = np.median(c[t < ds1_end])
     plat = np.median(c[(t > ds2_start + 120) & (t < ds2_end)])
-    half = base + (plat - base) / 2
-    above = c > half
-    on, off = t[above].min(), t[above].max()
+    at = t[c >= CO2_LO_PCT]
+    on, off = (at.min(), at.max()) if len(at) else (np.nan, np.nan)
+    up = t[c >= CO2_RISE_PCT]
+    below = t[(c < CO2_RISE_PCT) & (t < on)] if np.isfinite(on) else np.array([])
+    if len(below):
+        rise = up[up > below.max()].min()
+    else:
+        rise = up.min() if len(up) else np.nan
     back = t[(t > off) & (c < base + 0.1 * (plat - base))]
-    reach = t[c >= CO2_TARGET_PCT]
     return dict(
         base_pct=base,
         plateau_pct=plat,
         max_pct=c.max(),
+        co2_rise_s=rise,
         co2_on_s=on,
         co2_off_s=off,
-        reach_target_s=reach.min() if len(reach) else np.nan,
+        rise_to_9_s=on - rise,
         washout_s=(back.min() - off) if len(back) else np.nan,
     )
+
+
+def co2_note(plateau_pct, max_pct, rise_to_9_s=0.0):
+    """Footnote for sessions whose CO2 is not cleanly at ~10 % ("" if it is)."""
+    if max_pct < CO2_LO_PCT:
+        return f"sensor peaks at {max_pct:.1f}%, never {CO2_LO_PCT:g}%: no ~10% period"
+    notes = []
+    if max_pct < 10:
+        notes.append(f"sensor peaks at {max_pct:.1f}%")
+    if not CO2_LO_PCT <= plateau_pct <= CO2_HI_PCT:
+        notes.append(f"plateau {plateau_pct:.1f}%")
+    if rise_to_9_s > SLOW_RISE_S:
+        notes.append(f"slow rise: {rise_to_9_s:.0f} s from rise start to {CO2_LO_PCT:g}%")
+    return ", ".join(notes)
+
+
+def sensor_path(export_dir, file, mouse_idx):
+    return Path(export_dir) / f"CO2_{file_key(file)}__m{mouse_idx:02d}.csv"
+
+
+def load_sensor(export_dir, c):
+    """The CO2 sensor log of the session whose stacks are c (columns t_s, pct), or None for no log."""
+    p = sensor_path(export_dir, c.file.iloc[0], c.mouse_idx.iloc[0])
+    if not p.exists():
+        return None
+    S = pd.read_csv(p)  # 2 readings per s; the time stamps have 1-s resolution, so pairs share a time
+    return S.assign(pct=S.co2 / 1000)
 
 
 def timing_table(cycles, export_dir):
     out = []
     for (f, mi), c in cycles.groupby(["file", "mouse_idx"]):
-        p = Path(export_dir) / f"CO2_{file_key(f)}__m{mi:02d}.csv"
-        if not p.exists():
+        T = load_sensor(export_dir, c)
+        if T is None:
             continue
-        T = pd.read_csv(p)
         ds = {k: g for k, g in c.groupby("dataset")}
-        r = co2_timing(T.t_s, T.co2 / 1000, ds[1].t_end_s.max(), ds[2].t_start_s.min(), ds[2].t_end_s.max())
+        r = co2_timing(T.t_s, T.pct, ds[1].t_end_s.max(), ds[2].t_start_s.min(), ds[2].t_end_s.max())
         r.update(
             mouse=c.mouse.iloc[0],
             file=f,
@@ -193,13 +238,26 @@ def timing_table(cycles, export_dir):
             ds2_end_s=ds[2].t_end_s.max(),
             ds3_start_s=ds[3].t_start_s.min(),
         )
+        r["rise_after_ds2_start_s"] = r["co2_rise_s"] - r["ds2_start_s"]
         r["on_after_ds2_start_s"] = r["co2_on_s"] - r["ds2_start_s"]
         r["off_after_ds2_end_s"] = r["co2_off_s"] - r["ds2_end_s"]
         r["off_after_ds3_start_s"] = r["co2_off_s"] - r["ds3_start_s"]
-        r["target_after_on_s"] = r["reach_target_s"] - r["co2_on_s"]
+        r["co2_s"] = r["co2_off_s"] - r["co2_on_s"]
+        r["note"] = co2_note(r["plateau_pct"], r["max_pct"], r["rise_to_9_s"])
         out.append(r)
-    cols = ["mouse", "file", "base_pct", "plateau_pct", "max_pct", "co2_on_s", "co2_off_s", "reach_target_s"]
-    cols += ["washout_s"]
+    cols = [
+        "mouse",
+        "file",
+        "base_pct",
+        "plateau_pct",
+        "max_pct",
+        "co2_rise_s",
+        "co2_on_s",
+        "co2_off_s",
+        "co2_s",
+        "rise_to_9_s",
+        "washout_s",
+    ]
     O = pd.DataFrame(out)
     return O[cols + [c for c in O.columns if c not in cols]]
 
@@ -246,13 +304,14 @@ def mouse_table(V):
 
 
 def latency_table(D, timing):
-    """Response times of each CO2 mouse's median-over-vessels trace, relative to the sensor times."""
+    """Response times of each CO2 mouse's median-over-vessels trace: onset from the CO2 rise start, peak and
+    return from the end of the ~10% period."""
     out = []
     for m, d in D[D.co2].groupby("mouse"):
         o = timing.set_index("mouse").loc[m]
         mm = d.groupby("row").agg(t=("t", "first"), rel=("rel", "median"), ds=("dataset", "first"))
         sd = mm[mm.ds == 1].rel.std()
-        after_on = mm[(mm.t > o.co2_on_s) & (mm.rel > 1 + N_SD * sd)]
+        after_rise = mm[(mm.t > o.co2_rise_s) & (mm.rel > 1 + N_SD * sd)]
         win = mm[mm.t < o.co2_off_s + 300]
         pk = win.rel.idxmax()
         after_off = mm[mm.t > o.co2_off_s]
@@ -262,7 +321,7 @@ def latency_table(D, timing):
             dict(
                 mouse=m,
                 baseline_sd=sd,
-                onset_after_on_s=after_on.t.min() - o.co2_on_s,
+                onset_after_rise_s=after_rise.t.min() - o.co2_rise_s,
                 peak_rel=mm.rel[pk],
                 peak_after_off_s=mm.t[pk] - o.co2_off_s,
                 back_after_off_s=back.t.min() - o.co2_off_s,
@@ -303,81 +362,157 @@ def _save(fig, fig_dir, name):
     plt.close(fig)
 
 
-def plot_heatmaps(D, cycles, timing, fig_dir):
-    order = _mouse_order(D)
+def _cell_edges(c, M):
+    """Heatmap columns for one session: c = its stacks in order, M = values (rows x stacks). Within a run a
+    stack's cell spans to the next stack's start; the break between runs becomes an empty (NaN) column."""
+    edges, cols = [], []
+    for k, (_, run) in enumerate(c.groupby("dataset", sort=True)):
+        if k:
+            cols.append(np.full((M.shape[0], 1), np.nan))  # the break before this run
+        edges += list(run.t_start_s)
+        cols.append(M[:, run.index])
+        edges.append(run.t_end_s.max())
+    return np.asarray(edges), np.hstack(cols)
+
+
+def _mark_gaps(ax, c):
+    """Light grey for the breaks between imaging runs."""
+    runs = c.groupby("dataset").agg(start=("t_start_s", "min"), end=("t_end_s", "max"))
+    for a, b in zip(runs.end.iloc[:-1], runs.start.iloc[1:]):
+        ax.axvspan(a / 60, b / 60, color="#dcdcdc", lw=0, zorder=0)
+
+
+def _mouse_panels(n, width, main_h, strip_h=0.5):
+    """One CO2 strip above one main panel per mouse, all on one time axis. Returns fig, [(strip, main)]."""
+    ratios = [strip_h, 0.06, main_h, 0.55] * n
+    fig = plt.figure(figsize=(width, sum(ratios)))
+    gs = fig.add_gridspec(len(ratios), 1, height_ratios=ratios, hspace=0, top=0.99, bottom=0.04)
+    return fig, [(fig.add_subplot(gs[4 * k]), fig.add_subplot(gs[4 * k + 2])) for k in range(n)]
+
+
+def _mark_co2(axes, tr):
+    """The CO2 rise start (dotted), first (solid) and last (dashed) reading >= CO2_LO_PCT; tr = timing row."""
+    if tr is None:
+        return
+    for col, ls, lw in CO2_MARKS:
+        if np.isfinite(tr[col]):
+            for ax in axes:
+                ax.axvline(tr[col] / 60, color=TEXT, lw=lw, ls=ls, zorder=4)
+
+
+def _sensor_strip(ax, S, c):
+    _mark_gaps(ax, c)
+    if S is None:
+        ax.text(0.5, 0.45, "no CO2 sensor log (control)", transform=ax.transAxes, ha="center", va="center",
+                fontsize=8, color=TEXT2)  # fmt: skip
+    else:
+        ax.axhline(CO2_LO_PCT, color=TEXT2, lw=0.6, ls=":")
+        ax.plot(S.t_s / 60, S.pct, color=BLUE, lw=1.3)
+    ax.set_ylim(-1, 14.5)
+    ax.set_yticks([0, 10])
+    ax.set_ylabel("CO2 %", fontsize=8)
+    ax.tick_params(labelbottom=False, labelsize=7)
+
+
+def _session_rows(r, cycles, timing, export_dir):
+    c = cycles[cycles.mouse == r.mouse].sort_values(["dataset", "stack"]).reset_index(drop=True)
     tim = timing.set_index("mouse")
-    fig, axs = plt.subplots(len(order), 1, figsize=(9, 2.1 * len(order)), sharex=True)
-    for ax, r in zip(axs, order.itertuples()):
+    tr = tim.loc[r.mouse] if r.mouse in tim.index else None
+    return c, tr, load_sensor(export_dir, c)
+
+
+CO2_LEGEND = (
+    f"Top strips: CO2 sensor (dotted: {CO2_LO_PCT:g}%). Lines: dotted = CO2 rise start (the climb from room air "
+    f"begins), solid / dashed = first / last reading ≥ {CO2_LO_PCT:g}% (the ~10% CO2 period).\n"
+    "Grey columns = breaks between the 3 imaging runs (not imaged)."
+)
+
+
+def plot_heatmaps(D, cycles, timing, export_dir, fig_dir):
+    order = _mouse_order(D)
+    fig, panels = _mouse_panels(len(order), 9, 1.6)
+    xmax = cycles.t_end_s.max() / 60 + 0.3
+    for (sx, ax), r in zip(panels, order.itertuples()):
         d = D[D.mouse == r.mouse]
+        c, tr, S = _session_rows(r, cycles, timing, export_dir)
         M = d.pivot_table(index="vessel", columns="row", values="rel", dropna=False)
         resp = d[d.phase == "C_late"].groupby("vessel").rel.median().reindex(M.index)
         M = M.loc[resp.sort_values(ascending=False).index]
-        t = d.groupby("row").t.first().reindex(M.columns).to_numpy() / 60
-        edges = np.r_[t[0] - 0.2, (t[1:] + t[:-1]) / 2, t[-1] + 0.2]
+        edges, vals = _cell_edges(c, M.reindex(columns=range(len(c))).to_numpy())
         im = ax.pcolormesh(
-            edges, np.arange(len(M) + 1), M.to_numpy(), cmap=DIVERGING, norm=TwoSlopeNorm(1, 0.7, 1.3)
+            edges / 60,
+            np.arange(len(M) + 1),
+            np.ma.masked_invalid(vals),
+            cmap=DIVERGING,
+            norm=TwoSlopeNorm(1, 0.7, 1.3),
         )
-        c = cycles[(cycles.mouse == r.mouse) & (cycles.dataset == 2)]
-        ax.axvline(c.t_start_s.min() / 60, color=TEXT, lw=1)
-        ax.axvline(c.t_end_s.max() / 60, color=TEXT, lw=1, ls="--")
-        note = ""
-        if r.mouse in tim.index:
-            reach = tim.loc[r.mouse, "reach_target_s"]
-            if np.isfinite(reach):
-                ax.axvline(reach / 60, color=TEXT, lw=1.4, ls=":")
-            else:
-                note = f" · sensor max {tim.loc[r.mouse, 'max_pct']:.1f}%, no {CO2_TARGET_PCT:g}% line"
+        _mark_gaps(ax, c)
+        _sensor_strip(sx, S, c)
+        _mark_co2((sx, ax), tr)
+        note = f" · {tr.note}" if tr is not None and tr.note else ""
+        for a in (sx, ax):
+            a.set_xlim(0, xmax)
         ax.set_yticks([])
         ax.set_ylabel("vessel")
-        ax.set_title(
-            f"{r.mouse} · {r.group} · {len(M)} vessels{note}",
-            loc="left",
-            fontsize=9,
-            color=TEXT,
-        )
-    axs[-1].set_xlabel(
-        "time from start of baseline (min); vessels sorted by late-CO2 response\n"
-        "solid / dashed line = start / end of dataset 2 (CO2 run); "
-        f"dotted line = CO2 sensor first reaches {CO2_TARGET_PCT:g}%"
+        ax.tick_params(labelbottom=ax is panels[-1][1])
+        sx.set_title(f"{r.mouse} · {r.group} · {len(M)} vessels{note}", loc="left", fontsize=9, color=TEXT)
+    panels[-1][1].set_xlabel(
+        "time from start of baseline (min); vessels sorted by late-CO2 response\n" + CO2_LEGEND, fontsize=8
     )
-    cb = fig.colorbar(im, ax=axs, shrink=0.25, pad=0.01)
+    cb = fig.colorbar(im, cax=fig.add_axes([0.92, 0.45, 0.012, 0.1]))
     cb.set_label("diameter / baseline mean")
     _save(fig, fig_dir, "heatmaps_relative_diameter")
 
 
-def plot_traces(D, cycles, fig_dir):
+def plot_traces(D, cycles, timing, export_dir, fig_dir):
     order = _mouse_order(D)
-    fig, axs = plt.subplots(len(order), 1, figsize=(8, 1.7 * len(order)), sharex=True)
-    for ax, r in zip(axs, order.itertuples()):
+    fig, panels = _mouse_panels(len(order), 8, 1.3)
+    xmax = cycles.t_end_s.max() / 60 + 0.3
+    for (sx, ax), r in zip(panels, order.itertuples()):
         d = D[D.mouse == r.mouse]
-        c = cycles[(cycles.mouse == r.mouse) & (cycles.dataset == 2)]
-        ax.axvspan(c.t_start_s.min() / 60, c.t_end_s.max() / 60, color="#fde3d4", lw=0, zorder=0)
+        c, tr, S = _session_rows(r, cycles, timing, export_dir)
+        _mark_gaps(ax, c)
+        _sensor_strip(sx, S, c)
+        _mark_co2((sx, ax), tr)
         for _, g in d.groupby("id"):
             ax.plot(g.t / 60, g.rel, color="#b5b5b5", lw=0.5, zorder=1)
         mm = d.groupby("row").agg(t=("t", "first"), rel=("rel", "median"))
         ax.plot(mm.t / 60, mm.rel, color=BLUE, lw=2, zorder=3)
         ax.axhline(1, color=TEXT2, lw=0.8, ls=":")
         ax.set_ylim(0.75, 1.4)
-        ax.set_title(f"{r.mouse} · {r.group} · {d.id.nunique()} vessels", loc="left", fontsize=9, color=TEXT)
-    axs[len(axs) // 2].set_ylabel("diameter / baseline mean")
-    axs[-1].set_xlabel(
-        "time (min); shaded = dataset 2 (CO2, or 2nd baseline in controls); grey = vessels; blue = median"
+        ax.set_yticks([0.8, 1.0, 1.2])
+        ax.set_ylabel("× baseline", fontsize=8)
+        for a in (sx, ax):
+            a.set_xlim(0, xmax)
+        ax.tick_params(labelbottom=ax is panels[-1][1])
+        note = f" · {tr.note}" if tr is not None and tr.note else ""
+        sx.set_title(
+            f"{r.mouse} · {r.group} · {d.id.nunique()} vessels{note}", loc="left", fontsize=9, color=TEXT
+        )
+    panels[-1][1].set_xlabel(
+        "time (min); diameter / baseline mean: grey = vessels, blue = median\n" + CO2_LEGEND, fontsize=8
     )
     _save(fig, fig_dir, "traces_relative_diameter")
 
 
-def plot_co2(cycles, export_dir, fig_dir):
+def plot_co2(cycles, timing, export_dir, fig_dir):
     sessions = []
-    for (f, mi), c in cycles.groupby(["file", "mouse_idx"]):
-        p = Path(export_dir) / f"CO2_{file_key(f)}__m{mi:02d}.csv"
-        if p.exists():
-            sessions.append((c, pd.read_csv(p)))
+    for _, c in cycles.groupby(["file", "mouse_idx"]):
+        S = load_sensor(export_dir, c)
+        if S is not None:
+            sessions.append((c, S))
     fig, axs = plt.subplots(len(sessions), 1, figsize=(8, 1.1 * len(sessions)), sharex=True)
+    tim = timing.set_index("mouse")
     for ax, (c, T) in zip(axs, sessions):
         for ds, col in ((1, "#efefef"), (2, "#fde3d4"), (3, "#e6f0fb")):
             cc = c[c.dataset == ds]
             ax.axvspan(cc.t_start_s.min() / 60, cc.t_end_s.max() / 60, color=col, lw=0, zorder=0)
-        ax.plot(T.t_s / 60, T.co2 / 1000, color=BLUE, lw=1.2)
+        ax.axhspan(CO2_LO_PCT, CO2_HI_PCT, color="#dcdcdc", lw=0, zorder=0)
+        tr = tim.loc[c.mouse.iloc[0]]
+        for col, ls, _ in CO2_MARKS:
+            if np.isfinite(tr[col]):
+                ax.axvline(tr[col] / 60, color=TEXT, lw=1, ls=ls)
+        ax.plot(T.t_s / 60, T.pct, color=BLUE, lw=1.2)
         ax.text(
             0.995,
             0.85,
@@ -389,9 +524,13 @@ def plot_co2(cycles, export_dir, fig_dir):
             color=TEXT,
         )
         ax.set_ylim(-0.5, 14)
+    # Some sensor logs run on long after imaging (to 45 and 200 min); show the imaging window only.
+    axs[0].set_xlim(-0.5, cycles.t_end_s.max() / 60 + 0.5)
     axs[len(axs) // 2].set_ylabel("CO2 sensor (raw / 1000, ≈ %)")
     axs[-1].set_xlabel(
-        "time from first baseline frame (min); grey = baseline, peach = CO2 run, blue = recovery"
+        "time from first baseline frame (min); runs: grey = baseline, peach = CO2, blue = recovery (white = break)\n"
+        f"grey band = {CO2_LO_PCT:g}–{CO2_HI_PCT:g}%; dotted = CO2 rise start; solid / dashed = first / last "
+        f"reading ≥ {CO2_LO_PCT:g}%"
     )
     _save(fig, fig_dir, "co2_sensor")
 
@@ -420,7 +559,13 @@ def write_summary(path, mice, meta, dropped, D, timing, M, L, V):
     s.append(
         f"Thresholds: {N_SD} x baseline SD, sustained = {RUN} consecutive stacks; undershoot from recovery stack {UNDERSHOOT_FROM_STACK}"
     )
-    s.append(block("CO2 timing from the sensor (s from first baseline frame)", timing.round(1)))
+    s.append(
+        block(
+            f"CO2 from the sensor: rise start (climb from room air, >= {CO2_RISE_PCT:g}%) and the ~10% period "
+            f"(first / last reading >= {CO2_LO_PCT:g}%); s from first baseline frame",
+            timing.round(1),
+        )
+    )
     s.append(block("Per mouse (medians over vessels; frac = fraction of vessels)", M.round(3)))
     g = (
         V[V.capillary]
@@ -430,7 +575,12 @@ def write_summary(path, mice, meta, dropped, D, timing, M, L, V):
         .reset_index()
     )
     s.append(block("Per group (fraction of vessels)", g))
-    s.append(block("Median trace latencies, CO2 mice (s; relative to sensor on/off)", L.round(3)))
+    s.append(
+        block(
+            "Median trace latencies, CO2 mice (s; onset from the CO2 rise start, the rest from the end of the ~10% period)",
+            L.round(3),
+        )
+    )
     path.write_text("\n".join(s))
 
 
@@ -459,9 +609,9 @@ def main():
     L.to_csv(res_dir / "response_latencies.csv", index=False)
     write_summary(res_dir / "summary.txt", mice, meta, dropped, D, timing, M, L, V)
 
-    plot_heatmaps(D, cycles, timing, fig_dir)
-    plot_traces(D, cycles, fig_dir)
-    plot_co2(cycles, a.export, fig_dir)
+    plot_heatmaps(D, cycles, timing, a.export, fig_dir)
+    plot_traces(D, cycles, timing, a.export, fig_dir)
+    plot_co2(cycles, timing, a.export, fig_dir)
     print(f"Wrote {res_dir} and {fig_dir}")
 
 

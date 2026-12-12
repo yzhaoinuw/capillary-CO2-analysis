@@ -8,6 +8,23 @@ If today's date already has a `## YYYY-MM-DD` header at the top, add a new `###`
 
 Update this log at the end of any substantive work session unless the user explicitly asks not to document it. **The log records decisions about the project, not the content of the work produced** — the diff already says what changed. See [Work Log Discipline](treaty_conventions.md#work-log-discipline) for what counts as substantive and what to skip.
 
+## 2026-12-12
+
+### Trace lines stop at run breaks; four colour-coded CO2 times; report appendices (claude-opus-5-5, effort low)
+
+- Request (user): (0) in Figure 1, don't connect the diameter traces across the breaks between imaging runs, since nothing is imaged there (the CO2 sensor does keep logging through them). (1) Start the CO2 axis at the bottom of the panel, with a thinner, more transparent sensor line. (2) No CO2 axis for controls. (3) Revisit CO2 on/off: add a "back to room air" time on the fall, with one colour for the rise and one for the fall, dashed for the outer times and solid for the 9% ones. (4) Move assumptions and method out of the results into an appendix at the end of the reports.
+- Checked: Mike has defined no CO2 times; all of them are the user's choices.
+- The fourth time, "CO2 mostly cleared" = first reading < 1% after the last reading ≥ 9% (`CO2_CLEAR_PCT`, `co2_clear_s`), on my recommendation, which the user accepted over the 0.1% that would mirror the rise start. Reasons, from all 12 sessions with a 9% period: the fall starts 0–4 s before the last ≥ 9% reading (8 s in 0930M6), so CO2 off already stands in for the valve going off. The decay then has a long tail (< 1% at 46–58 s, < 0.2% at ~140 s, < 0.1% at 190–234 s, ~0.05% at 5–6 min). On the way down a 0.1% cut-off is arbitrary (0.1 vs. 0.2% moves it by ~70 s), and it lands minutes after the capillaries have recovered. The new time is drawn only; no feature uses it.
+- `washout_s` is now `co2_clear_s − co2_off_s` (was: back within 10% of the baseline-to-plateau step, which is ~1% too). Values moved by 0–6 s; no other number changed.
+- Colours: orange (rise) and violet (fall) from the reference palette, kept apart from the blue sensor; alpha 0.75. The palette validator script didn't run here (it printed nothing), so I relied on the line style and the rise/fall position as secondary cues.
+- Heatmaps already showed the breaks as blank columns; only the traces needed the change. The group traces (Figure 3) average mice whose breaks fall at different times, so they stay continuous.
+- Reports (the user's choice: both): 12-11 moves "Assumptions" and "How the response rules came about" to an appendix. 12-09 moves its update notes, "Data and method" and "Data issues" there. Questions, Qinwen's answers and the next steps stay in the main text, after the results. Heading text is unchanged, so anchor links still work. Each report gets a 2026-12-12 update note (figures only).
+- Verification:
+  - `python -m pytest -q tests`: 13 passed (new: the below-1% time on an exponential decay)
+  - `black -l 110 --check capillary_co2.py features.py tests`
+  - `python capillary_co2.py`, `python features.py`: `summary.txt` changes only in the CO2 timing table (new `co2_clear_s`, `washout_s` +0–6 s); `features_summary.txt` unchanged. Trace and sensor figures looked at.
+  - `~/.local/venvs/treaty/bin/treaty validate .`
+
 ## 2026-12-11
 
 ### Deep KX complete: analysis under working assumptions (claude-opus-5-5, effort low)

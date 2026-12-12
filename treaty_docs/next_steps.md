@@ -7,7 +7,7 @@ Use this checklist alongside `work_log.md`.
 Active threads — read these first to know what work is in flight:
 
 - [Other imagers' data](#other-imagers-data-claude-opus-5-5-effort-low): Stella's and Yingshan's files compared with Qinwen's on 2026-12-10. They have no timing or sensor data. Next: send the report's questions to Mike, starting with timing.
-- [Deep KX complete](#deep-kx-complete-claude-opus-5-5-effort-low): all 9 deep-KX sessions analysed on 2026-12-11 under working assumptions. Next: Monday meeting with Mike and Qinwen, then the report's questions.
+- [Deep KX complete](#deep-kx-complete-claude-opus-5-5-effort-low): all 9 deep-KX sessions analysed on 2026-12-11 under working assumptions. Figures and report layout revised on 2026-12-12 (lines stop at run breaks, four CO2 times, appendices). Next: Monday meeting with Mike and Qinwen, then the report's questions.
 - [Data overview and questions for Mike](#data-overview-and-questions-for-mike-claude-opus-5-5-effort-low): Qinwen (imager) answered most questions on 2026-12-09, and the analysis now applies his answers. Next: send him the follow-up questions (deep-KX control mismatch first). Settle the anesthesia measure with Mike.
 - [Response features](#response-features-claude-opus-5-5-effort-low): first pass at Mike's definitions done; next, discuss the report with him.
 
@@ -22,6 +22,7 @@ Remaining work:
 - [ ] Get answers to the report's [questions](../reports/2026-12-11_capillary_diam_response_updated_data.md#questions-for-mike-and-qinwen): the deep-KX control roles (0921M7/M8 CO2, 0920M2 control), whether 0920M4 is light KX, and the 0921M7 v2/v4 ROIs (1.75×, 3×). If an answer differs, change `SESSION_ANES` / the metadata override and rerun.
 - [ ] A within-animal light-vs-deep comparison (M1, M6 got CO2 in both), with animal rather than session as the random effect.
 - [ ] Trends against anesthesia depth and baseline diameter, now that both groups have 5 CO2 mice.
+- [ ] Ask Mike whether the four CO2 times (rise start, 9% on/off, below 1%) match how he thinks of CO2 on/off. All of them are our choices so far.
 
 ## Other imagers' data (claude-opus-5-5, effort low)
 

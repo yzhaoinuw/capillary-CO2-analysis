@@ -12,12 +12,13 @@ What this script does (exploratory, not the final feature extraction):
   divided by that vessel's mean over dataset 1 ("relative diameter");
 - CO2 times from the raw sensor log (the gas valve times are not recorded): the CO2 rise start = the first
   reading of the unbroken climb from room air (>= CO2_RISE_PCT, 0.1 %) that leads to 9 %, and the ~10 % CO2
-  period = first to last reading >= CO2_LO_PCT (9 %). Sessions whose sensor peaks below 10 %, plateaus
-  outside 9-11 % or rises slowly get a note;
+  period = first to last reading >= CO2_LO_PCT (9 %), and CO2 mostly cleared = the first reading below
+  CO2_CLEAR_PCT (1 %) after that. Sessions whose sensor peaks below 10 %, plateaus outside 9-11 % or rises
+  slowly get a note;
 - per-vessel phase medians, a sustained-dilation flag and a sustained post-CO2 undershoot flag,
   with each vessel's own baseline SD as the noise yardstick;
-- figures: per-mouse heatmaps and traces of relative diameter, each with the CO2 sensor above it, and
-  the CO2 sensor traces.
+- figures: per-mouse heatmaps (CO2 sensor in a strip above) and traces of relative diameter (CO2 sensor on a
+  right axis; each run its own line, so the breaks stay empty), and the CO2 sensor traces.
 
 Usage: python capillary_co2.py [--export DIR] [--dataset NAME]
 Writes tables to results/ and figures to figures/ (or results/NAME/ and figures/NAME/).
@@ -72,13 +73,26 @@ CO2_LO_PCT, CO2_HI_PCT = 9.0, 11.0
 # jumps 0.045 -> 0.064 -> 0.127% within 2 s, so this is the first sample that moves. Dilation onsets are timed from it.
 CO2_RISE_PCT = 0.1
 SLOW_RISE_S = 60  # note sessions taking longer than this from rise start to CO2_LO_PCT (most take 23-43 s)
-# Line styles for the three CO2 times in every figure.
-CO2_MARKS = (("co2_rise_s", ":", 1.5), ("co2_on_s", "-", 1.8), ("co2_off_s", "--", 1.8))
+# CO2 mostly cleared: the first reading < CO2_CLEAR_PCT after the last reading >= CO2_LO_PCT. The fall has no sharp
+# end: it reaches 1% after ~50 s, then tails off (0.1% after 190-230 s). The fall itself starts 0-4 s before the last
+# reading >= 9% (8 s in the 13.4% session), so that reading already marks the gas going off (the user's choice,
+# 2026-12-12: 1% rather than the rise start's 0.1%).
+CO2_CLEAR_PCT = 1.0
 N_SD = 3  # threshold, in SDs of the vessel's own baseline
 RUN = 3  # consecutive stacks needed for "sustained"
 UNDERSHOOT_FROM_STACK = 5  # recovery stacks before this still carry residual CO2 / dilation
 
 TEXT, TEXT2, BLUE = "#191919", "#666666", "#257de0"
+RISE_C, FALL_C = "#f47230", "#6a4ce2"  # CO2 time lines: orange for the rise, violet for the fall
+# The four CO2 times in every figure: (timing column, line style, colour). Dashed = leaves room air / back below 1%;
+# solid = reaches / leaves 9% (the ~10% CO2 period).
+CO2_MARKS = (
+    ("co2_rise_s", "--", RISE_C),
+    ("co2_on_s", "-", RISE_C),
+    ("co2_off_s", "-", FALL_C),
+    ("co2_clear_s", "--", FALL_C),
+)
+CO2_MARK_ALPHA = 0.75
 DIVERGING = LinearSegmentedColormap.from_list("div", ["#1757ac", "#84b9f3", "#efefef", "#f18a59", "#c0301f"])
 
 
@@ -184,9 +198,9 @@ def sustained(mask, k=RUN):
 def co2_timing(t, co2_pct, ds1_end, ds2_start, ds2_end):
     """CO2 times from the sensor log (NaN where the sensor never gets there):
     co2_rise_s = first reading of the unbroken run >= CO2_RISE_PCT that leads to co2_on_s (if 9 % is never
-    reached: the first reading >= CO2_RISE_PCT); co2_on_s / co2_off_s = first / last reading >= CO2_LO_PCT.
-    Baseline = median before the end of dataset 1; plateau = median from 2 min into dataset 2 to its end;
-    washout = from co2_off_s until the sensor is back within 10 % of the baseline->plateau step."""
+    reached: the first reading >= CO2_RISE_PCT); co2_on_s / co2_off_s = first / last reading >= CO2_LO_PCT;
+    co2_clear_s = first reading < CO2_CLEAR_PCT after co2_off_s, and washout_s = co2_clear_s - co2_off_s.
+    Baseline = median before the end of dataset 1; plateau = median from 2 min into dataset 2 to its end."""
     t, c = np.asarray(t, float), np.asarray(co2_pct, float)
     base = np.median(c[t < ds1_end])
     plat = np.median(c[(t > ds2_start + 120) & (t < ds2_end)])
@@ -198,7 +212,8 @@ def co2_timing(t, co2_pct, ds1_end, ds2_start, ds2_end):
         rise = up[up > below.max()].min()
     else:
         rise = up.min() if len(up) else np.nan
-    back = t[(t > off) & (c < base + 0.1 * (plat - base))]
+    back = t[(t > off) & (c < CO2_CLEAR_PCT)]
+    clear = back.min() if len(back) else np.nan
     return dict(
         base_pct=base,
         plateau_pct=plat,
@@ -206,8 +221,9 @@ def co2_timing(t, co2_pct, ds1_end, ds2_start, ds2_end):
         co2_rise_s=rise,
         co2_on_s=on,
         co2_off_s=off,
+        co2_clear_s=clear,
         rise_to_9_s=on - rise,
-        washout_s=(back.min() - off) if len(back) else np.nan,
+        washout_s=clear - off,
     )
 
 
@@ -269,6 +285,7 @@ def timing_table(cycles, export_dir):
         "co2_rise_s",
         "co2_on_s",
         "co2_off_s",
+        "co2_clear_s",
         "co2_s",
         "rise_to_9_s",
         "washout_s",
@@ -406,13 +423,13 @@ def _mouse_panels(n, width, main_h, strip_h=0.5):
 
 
 def _mark_co2(axes, tr):
-    """The CO2 rise start (dotted), first (solid) and last (dashed) reading >= CO2_LO_PCT; tr = timing row."""
+    """The four CO2 times (CO2_MARKS) as vertical lines; tr = timing row."""
     if tr is None:
         return
-    for col, ls, lw in CO2_MARKS:
+    for col, ls, color in CO2_MARKS:
         if np.isfinite(tr[col]):
             for ax in axes:
-                ax.axvline(tr[col] / 60, color=TEXT, lw=lw, ls=ls, zorder=4)
+                ax.axvline(tr[col] / 60, color=color, lw=1.3, ls=ls, alpha=CO2_MARK_ALPHA, zorder=4)
 
 
 def _sensor_strip(ax, S, c):
@@ -437,11 +454,12 @@ def _session_rows(r, cycles, timing, export_dir):
 
 
 CO2_LINES = (
-    f"dotted = CO2 rise start (the climb from room air begins), solid / dashed = first / last reading "
-    f"≥ {CO2_LO_PCT:g}% (the ~10% CO2 period)"
+    f"orange = CO2 rising: dashed = rise start (leaves room air), solid = reaches {CO2_LO_PCT:g}%; "
+    f"violet = CO2 falling: solid = last reading ≥ {CO2_LO_PCT:g}%, dashed = below {CO2_CLEAR_PCT:g}%.\n"
+    f"Between the solid lines: the ~10% CO2 period"
 )
 CO2_LEGEND = (
-    f"Top strips: CO2 sensor (dotted: {CO2_LO_PCT:g}%), with the CO2 times as vertical lines: {CO2_LINES}.\n"
+    f"Top strips: CO2 sensor (dotted: {CO2_LO_PCT:g}%). Vertical lines: {CO2_LINES}.\n"
     "Grey columns in the strips = breaks between the 3 imaging runs (not imaged; blank in the heatmaps)."
 )
 
@@ -482,7 +500,8 @@ def plot_heatmaps(D, cycles, timing, export_dir, fig_dir):
 
 
 def plot_traces(D, cycles, timing, export_dir, fig_dir):
-    """One panel per mouse: diameter traces on the left axis, the CO2 sensor above them on a right axis."""
+    """One panel per mouse: diameter traces on the left axis and, for CO2 sessions, the sensor on a right axis.
+    Each imaging run is its own line segment, so the breaks between runs (not imaged) stay empty."""
     order = _mouse_order(D)
     n = len(order)
     fig, axs = plt.subplots(n, 1, figsize=(8, 2.2 * n), sharex=True, gridspec_kw={"hspace": 0.45})
@@ -492,39 +511,34 @@ def plot_traces(D, cycles, timing, export_dir, fig_dir):
         c, tr, S = _session_rows(r, cycles, timing, export_dir)
         _mark_gaps(ax, c)
         _mark_co2((ax,), tr)
-        for _, g in d.groupby("id"):
+        for _, g in d.groupby(["id", "dataset"]):
             ax.plot(g.t / 60, g.rel, color="#b5b5b5", lw=0.5, zorder=1)
-        mm = d.groupby("row").agg(t=("t", "first"), rel=("rel", "median"))
-        ax.plot(mm.t / 60, mm.rel, color=TEXT, lw=2, zorder=3)
+        mm = d.groupby("row").agg(t=("t", "first"), dataset=("dataset", "first"), rel=("rel", "median"))
+        for _, g in mm.groupby("dataset"):
+            ax.plot(g.t / 60, g.rel, color=TEXT, lw=2, zorder=3)
         ax.axhline(1, color=TEXT2, lw=0.8, ls=":")
-        # Diameter fills the lower ~65% of the panel, the sensor (0-15%) the top ~30%.
-        ax.set_ylim(0.75, 1.85)
+        ax.set_ylim(0.75, 1.6)
         ax.set_yticks([0.8, 1.0, 1.2, 1.4])
-        ax.spines["left"].set_bounds(0.75, 1.45)
         ax.set_ylabel("× baseline", fontsize=8)
-        tx = ax.twinx()
-        tx.set_ylim(-32, 15)
-        tx.set_yticks([0, 10])
-        tx.spines["right"].set_visible(True)
-        tx.spines["right"].set_bounds(0, 15)
-        tx.spines["right"].set_color(BLUE)
-        tx.tick_params(axis="y", colors=BLUE, labelsize=7)
-        tx.set_ylabel("CO2 %", fontsize=8, color=BLUE)
-        tx.yaxis.set_label_coords(1.04, 0.85)
-        if S is None:
-            ax.text(0.5, 0.86, "no CO2 sensor log (control)", transform=ax.transAxes, ha="center",
-                    va="center", fontsize=8, color=TEXT2)  # fmt: skip
-        else:
-            tx.axhline(CO2_LO_PCT, color=BLUE, lw=0.6, ls=":", alpha=0.6)
-            tx.plot(S.t_s / 60, S.pct, color=BLUE, lw=1.3)
+        if S is not None:  # controls have no sensor log, so no second axis
+            tx = ax.twinx()
+            tx.set_ylim(0, 14)  # 0% at the bottom of the panel, like the diameter axis
+            tx.set_yticks([0, 5, 10])
+            tx.spines["right"].set_visible(True)
+            tx.spines["right"].set_color(BLUE)
+            tx.tick_params(axis="y", colors=BLUE, labelsize=7)
+            tx.set_ylabel("CO2 %", fontsize=8, color=BLUE)
+            tx.axhline(CO2_LO_PCT, color=BLUE, lw=0.6, ls=":", alpha=0.4)
+            tx.plot(S.t_s / 60, S.pct, color=BLUE, lw=0.9, alpha=0.55, zorder=2)
         ax.set_xlim(0, xmax)
         note = f" · {tr.note}" if tr is not None and tr.note else ""
         ax.set_title(f"{r.mouse} · {r.group} · {d.id.nunique()} vessels{note}", loc="left", fontsize=9,
                      color=TEXT)  # fmt: skip
     axs[-1].set_xlabel(
         "time from start of baseline (min). Left axis: diameter / baseline mean, grey = vessels, black = median. "
-        f"Right axis (blue): CO2 sensor, dotted at {CO2_LO_PCT:g}%.\n"
-        f"Vertical lines: {CO2_LINES}. Grey columns = breaks between the 3 imaging runs (not imaged).",
+        f"Right axis (blue, CO2 sessions only): CO2 sensor, dotted at {CO2_LO_PCT:g}%.\n"
+        f"Vertical lines: {CO2_LINES}.\nGrey columns = breaks between the 3 imaging runs (not imaged), "
+        "so the lines stop there.",
         fontsize=8,
     )
     _save(fig, fig_dir, "traces_relative_diameter")
@@ -544,9 +558,7 @@ def plot_co2(cycles, timing, export_dir, fig_dir):
             ax.axvspan(cc.t_start_s.min() / 60, cc.t_end_s.max() / 60, color=col, lw=0, zorder=0)
         ax.axhspan(CO2_LO_PCT, CO2_HI_PCT, color="#dcdcdc", lw=0, zorder=0)
         tr = tim.loc[c.mouse.iloc[0]]
-        for col, ls, _ in CO2_MARKS:
-            if np.isfinite(tr[col]):
-                ax.axvline(tr[col] / 60, color=TEXT, lw=1, ls=ls)
+        _mark_co2((ax,), tr)
         ax.plot(T.t_s / 60, T.pct, color=BLUE, lw=1.2)
         ax.text(
             0.995,
@@ -564,8 +576,7 @@ def plot_co2(cycles, timing, export_dir, fig_dir):
     axs[len(axs) // 2].set_ylabel("CO2 sensor (raw / 1000, ≈ %)")
     axs[-1].set_xlabel(
         "time from first baseline frame (min); runs: grey = baseline, peach = CO2, blue = recovery (white = break)\n"
-        f"grey band = {CO2_LO_PCT:g}–{CO2_HI_PCT:g}%; dotted = CO2 rise start; solid / dashed = first / last "
-        f"reading ≥ {CO2_LO_PCT:g}%"
+        f"grey band = {CO2_LO_PCT:g}–{CO2_HI_PCT:g}%; {CO2_LINES}"
     )
     _save(fig, fig_dir, "co2_sensor")
 
@@ -599,7 +610,8 @@ def write_summary(path, mice, meta, dropped, D, timing, M, L, V):
     s.append(
         block(
             f"CO2 from the sensor: rise start (climb from room air, >= {CO2_RISE_PCT:g}%) and the ~10% period "
-            f"(first / last reading >= {CO2_LO_PCT:g}%); s from first baseline frame",
+            f"(first / last reading >= {CO2_LO_PCT:g}%), then clear (first reading < {CO2_CLEAR_PCT:g}% after it; "
+            "washout = clear - off); s from first baseline frame",
             timing.round(1),
         )
     )

@@ -45,20 +45,22 @@ The mouse breathes a gas mix in which **10% of the gas, by volume, is CO2**. It 
   - 0831M2 sat at ~7% for a minute first, then overshot to 13%.
   - Redose 0930M6 sits at 13.4%.
   - Redose 0930M4 only reached 6.9%.
-- **When the gas is switched off**, around the time recovery imaging starts, the reading takes about 50 s to fall back to within ~1% of room air.
+- **When the gas is switched off**, around the time recovery imaging starts, the reading starts to fall 0–4 s before its last reading ≥ 9% (8 s in redose 0930M6, which sits at 13.4%). It drops below 1% after another 46–58 s, then tails off slowly: below 0.1% only after 3–4 min, and back at room air (~0.05%) after 5–6 min. So, unlike the rise, the return to room air has no sharp moment.
 
-**The three CO2 times used in the analysis** (decided 2026-12-11), all read straight off the sensor:
+**The four CO2 times used in the analysis** (the first three decided 2026-12-11, the fourth 2026-12-12), all read straight off the sensor. Mike has not defined any of them: they are our choices. The figures draw the rise in orange and the fall in violet:
 
 | Time | Definition | Drawn as | Used for |
 |---|---|---|---|
-| **CO2 rise start** | first reading of the unbroken climb from room air (≥ 0.1%) | dotted line | dilation onset: measured from here |
-| **CO2 on** | first reading ≥ 9% | solid line | start of the "~10% CO2 period" |
-| **CO2 off** | last reading ≥ 9% | dashed line | peak and recovery: measured from here |
+| **CO2 rise start** | first reading of the unbroken climb from room air (≥ 0.1%) | orange, dashed | dilation onset: measured from here |
+| **CO2 on** | first reading ≥ 9% | orange, solid | start of the "~10% CO2 period" |
+| **CO2 off** | last reading ≥ 9% | violet, solid | peak and recovery: measured from here |
+| **CO2 mostly cleared** | first reading < 1% after CO2 off | violet, dashed | the figures only (`co2_clear_s`; `washout_s` = clear − off) |
 
 Why these:
 - They are things the sensor directly shows, not modelled times.
 - The rise start is sharp: any cut-off from 0.1% to 0.2% gives the same time within ~1 s.
 - The 9% margin keeps sessions that plateau just under 10% (9.5–9.9% in four of them).
+- The valve itself goes off just before CO2 off: the fall starts 0–4 s before the last reading ≥ 9%. So CO2 off already stands for the gas going off, as the rise start does for the gas going on. 'Mostly cleared' uses 1% rather than the rise start's 0.1%. On the way down, 0.1% is deep in the slow tail, 3–4 min into recovery, and moving the cut-off from 0.1% to 0.2% shifts it by ~70 s. 1% marks where the fast drop ends (the user's choice, 2026-12-12).
 - Onset is measured from the rise start because capillaries often start widening while CO2 is still climbing, before it reaches 9%. In 0831M2, measured from 9%, the onsets looked like 12 s, but its capillaries were already widening during the minute at ~7%.
 - The reports of 2026-12-09 and 2026-12-10 first used the halfway point of the climb (~5%), which has no direct meaning and fell ~18 s after the rise start. Their update notes give the shift.
 
@@ -106,8 +108,7 @@ The runs are recording starts and stops, not gas events. The gas goes on as run 
 | 9:37–10:08 | break 2; gas still on |
 | 10:08 | recovery run starts; gas switched off; **CO2 off** (last reading ≥ 9%) |
 | 10:17 | first recovery stack still +10% |
-| 10:57 | sensor back within ~1% of room air |
-| 11:01 | median capillary back at baseline |
+| 11:01 | sensor below 1% (**CO2 mostly cleared**); median capillary back at baseline |
 | 11–20 min | slightly below baseline (0.96–0.97), about the size of the drift in controls |
 
 ## The Analysis, Step by Step

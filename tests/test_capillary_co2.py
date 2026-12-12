@@ -25,6 +25,16 @@ def test_co2_timing_is_first_and_last_reading_at_9_pct():
     assert r["co2_on_s"] == 327 and r["co2_off_s"] == 639
     assert abs(r["plateau_pct"] - 10) < 1e-9 and r["washout_s"] == 1 and r["max_pct"] == 10
     assert r["co2_rise_s"] == 301 and r["rise_to_9_s"] == 26  # first reading >= 0.1% of the climb
+
+
+def test_co2_clear_is_first_reading_below_1_pct_after_9_pct():
+    t = np.arange(0, 1200.0)
+    c = np.full_like(t, 0.04)
+    c[(t >= 300) & (t < 640)] = 10.0
+    fall = t >= 640
+    c[fall] = 0.04 + 10 * np.exp(-(t[fall] - 640) / 20)  # 10% -> 1% takes 20 * ln(10 / 0.96) = 46.9 s
+    r = cc.co2_timing(t, c, ds1_end=290, ds2_start=300, ds2_end=600)
+    assert r["co2_off_s"] == 642 and r["co2_clear_s"] == 687 and r["washout_s"] == 45
     assert cc.co2_note(r["plateau_pct"], r["max_pct"], r["rise_to_9_s"]) == ""
     assert cc.co2_note(10.4, 13.0, 94) == "slow rise: 94 s from rise start to 9%"
 

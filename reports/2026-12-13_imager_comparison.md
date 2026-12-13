@@ -110,6 +110,38 @@ Only Qinwen has a real sample. Yingshan's single deep-KX animal peaks at +10%, c
 2. **If the answers come back clean, pool with the imager in the model** as a random effect, rather than assuming it has no effect. That uses all 11 light-KX animals while letting the data say how much the imager matters.
 3. **Light KX is the only group worth pooling.** Deep KX and the baselines are Qinwen's alone either way.
 
+## What the next step can and can't do yet
+
+Mike's second goal is to correlate the seven response features with seven properties of the vessel and the mouse. Three separate things limit that, and only the first is about pooling.
+
+**1. Five of the seven features need times we don't have for two imagers.** Only the peak size and the undershoot size need no clock. The other five (onset, time of the peak, time dilated, time to recover, time of the undershoot) can still be counted *in stacks* within one imager, so a question like "do deeper capillaries start later?" is answerable for each imager separately. What can't be done without the stack interval is stating those numbers in seconds or comparing them between imagers.
+
+**2. Three of the seven covariates barely vary within an imager**, so they can only be tested by pooling:
+
+| Covariate | Qinwen | Stella | Yingshan | Testable within one imager? |
+|---|---|---|---|---|
+| Baseline diameter | 2.5–5.9 µm | 2.2–5.3 µm | 2.6–5.9 µm | yes, all three |
+| Depth | 30–161 µm | 3 band values | 6–200 µm | yes (Stella only coarsely) |
+| Bodyweight | 20–28 g | 21–26 g | 20–35 g | yes, all three |
+| Anesthesia | light + deep | **light only** | light + deep + redose | Qinwen and Yingshan only |
+| Age | **74–99 d** | 42–195 d | 115–243 d | Stella and Yingshan only |
+| Sex | **all female** | **all female** | 4 M / 5 F | **Yingshan only** |
+| Artery / vein side | see below | see below | see below | **Yingshan only** |
+
+Sex is the clearest case: every one of Qinwen's and Stella's animals is female, so the only male/female contrast in the whole dataset is inside Yingshan's 9 animals. Pooling is what makes that covariate testable — but pooled, sex is also partly a stand-in for the imager.
+
+**3. The artery/vein annotation is almost absent outside Yingshan's data.** Of all the vessels in the files:
+
+| Imager | Classified as arterial or venous | Unknown |
+|---|---|---|
+| Qinwen | 24 (4%) | 513 |
+| Stella | 0 | 116 |
+| Yingshan | 144 (98%) | 3 |
+
+A branch order above 0 is recorded for 23 of Qinwen's and 21 of Yingshan's vessels, about 44 in total. Mike called this covariate the lowest priority, which is just as well: as the data stand it can only be looked at in Yingshan's animals, and branch order itself in a few dozen vessels.
+
+**What can be done right now, with no new information:** peak size and undershoot size against baseline diameter, depth and bodyweight, run separately for each imager. All three covariates vary within every imager, so no pooling is needed. Whether the three imagers give the *same relationship* is also a sharper test of whether the imager matters than comparing group averages was — if a 1 µm larger capillary responds the same way in all three datasets, that is real evidence they can be pooled.
+
 ## Questions
 
 1. **The six sessions above:** was CO2 still on, or did the recording stop early? This decides whether their recovery and undershoot can be used at all.

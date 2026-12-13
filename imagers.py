@@ -26,6 +26,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import statsmodels.formula.api as smf
+from scipy import stats
 
 import capillary_co2 as cc
 import feature_definitions as fd
@@ -277,23 +278,53 @@ def end_level(T, S):
 
 
 def imager_model(F, group="Light KX"):
-    """Capillaries nested in animals: y ~ imager + (1 | animal). Differences from Qinwen with 95% CIs."""
-    L = F[F.group == group].assign(
-        peak=lambda x: x.peak_rel - 1, responds=lambda x: x.responds.astype(float), cv=lambda x: x.base_cv
-    )
+    """All three imager pairs, capillaries nested in animals: y ~ imager + (1 | animal). Each pair comes from
+    the same model refitted with a different reference, so the estimates are one model's contrasts. The overall
+    row asks whether the imager belongs in the model at all (likelihood ratio)."""
+    L = F[F.group == group].assign(peak=lambda x: x.peak_rel - 1, responds=lambda x: x.responds.astype(float))
+    present = [i for i in IMAGERS if i in set(L.imager)]
     rows = []
-    for y, label in (("peak", "peak (relative)"), ("responds", "share responding"), ("cv", "baseline SD")):
+    for y, label in (("peak", "peak (relative)"), ("responds", "share responding")):
+        seen = set()
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
-            fit = smf.mixedlm(f"{y} ~ C(imager, Treatment('Qinwen'))", L, groups=L["animal"]).fit(reml=True)
-        ci = fit.conf_int()
-        for k in fit.params.index:
-            if "imager" in k:
-                im = k.split("[T.")[1].rstrip("]")
-                rows.append(dict(measure=label, imager=f"{im} - Qinwen", diff=fit.params[k], ci_lo=ci.loc[k, 0],
-                                 ci_hi=ci.loc[k, 1], p=fit.pvalues[k]))  # fmt: skip
-        rows.append(dict(measure=label, imager="Qinwen (intercept)", diff=fit.params["Intercept"],
-                         ci_lo=ci.loc["Intercept", 0], ci_hi=ci.loc["Intercept", 1], p=np.nan))  # fmt: skip
+            for ref in present[:-1]:
+                fit = smf.mixedlm(f"{y} ~ C(imager, Treatment('{ref}'))", L, groups=L["animal"]).fit(
+                    reml=True
+                )
+                ci = fit.conf_int()
+                for k in fit.params.index:
+                    if "imager" not in k:
+                        continue
+                    other = k.split("[T.")[1].rstrip("]")
+                    if other in seen:
+                        continue
+                    rows.append(dict(measure=label, pair=f"{other} - {ref}", diff=fit.params[k],
+                                     ci_lo=ci.loc[k, 0], ci_hi=ci.loc[k, 1], p=fit.pvalues[k]))  # fmt: skip
+                seen.add(ref)
+            full = smf.mixedlm(f"{y} ~ C(imager)", L, groups=L["animal"]).fit(reml=False)
+            null = smf.mixedlm(f"{y} ~ 1", L, groups=L["animal"]).fit(reml=False)
+        lr = 2 * (full.llf - null.llf)
+        rows.append(dict(measure=label, pair="overall (imager in the model)", diff=np.nan, ci_lo=np.nan,
+                         ci_hi=np.nan, p=stats.chi2.sf(lr, len(present) - 1)))  # fmt: skip
+    return pd.DataFrame(rows).round(3)
+
+
+def animal_level_tests(A, group="Light KX"):
+    """The same question with the animal as the unit, which is the real replication: Kruskal-Wallis over the
+    imagers, then each pair (Mann-Whitney), for both measures. Few animals, so this is the conservative read.
+    """
+    L = A[A.group == group]
+    rows = []
+    for col, label in (("peak_median", "peak"), ("responding", "share responding")):
+        g = {k: v[col].to_numpy() for k, v in L.groupby("imager")}
+        rows.append(dict(measure=label, comparison="all three (Kruskal-Wallis)",
+                         n="/".join(str(len(v)) for v in g.values()), p=stats.kruskal(*g.values()).pvalue))  # fmt: skip
+        names = list(g)
+        for i, a in enumerate(names):
+            for b in names[i + 1 :]:
+                rows.append(dict(measure=label, comparison=f"{a} vs {b} (Mann-Whitney)",
+                                 n=f"{len(g[a])}/{len(g[b])}", p=stats.mannwhitneyu(g[a], g[b]).pvalue))  # fmt: skip
     return pd.DataFrame(rows).round(3)
 
 
@@ -367,6 +398,7 @@ def main():
     A = animal_table(F)
     M = imager_summary(F, A)
     K = imager_model(F)
+    P = animal_level_tests(A)
     W = who_table(A)
     C1, C2 = checks(F)
     E = end_level(T, S)
@@ -385,10 +417,8 @@ def main():
         + "\n  ".join(S.attrs["shifted"]),
         block("Sessions left out", S[S.left_out != ""][["imager", "file", "mouse", "left_out"]]),
         block("Per group and imager (medians over animals; peak, responding share and baseline SD)", M),
-        block(
-            "Light KX, capillaries nested in animals: difference from Qinwen (mixed model, animal intercept)",
-            K,
-        ),
+        block("Light KX, every imager pair: capillaries nested in animals (mixed model)", K),
+        block("Light KX, the same with the animal as the unit (per-animal medians)", P),
         block("Who the animals are (age at imaging in days)", W),
         block("Check 1, sampling: Qinwen's light-KX CO2 capillaries at her rate and at half of it", C1),
         block("Check 2, depth: light-KX peak model with depth (per 100 um) added", C2),

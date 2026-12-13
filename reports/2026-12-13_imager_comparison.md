@@ -88,13 +88,28 @@ Only Qinwen has a real sample. Yingshan's single deep-KX animal peaks at +10%, c
 ## Questions
 
 1. **The six sessions above:** was CO2 still on, or did the recording stop early? This decides whether their recovery and undershoot can be used at all.
-2. **Stack interval for Stella's and Yingshan's sessions,** per session if it varies. Without it, no time feature (onset, time to peak, recovery) can be compared with Qinwen's. Their row counts don't fit one interval: Yingshan's 10/10/20 rows would be 30 s each for 5/5/10 min, Stella's 6–14 CO2 rows vary a lot more.
+2. **Stack interval for Stella's and Yingshan's sessions,** per session if it varies. Without it, no time feature (onset, time to peak, recovery) can be compared with Qinwen's. There is no timestamp of any kind in their `.mat` files (see [What timing information exists](#what-timing-information-exists)), so this has to come from them or from the original microscope files. The folder names say the protocol was 5 min air / 5 min CO2 / 10 min recovery, but only one session's row counts fit it.
 3. **What does the CO2 label mark** — when the valve was opened, or when CO2 reached the mouse? Qinwen's sensor shows the gas arriving ~17 s after the valve, and vessels start widening ~30 s after that.
 4. **Dura status** of Stella's 4 "Unknown" sessions, and whether the 7 "No Anesthesia" sessions (2 of Stella's, 5 of Yingshan's) are mislabelled. Together that is 11 of 28 sessions left out.
 5. **Imaging settings** (objective, zoom, pixel size, z-step) for each imager, to tell resolution apart from a real difference.
 6. **Is the difference in peak worth chasing?** If Mike expects the imagers to agree within a few percent, the honest answer now is that we can't tell with 4–6 animals each.
 
 ## Appendix
+
+### What timing information exists
+
+We checked every field of the `.mat` files, not only what our export reads. For Stella's and Yingshan's sessions there is **no timestamp anywhere**:
+
+- `ReadTables`, which holds Qinwen's frame clock, CO2 sensor log and HR/RESP, is the string `"NA"` in all 18 of their sessions.
+- Their per-vessel tables have no time column: an Air / CO2_10 label, a row index, the mean diameter, its SD, and the individual line measurements.
+- The metadata gives the date (`DateOfImaging`) and the hour (`RecordingTime`, e.g. "3 PM"), nothing finer.
+
+So within a session we know only the order of the stacks, not how far apart they are. Two indirect clues do exist:
+
+- **Stella's folder names state the protocol**, e.g. `20260612_M738THY1_5minsair_5minsco2_10minsreco_100-200`. One session fits it exactly: 738 has 10 air / 10 CO2 / 20 recovery rows for 5 / 5 / 10 min, which is **30 s per row**. The others don't: 736 (100-200 µm) has 6 / 7 / 11 rows, 236 has 11 / 11 / 8, 130 has 11 / 8 / 11. In those the recovery is far too short for 10 min at any interval that fits the CO2 period, which fits the finding that [six sessions never return to baseline](#six-sessions-never-come-back-to-baseline): the recording appears to have been stopped early.
+- **Yingshan's vessel folders name the depth band**, e.g. `1-15-02062026`, `16-30-...`, `31-51-...`, and sometimes the band too (`1-25-100-200`). These are slice ranges within the z-stack, like Qinwen's `roi\31-60\`. That gives each vessel a position inside the stack, but it is only useful for timing once the stack duration is known.
+
+The original microscope files would carry frame times. Mike offered in his slides to track down the ECG/RESP originals; the same may be possible for the imaging metadata.
 
 ### Assumptions made to run this
 
@@ -109,4 +124,9 @@ Only Qinwen has a real sample. Yingshan's single deep-KX animal peaks at +10%, c
 
 ### Data problem found
 
-In 4 of Yingshan's 263 vessel tables the column headers are shifted against the data, so the column named `Mean` holds frame numbers or the SD. One of them (Shallow kx #2 v5) would otherwise have come out as a 4.4× dilation. The script now finds the mean column by content (the one equal to the average of the line measurements) and lists the four files in the [numbers file](../results/imagers_summary.txt). Worth telling Yingshan: the error is in the `.mat` file, not in our export.
+In 4 of Yingshan's 263 vessel tables the column headers don't line up with the data. The mean diameter can still be identified because it must equal the average of that row's individual line measurements, which it does to within 0.0006 µm; in the other columns the mismatch is thousands of times larger. Two different faults:
+
+- **Three tables have one index column too many** (Shallow kx #1 v4 and #2 v5, Deep KX #4 v1). The column named `Mean` holds 1, 2, 3, …, the one named `SD` holds the mean diameter, and `Line1` holds the SD. This is the column layout of Stella's tables (which have both `Var2` and `Frame` as indices) with Yingshan's header set.
+- **One table is missing the index column** (Shallow kx #8 v16): the mean diameter sits under `Frame`.
+
+Left alone, Shallow kx #2 v5 would have scored as a 4.4× dilation, because its "baseline" was the frame numbers 1, 2, 3, …. The script now finds the mean column by content and lists the four files in the [numbers file](../results/imagers_summary.txt). Worth telling Yingshan: the fault is in the `.mat` file, not in our export.

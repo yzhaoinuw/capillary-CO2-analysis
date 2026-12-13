@@ -193,3 +193,24 @@ def test_session_group_follows_metadata_not_the_file():
     assert im.session_group(True, "Light KX", False) == "Light KX"
     assert im.session_group(True, "Deep KX", True) == "Deep KX, redosed"
     assert im.session_group(False, "Deep KX", False) == "Baseline (no CO2)"  # no CO2 wins over the anesthesia
+
+
+def test_exact_spearman_is_not_the_asymptotic_one():
+    import correlations as co
+
+    r, p = co.exact_spearman([1, 2, 3, 4], [1, 2, 3, 4])  # a perfect ordering of 4 points
+    assert r == 1.0 and abs(p - 2 / 24) < 1e-9  # exact two-sided p = 0.083, not the asymptotic 0
+    r, p = co.exact_spearman([1, 2, 3, 4, 5, 6], [2, 1, 4, 3, 6, 5])
+    assert r > 0.8 and 0.01 < p < 0.1
+    assert np.isnan(co.exact_spearman([1, 2], [1, 2])[1])  # too few points to say anything
+
+
+def test_within_animal_centring_removes_between_animal_differences():
+    import correlations as co
+
+    F = pd.DataFrame(dict(group="Light KX", imager="X", animal=["a"] * 3 + ["b"] * 3,
+                          peak_rel=1.1, undershoot_rel=0.95, base_um=[3.0, 4.0, 5.0, 8.0, 9.0, 10.0],
+                          depth=90.0, Weight=25.0))  # fmt: skip
+    D = co.prepare(F)
+    assert list(D.x_baseline_diameter_within) == [-1.0, 0.0, 1.0, -1.0, 0.0, 1.0]  # animal b's offset is gone
+    assert abs(D.peak.iloc[0] - 10.0) < 1e-9 and abs(D.undershoot.iloc[0] + 5.0) < 1e-9

@@ -1,6 +1,6 @@
 # Capillary diameter under CO2: first look at the data
 
-*2026-12-09. Code: [`export_mat.m`](../export_mat.m) then [`capillary_co2.py`](../capillary_co2.py). Results: [`results/`](../results/) and [`figures/`](../figures/), all numbers in [`summary.txt`](../results/summary.txt). Preliminary. Written to get oriented before the first call with Mike. Updated the same day with Qinwen's answers ([below](#answers-from-qinwen-2026-12-09)): 0903M9 and vessels over 8 µm are now left out, and the numbers below reflect that. Later updates (6 µm cut-off, CO2 times, all deep-KX data, figure changes) are listed in the [appendix](#updates); the numbers below are from 2026-12-09. Data sources, method and data issues are also in the [appendix](#appendix).*
+*2026-12-09. Code: [`export_mat.m`](../../export_mat.m) then [`capillary_co2.py`](../../capillary_co2.py). Results: [`results/`](../../results/) and [`figures/`](../../figures/), all numbers in [`summary.txt`](../../results/summary.txt). Preliminary. Written to get oriented before the first call with Mike. Updated the same day with Qinwen's answers ([below](#answers-from-qinwen-2026-12-09)): 0903M9 and vessels over 8 µm are now left out, and the numbers below reflect that. Later updates (6 µm cut-off, CO2 times, all deep-KX data, figure changes) are listed in the [appendix](#updates); the numbers below are from 2026-12-09. Data sources, method and data issues are also in the [appendix](#appendix).*
 
 ## Summary
 
@@ -17,7 +17,7 @@
 - **Baseline and dilation are clearly separate levels.** In CO2 mice the median vessel is 7–16% above baseline at the end of CO2, and the median-over-vessels trace peaks at +10 to +23%. Baseline noise of that median trace is 1–2%. 35–88% of capillaries per CO2 mouse show sustained dilation; no control vessel does.
 - **A constriction after CO2 is likely in some mice, but it is small.** In 2 of 5 CO2 mice the median trace dips 4–7% below baseline in the minutes after CO2. Control vessels drift by about the same amount over 20 min, so this needs a time-matched comparison with controls before we call it.
 
-![Relative diameter traces](../figures/traces_relative_diameter.png)
+![Relative diameter traces](../../figures/traces_relative_diameter.png)
 
 *Figure 1. Diameter ÷ the vessel's baseline mean, per mouse (left axis). CO2 mice on top, controls below. Grey: single vessels. Black: median over vessels. Blue, right axis (CO2 mice only): the CO2 sensor. Vertical lines, orange while CO2 rises: rise start (dashed) and reaching 9% (solid); violet while it falls: last reading ≥ 9% (solid) and below 1% (dashed). Grey columns: breaks between imaging runs. Nothing is imaged there, so the lines stop.*
 
@@ -25,7 +25,7 @@
 
 ### CO2 timing
 
-The sensor trace of each mouse with vessel data is in Figure 1. All 13 sensor logs, including the sessions without diameter data and the excluded 0903M9: [`co2_sensor.png`](../figures/co2_sensor.png).
+The sensor trace of each mouse with vessel data is in Figure 1. All 13 sensor logs, including the sessions without diameter data and the excluded 0903M9: [`co2_sensor.png`](../../figures/co2_sensor.png).
 
 - **CO2 on:** the sensor crosses halfway 16–19 s after the CO2 run starts in 10 of 13 sessions, and 21 s and 27 s in 0901M4 and 0831M2. In 0921M6 it crosses 29 s *before* the run starts, so its onset was not imaged.
 - **CO2 off:** 27–65 s after the CO2 run ends. In 9 of 13 sessions that is after the first recovery stack has started. CO2 is on (between the two halfway crossings) for 5.0–5.7 min, and 6.5 min in 0921M6.
@@ -34,11 +34,11 @@ The sensor trace of each mouse with vessel data is in Figure 1. All 13 sensor lo
   - 0831M2 stepped about 7% → 13% → 10.5% during the CO2 run.
   - Redose 0930M4 reached only about 6–7%.
   - Redose 0930M6 reached 13.4%.
-- **Takeaway:** response timing should be measured from the sensor times, not the folder boundaries. Per-session times: [`co2_timing.csv`](../results/co2_timing.csv).
+- **Takeaway:** response timing should be measured from the sensor times, not the folder boundaries. Per-session times: [`co2_timing.csv`](../../results/co2_timing.csv).
 
 ### Dilation
 
-![Heatmaps](../figures/heatmaps_relative_diameter.png)
+![Heatmaps](../../figures/heatmaps_relative_diameter.png)
 
 *Figure 2. Every vessel, per mouse (rows sorted by response at the end of CO2). Red = wider than baseline, blue = narrower. Blank columns: breaks between imaging runs, not imaged. The strip above each mouse is the CO2 sensor, with the same vertical lines as Figure 1.*
 
@@ -115,9 +115,9 @@ Qinwen answered questions 1, 2, 3, 5, 6, 7 and part of 8. Questions 4 and 9 (ane
 
 These came after the report was written. The numbers in the main text are from 2026-12-09.
 
-- **Update 2026-12-10:** the capillary cut-off is now 6 µm (Mike), not 8 µm. `results/` and `figures/` now use it, so their counts differ slightly from the numbers below; the conclusions hold. See the [2026-12-10 report](2026-12-10_other_imagers_and_updates.md#capillary-cut-off-6-µm).
-- **Update 2026-12-11:** the CO2 times are no longer the halfway crossings. Dilation onsets are now timed from the CO2 rise start (the sensor leaves room air, ~18 s before the old halfway time), so they come out 11–16 s longer than below (median over responding vessels: first stack above 2 SD 37 → 53 s, fitted onset 22 → 33 s). CO2 on/off is now the first / last sensor reading ≥ 9% (the ~10% period), so peak and recovery times shift by about 10 s. Detection rates and conclusions hold. The traces (Figure 1) now show the sensor on a right-hand axis above each mouse's diameter traces, and the heatmaps (Figure 2) in a strip above each mouse, with the rise start dotted and the ~10% period solid/dashed. The heatmaps themselves carry no lines. The separate sensor figure is no longer in this report; [`co2_sensor.png`](../figures/co2_sensor.png) still shows all 13 sensor logs. Definitions: [`experiment_background.md`](../experiment_background.md#the-gas-what-10-co2-means); per-session times: [`co2_timing.csv`](../results/co2_timing.csv).
-- **Update 2026-12-11 (later):** all 9 deep-KX sessions now have diameters. 0920M4 now counts as light KX (its metadata label), so light KX has 5 CO2 mice, and deep KX has 5 CO2 and 3 control mice. `results/` and `figures/` include them, so their numbers differ from those below. Results and the assumptions behind them: [updated-data report](2026-12-11_capillary_diam_response_updated_data.md).
+- **Update 2026-12-10:** the capillary cut-off is now 6 µm (Mike), not 8 µm. `results/` and `figures/` now use it, so their counts differ slightly from the numbers below; the conclusions hold. See the [2026-12-10 report](other_imagers_and_updates_2026-12-10.md#capillary-cut-off-6-µm).
+- **Update 2026-12-11:** the CO2 times are no longer the halfway crossings. Dilation onsets are now timed from the CO2 rise start (the sensor leaves room air, ~18 s before the old halfway time), so they come out 11–16 s longer than below (median over responding vessels: first stack above 2 SD 37 → 53 s, fitted onset 22 → 33 s). CO2 on/off is now the first / last sensor reading ≥ 9% (the ~10% period), so peak and recovery times shift by about 10 s. Detection rates and conclusions hold. The traces (Figure 1) now show the sensor on a right-hand axis above each mouse's diameter traces, and the heatmaps (Figure 2) in a strip above each mouse, with the rise start dotted and the ~10% period solid/dashed. The heatmaps themselves carry no lines. The separate sensor figure is no longer in this report; [`co2_sensor.png`](../../figures/co2_sensor.png) still shows all 13 sensor logs. Definitions: [`experiment_background.md`](../../experiment_background.md#the-gas-what-10-co2-means); per-session times: [`co2_timing.csv`](../../results/co2_timing.csv).
+- **Update 2026-12-11 (later):** all 9 deep-KX sessions now have diameters. 0920M4 now counts as light KX (its metadata label), so light KX has 5 CO2 mice, and deep KX has 5 CO2 and 3 control mice. `results/` and `figures/` include them, so their numbers differ from those below. Results and the assumptions behind them: [updated-data report](../capillary_diam_response_2026-12-11.md).
 - **Update 2026-12-12:** figures only. In Figure 1, each imaging run is now its own line segment, so the lines stop at the breaks instead of bridging time that wasn't imaged. The CO2 axis starts at the bottom of each panel, and control mice have no CO2 axis. The CO2 times are now four lines in two colours: orange for the rise (rise start, reaching 9%) and violet for the fall (last reading ≥ 9%, below 1%). The below-1% line is new. It marks where the fast drop ends, ~50 s after the last 9% reading.
 
 ### Data and method

@@ -1,6 +1,6 @@
 """Does the imager change the CO2 response? Qinwen vs. Stella vs. Yingshan (Mike's first goal, 2026-12-13).
 
-Write-up: reports/2026-12-13_imager_comparison.md. Features come from feature_definitions.vessel_features (the
+Write-up: reports/imager_comparison_2026-12-13.md. Features come from feature_definitions.vessel_features (the
 definitions fixed on 2026-12-13); nothing is redefined here.
 
 Sessions: Dura On only, sorted by the metadata's AnesthesiaClassification into Mike's four groups (his slide 6):
@@ -107,7 +107,9 @@ def qinwen_vessels(export):
     events = fx.event_times(cycles, cc.timing_table(cycles, export))
     F = fd.feature_table(D, events[events.mouse.isin(D.mouse.unique())])
     info = D.groupby("id")[["mouse", "base_um", "depth"]].first()
-    F = F[["id", "base_cv", "responds", "peak_rel"]].merge(info, left_on="id", right_index=True)
+    F = F[["id", "base_cv", "responds", "peak_rel", "undershoot_rel"]].merge(
+        info, left_on="id", right_index=True
+    )
     F = F.merge(half_rate(D, events), on="id")
     first_co2 = D[D.dataset == 2].groupby("mouse").row.min()
     T = D.assign(row_from_on=D.row - D.mouse.map(first_co2), in_co2=D.dataset == 2)[
@@ -162,7 +164,8 @@ def other_vessels(others):
         sess = S[(S.file == v.file) & (S.mouse_idx == v.mouse_idx)].iloc[0]
         vid = f"{sess.mouse} v{v.vessel_idx}"
         feats.append(dict(id=vid, mouse=sess.mouse, base_um=base.mean(), depth=band_middle(v.file, v.depth), base_cv=sd,
-                          responds=f["responds"], peak_rel=f["peak_rel"]))  # fmt: skip
+                          responds=f["responds"], peak_rel=f["peak_rel"],
+                          undershoot_rel=f["undershoot_rel"]))  # fmt: skip
         traces.append(pd.DataFrame(dict(id=vid, mouse=sess.mouse, row_from_on=rows - k0,
                                         in_co2=(rows >= k0) & (rows <= k1), rel=rel)))  # fmt: skip
     S.attrs["shifted"] = shifted
@@ -175,7 +178,7 @@ def load_all(export, others):
     S = pd.concat([S1, S2], ignore_index=True)
     S.attrs["shifted"] = S2.attrs["shifted"]
     keep = S[S.left_out == ""].set_index("mouse")[
-        ["imager", "animal", "group", "Sex", "Genotype", "age_days"]
+        ["imager", "animal", "group", "Sex", "Genotype", "age_days", "Weight"]
     ]
     F = pd.concat([F1, F2], ignore_index=True).join(keep, on="mouse", how="inner")
     T = pd.concat([T1, T2], ignore_index=True).join(keep, on="mouse", how="inner")

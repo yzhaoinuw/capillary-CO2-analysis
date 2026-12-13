@@ -10,6 +10,19 @@ Update this log at the end of any substantive work session unless the user expli
 
 ## 2026-12-13
 
+### Correlations that need no times, and a tidy-up of reports/ (claude-opus-5, effort low)
+
+- Requests (user): run the slice of Mike's correlation goal that needs neither the missing times nor pooling; show him the imager report first so he sees the problem. Then: date at the end of report names, archive the superseded response report, and settle on four living reports (measurements, feature definitions, imager comparison, correlations) that get updated in place rather than reissued with a new date.
+- `correlations.py`: peak size and undershoot size against baseline diameter, depth and bodyweight, each imager fitted separately. Nothing is established, and the imagers do not contradict each other (shared-slope p = 0.08-0.33 for five of six). Reported as untested rather than refuted: 4-6 animals per imager cannot detect an effect this size.
+- Two first-pass results were significant and both were artefacts; the fixes are now the method. Bodyweight is one number per animal, so fitting 55 capillaries against 6 mice gave p < 0.001 where the animals alone give p = 0.20: animal-level covariates are now tested over animals, with an exact permutation p (scipy's asymptotic Spearman returns p = 0 for a perfect ordering of 4 points, whose true p is 0.083). Stella's depth is her session, since each of her sessions is one band: vessel-level covariates are now centred within the animal, and every slope reports how many animals inform it, which exposed that her depth slope rests on one mouse imaged at two bands.
+- Also archived `other_imagers_and_updates_2026-12-10.md`, which fits none of the four purposes. Its three still-open questions (Stella's 236 labelled "Only Baseline" with CO2 rows, animal identity across imagers, whether Yingshan's mostly-"vein" flags are real) were carried into the current reports first, so nothing was lost.
+- `reports/README.md` records the one-report-per-purpose rule, since the next data drop should land in an existing report.
+- Verification:
+  - `python correlations.py`; every number in the report checked against `results/correlations_summary.txt`; the figure looked at
+  - all five scripts rerun after the renames; `python -m pytest -q tests`: 18 passed (new: exact Spearman, within-animal centring); `black -l 110 --check *.py tests`
+  - every Markdown link in the repo resolved by script after the renames (0 broken)
+  - `~/.local/venvs/treaty/bin/treaty validate .`
+
 ### Imager comparison, first pass; Mike's ppt read (claude-opus-5-5, effort low)
 
 - Request (user): read Mike's ppt (now in the project root, git-ignored) and start the imager comparison.
@@ -77,8 +90,8 @@ Update this log at the end of any substantive work session unless the user expli
   - The fit's starting peak is clipped to the bound: 0921M7 v4 reaches 3× baseline, a sustained widening flagged for Qinwen.
 - Found: control drift goes in opposite directions. During the CO2 window the deep-KX controls sit 0–2% above baseline (0920M2 and 0921M5 end ~3% above), while light-KX controls sit 1–2% below. So 14% of deep-KX control capillaries pass the 2-in-a-row rule (light 4%); the 3-SD sustained rule still gives 0%. The deep-KX constriction comparison inherits the upward drift; the light-KX one, the downward drift.
 - The updated-data report gets a section on where each response rule came from (the user's request): Mike's z ≥ 2 onset, within-2-SD recovery, peak and matched-time constriction; the paper's fitted onset; and our additions (2 in a row, the fit's 2-SD acceptance, the 3-SD × 3-stack sustained dilation and undershoot from the first look). It adds a question on which scale to keep.
-- Report names (the user's call): `2026-12-09_data_overview.md` → `2026-12-09_capillary_diam_response.md`, because it is the analysis the project was asked for, not an overview. The new report is the same analysis with more data, so it gets the same name plus `_updated_data`. Links across the repo are updated.
-- New `reports/2026-12-11_capillary_diam_response_updated_data.md`: the results, an assumptions table with the effect of each being wrong, caveats, and 6 questions. The update notes in the older reports point to it.
+- Report names (the user's call): `2026-12-09_data_overview.md` → `reports/archived/capillary_diam_response_2026-12-09.md`, because it is the analysis the project was asked for, not an overview. The new report is the same analysis with more data, so it gets the same name plus `_updated_data`. Links across the repo are updated.
+- New `reports/capillary_diam_response_2026-12-11.md`: the results, an assumptions table with the effect of each being wrong, caveats, and 6 questions. The update notes in the older reports point to it.
 - Verification:
   - `python -m pytest -q tests`: 12 passed (new: the anesthesia override and the onset mask; single-number band folders)
   - `black -l 110 --check capillary_co2.py features.py tests`
@@ -191,7 +204,7 @@ Update this log at the end of any substantive work session unless the user expli
 - Exclusions: 6 vessels of 20260901M4 (51 rows for 52 stacks, so they can't be timed); 20260903M9 after 1040 s (woke up, median vessel jumps from ~4 to ~10 µm).
 - Noise yardstick: each vessel's own baseline SD (median CV 3%). "Dilates"/"undershoot" = beyond 3 SD for 3 consecutive stacks. Zero control vessels dilate (0/143), so the rule is specific. The undershoot rate (24% CO2 vs. 13% control vessels, light KX) is not yet tested against control drift.
 - GitHub remote `origin` created **private** at `yzhaoinuw/capillary-CO2-analysis`. The user first asked for public, then chose private: the figures, per-vessel results and report expose Mike's unpublished data, and he hasn't been asked. It can be flipped to public later.
-- Report `reports/2026-12-09_capillary_diam_response.md`, following the sibling repos' style. Numbers in it were checked against `results/` after regeneration; four first-draft statements (timing counts, exposure length, flag counts) were corrected.
+- Report `reports/archived/capillary_diam_response_2026-12-09.md`, following the sibling repos' style. Numbers in it were checked against `results/` after regeneration; four first-draft statements (timing counts, exposure length, flag counts) were corrected.
 - Verification:
   - `matlab -batch "export_mat"`: output identical to the exploration exports
   - `python capillary_co2.py`: summary numbers match the exploration

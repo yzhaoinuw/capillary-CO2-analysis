@@ -1,6 +1,6 @@
 # Does the imager change the CO2 response? Qinwen vs. Stella vs. Yingshan
 
-*2026-12-13. Code: [`imagers.py`](../imagers.py). Numbers: [`results/imagers_summary.txt`](../results/imagers_summary.txt), per animal [`imagers_animals.csv`](../results/imagers_animals.csv), per session [`imagers_sessions.csv`](../results/imagers_sessions.csv). Features as defined in the [supplement](2026-12-13_feature_definitions.md). Preliminary; the data organization follows Mike's slides.*
+*2026-12-13. Code: [`imagers.py`](../imagers.py). Numbers: [`results/imagers_summary.txt`](../results/imagers_summary.txt), per animal [`imagers_animals.csv`](../results/imagers_animals.csv), per session [`imagers_sessions.csv`](../results/imagers_sessions.csv). Features as defined in the [supplement](feature_definitions_2026-12-13.md). Preliminary; the data organization follows Mike's slides.*
 
 Mike's first goal: sort by anesthesia, keep the Dura On mice, and see whether the three imagers get different answers. This report does that for what can be compared without knowing Stella's and Yingshan's stack times: how large the dilation is and how many capillaries respond.
 
@@ -102,7 +102,7 @@ Either CO2 was still flowing after the "Air" label returned, or the recording en
 
 ### The other groups
 
-Only Qinwen has a real sample. Yingshan's single deep-KX animal peaks at +10%, close to Qinwen's median of +11% over 5 animals. The two redosed animals peak at +1% and +3%, with 0% and 25% of capillaries responding — the flat response Mike's slide 6 notes for "no toe pinch response". Qinwen's 5 no-CO2 animals peak at +0% to +7% (that is drift and noise, not a response: see the [supplement](2026-12-13_feature_definitions.md#peak-size-3-stack-average-in-relative-diameter)), Yingshan's one at −1%.
+Only Qinwen has a real sample. Yingshan's single deep-KX animal peaks at +10%, close to Qinwen's median of +11% over 5 animals. The two redosed animals peak at +1% and +3%, with 0% and 25% of capillaries responding — the flat response Mike's slide 6 notes for "no toe pinch response". Qinwen's 5 no-CO2 animals peak at +0% to +7% (that is drift and noise, not a response: see the [supplement](feature_definitions_2026-12-13.md#peak-size-3-stack-average-in-relative-diameter)), Yingshan's one at −1%.
 
 ## What I suggest
 
@@ -150,6 +150,8 @@ A branch order above 0 is recorded for 23 of Qinwen's and 21 of Yingshan's vesse
 4. **Dura status** of Stella's 4 "Unknown" sessions, and whether the 7 "No Anesthesia" sessions (2 of Stella's, 5 of Yingshan's) are mislabelled. Together that is 11 of 28 sessions left out.
 5. **Imaging settings** (objective, zoom, pixel size, z-step) for each imager, to tell resolution apart from a real difference.
 6. **Is the difference in peak worth chasing?** If Mike expects the imagers to agree within a few percent, the honest answer now is that we can't tell with 4–6 animals each.
+7. **Stella's 236 (100–200 µm)** is marked "Only Baseline" in its metadata, but 11 of its rows are labelled CO2_10. Is it a control? (It is left out here for a different reason: Dura "Unknown".)
+8. **Animal identity across imagers.** Yingshan's M2, M4, M7 and M8 have different birth dates from Qinwen's mice of the same names, Yingshan's M4 in April and in August differ from each other, and mouse 131 appears for both Stella and Yingshan with different birth dates. We treat imager + name + birth date as the animal and never match across imagers; please confirm. Sessions from one animal must not be counted as independent.
 
 ## Appendix
 

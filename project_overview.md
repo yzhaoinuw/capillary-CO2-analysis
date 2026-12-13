@@ -47,19 +47,25 @@ Describe the path from "user invokes the app" to "result". List each layer brief
 
 [`feature_definitions.py`](feature_definitions.py), `main()`; `--export`, and `--others` for the other imagers' export. Imports `capillary_co2.py` and `features.py`.
 
-- `vessel_features(t, rel, sd, rise, off)`: **the chosen definitions** (2026-12-13, [report](reports/2026-12-13_feature_definitions.md)): onset = first of 2 rows at z ≥ 2; peak and undershoot = extremes of a 3-row running mean of relative diameter; recovery = first of 2 rows back below 2 SD; time dilated. Works on any imager's rows once they have times.
+- `vessel_features(t, rel, sd, rise, off)`: **the chosen definitions** (2026-12-13, [report](reports/feature_definitions_2026-12-13.md)): onset = first of 2 rows at z ≥ 2; peak and undershoot = extremes of a 3-row running mean of relative diameter; recovery = first of 2 rows back below 2 SD; time dilated. Works on any imager's rows once they have times.
 - `literal_features`: Mike's proposals as written, for comparison only. The `*_check` functions produce the report's tables; `plot_examples` its figure.
 
-[`imagers.py`](imagers.py), `main()`; `--export` and `--others`. Imports all three above. Qinwen vs. Stella vs. Yingshan ([report](reports/2026-12-13_imager_comparison.md)).
+[`imagers.py`](imagers.py), `main()`; `--export` and `--others`. Imports all three above. Qinwen vs. Stella vs. Yingshan ([report](reports/imager_comparison_2026-12-13.md)).
 
 - `session_table`/`session_group`: Mike's four groups from each session's metadata, Dura On only, with the reason a session is left out. `animal`: imager + name + birth date; names are never matched across imagers.
 - `other_vessels`: the other imagers' rows, timed by `OTHERS_ROW_S` (window lengths only — their stack interval is unknown). `mean_column` finds the mean diameter by content, because 4 of Yingshan's tables have shifted headers. `band_middle`: Stella's depth is her band's bottom.
+
+[`correlations.py`](correlations.py), `main()`; same options. Imports `imagers.py`.
+
+- `prepare`: CO2 capillaries of one group, features as percentages; vessel-level covariates also centred within the animal, so a slope can't pick up differences between animals or sessions.
+- `slopes`: each covariate at the level it varies at — mixed model for vessel-level ones (reporting how many animals inform the slope), `exact_spearman` over animals for bodyweight. `same_slope`: covariate x imager interaction. `anesthesia_check`, `spread`.
+
 - `animal_table`, `imager_summary`, `who_table`, `imager_model` (capillaries nested in animals), `checks` (sampling rate, depth), `end_level` (sessions that never return to baseline).
 
 ### 3. Outputs
 
-- `results/summary.txt`: every number in one text file. `vessel_summary.csv`, `mouse_summary.csv`, `co2_timing.csv` and `response_latencies.csv` hold the tables. From `features.py`: `features_summary.txt`, `vessel_features.csv`, `constriction_matched.csv`. From `feature_definitions.py`: `feature_definitions.txt`. From `imagers.py`: `imagers_summary.txt`, `imagers_animals.csv`, `imagers_sessions.csv`.
-- `figures/heatmaps_relative_diameter`, `traces_relative_diameter`, `co2_sensor`; from `features.py`: `features_group_traces`, `features_example_fits`, `features_normalization`, `features_constriction`; from `feature_definitions.py`: `feature_definitions_example`; from `imagers.py`: `imagers_peak_per_animal`, `imagers_traces` (`.png`, `.pdf`).
+- `results/summary.txt`: every number in one text file. `vessel_summary.csv`, `mouse_summary.csv`, `co2_timing.csv` and `response_latencies.csv` hold the tables. From `features.py`: `features_summary.txt`, `vessel_features.csv`, `constriction_matched.csv`. From `feature_definitions.py`: `feature_definitions.txt`. From `imagers.py`: `imagers_summary.txt`, `imagers_animals.csv`, `imagers_sessions.csv`. From `correlations.py`: `correlations_summary.txt`, `correlations_slopes.csv`.
+- `figures/heatmaps_relative_diameter`, `traces_relative_diameter`, `co2_sensor`; from `features.py`: `features_group_traces`, `features_example_fits`, `features_normalization`, `features_constriction`; from `feature_definitions.py`: `feature_definitions_example`; from `imagers.py`: `imagers_peak_per_animal`, `imagers_traces`; from `correlations.py`: `correlations_slopes` (`.png`, `.pdf`).
 - `reports/`: dated write-ups, written by hand from `results/` and `figures/`.
 
 ## Repo Structure Map
@@ -76,6 +82,7 @@ capillary-CO2-analysis/
 |- features.py               # per-vessel response features, first pass (imports capillary_co2)
 |- feature_definitions.py    # the chosen feature definitions and the checks behind them
 |- imagers.py                # Qinwen vs. Stella vs. Yingshan
+|- correlations.py           # response features vs. vessel and mouse properties
 |- tests/test_capillary_co2.py
 |- data/export/              # CSV export (git-ignored, regenerate)
 |- results/                  # tables + summary.txt (tracked)
@@ -102,6 +109,7 @@ Many repos accumulate parallel implementations during refactors; without an expl
 - [`features.py`](features.py)
 - [`feature_definitions.py`](feature_definitions.py)
 - [`imagers.py`](imagers.py)
+- [`correlations.py`](correlations.py)
 - [`tests/test_capillary_co2.py`](tests/test_capillary_co2.py)
 
 ### Likely older or secondary
@@ -118,13 +126,13 @@ Applies to any repo with codegen, migrations, lockfiles, compiled assets, extrac
 
 - [`export_mat.m`](export_mat.m): generates `data/export/`.
 - [`capillary_co2.py`](capillary_co2.py), [`features.py`](features.py), [`feature_definitions.py`](feature_definitions.py) and [`imagers.py`](imagers.py): generate `results/` and `figures/`.
-- [`reports/`](reports/): hand-written; quote numbers from `results/`.
+- [`reports/`](reports/): hand-written; quote numbers from `results/`. Four living reports, one per purpose, updated in place; superseded ones go to `reports/archived/`. See [`reports/README.md`](reports/README.md).
 - [`experiment_background.md`](experiment_background.md): hand-written; update it when Mike or Qinwen answer one of its open questions.
 
 ### Derived — never hand-edit; regenerate instead
 
 - `data/export/`: regenerate with `matlab -batch "export_mat"`. The source of truth is Mike's `.mat` files.
-- [`results/`](results/) and [`figures/`](figures/): regenerate with `python capillary_co2.py && python features.py && python feature_definitions.py && python imagers.py`.
+- [`results/`](results/) and [`figures/`](figures/): regenerate with `python capillary_co2.py && python features.py && python feature_definitions.py && python imagers.py && python correlations.py`.
 - [`.copier-answers.yml`](.copier-answers.yml): written by `treaty init` / `treaty update`.
 
 ## Tests And Fixtures
@@ -152,7 +160,7 @@ If you only want to understand the current product, read files in this order:
 
 1. [`README.md`](README.md)
 2. [`experiment_background.md`](experiment_background.md): the experiment and the biology in plain terms
-3. [`reports/2026-12-09_capillary_diam_response.md`](reports/2026-12-09_capillary_diam_response.md): what the data look like and the open questions
+3. [`reports/archived/capillary_diam_response_2026-12-09.md`](reports/archived/capillary_diam_response_2026-12-09.md): what the data look like and the open questions
 4. [`results/summary.txt`](results/summary.txt): the current numbers
 5. [`capillary_co2.py`](capillary_co2.py): top docstring, then `main`
 6. [`treaty_docs/next_steps.md`](treaty_docs/next_steps.md)
@@ -161,7 +169,7 @@ If you only want to understand the current product, read files in this order:
 
 Not blockers, just places where intent would help future agents:
 
-- The full list for Mike is in the [report](reports/2026-12-09_capillary_diam_response.md#questions-for-mike). Those that change the code:
+- The full list for Mike is in the [report](reports/archived/capillary_diam_response_2026-12-09.md#questions-for-mike). Those that change the code:
 - Which mice are the same animal across light/deep/redose sessions (repeated-measures design?).
 - Whether the "Only Baseline" sessions 0831M3 and 0902M7 really had no CO2.
 - Frame clock vs. `TiffDataset.startTime` (~20 s apart) as the true run start.

@@ -9,41 +9,41 @@ Active threads — read these first to know what work is in flight:
 - [Other imagers' data](#other-imagers-data-claude-opus-5-5-effort-low): Stella's and Yingshan's files compared with Qinwen's on 2026-12-10. They have no timing or sensor data. Next: send the report's questions to Mike, starting with timing.
 - [Deep KX complete](#deep-kx-complete-claude-opus-5-5-effort-low): all 9 deep-KX sessions analysed on 2026-12-11 under working assumptions. Figures and report layout revised on 2026-12-12 (lines stop at run breaks, four CO2 times, appendices). Next: Monday meeting with Mike and Qinwen, then the report's questions.
 - [Data overview and questions for Mike](#data-overview-and-questions-for-mike-claude-opus-5-5-effort-low): Qinwen (imager) answered most questions on 2026-12-09, and the analysis now applies his answers. Next: send him the follow-up questions (deep-KX control mismatch first). Settle the anesthesia measure with Mike.
-- [Imager comparison and feature correlations](#imager-comparison-and-feature-correlations-claude-opus-5-5-effort-low): Mike's request of 2026-12-13. Definitions fixed, and the imager comparison done on what needs no seconds. Next: send the report's questions (the 6 sessions that never recover, and the stack interval), then the correlations.
+- [Imager comparison and feature correlations](#imager-comparison-and-feature-correlations-claude-opus-5-5-effort-low): Mike's request of 2026-12-13. Definitions fixed, imager comparison done, and the correlation slice that needs no times done. Next: show Mike the imager report and send its questions (the 6 sessions that never recover, and the stack interval). `reports/` now holds four living reports, updated in place.
 
 When an agent (or human) creates or significantly updates a thread/plan here, include model + version, effort/thinking mode, and token budget (if known) in parentheses after the thread name or at the end of the status line, using the same compact convention as `work_log.md`.
 
 ## Deep KX complete (claude-opus-5-5, effort low)
 
-Status: Qinwen measured the 7 missing deep-KX sessions (file updated 2026-12-11). Analysed the same day: `reports/2026-12-11_capillary_diam_response_updated_data.md`. The collaborators see it on Monday (2026-12-14). Redose and the other imagers are on hold.
+Status: Qinwen measured the 7 missing deep-KX sessions (file updated 2026-12-11). Analysed the same day: `reports/capillary_diam_response_2026-12-11.md`. The collaborators see it on Monday (2026-12-14). Redose and the other imagers are on hold.
 
 Remaining work:
 
-- [ ] Get answers to the report's [questions](../reports/2026-12-11_capillary_diam_response_updated_data.md#questions-for-mike-and-qinwen): the deep-KX control roles (0921M7/M8 CO2, 0920M2 control), whether 0920M4 is light KX, and the 0921M7 v2/v4 ROIs (1.75×, 3×). If an answer differs, change `SESSION_ANES` / the metadata override and rerun.
+- [ ] Get answers to the report's [questions](../reports/capillary_diam_response_2026-12-11.md#questions-for-mike-and-qinwen): the deep-KX control roles (0921M7/M8 CO2, 0920M2 control), whether 0920M4 is light KX, and the 0921M7 v2/v4 ROIs (1.75×, 3×). If an answer differs, change `SESSION_ANES` / the metadata override and rerun.
 - [ ] A within-animal light-vs-deep comparison (M1, M6 got CO2 in both), with animal rather than session as the random effect.
 - [ ] Trends against anesthesia depth and baseline diameter, now that both groups have 5 CO2 mice.
 - [ ] Ask Mike whether the four CO2 times (rise start, 9% on/off, below 1%) match how he thinks of CO2 on/off. All of them are our choices so far.
 
 ## Other imagers' data (claude-opus-5-5, effort low)
 
-Status: compared 2026-12-10 (`reports/2026-12-10_other_imagers_and_updates.md`). Exported to `data/export_others/`, not in the analysis. The same session also switched the capillary cut-off to 6 µm and added the 10% CO2 line to the heatmaps, both at Mike's request.
+Status: compared 2026-12-10 (`reports/archived/other_imagers_and_updates_2026-12-10.md`). Exported to `data/export_others/`, not in the analysis. The same session also switched the capillary cut-off to 6 µm and added the 10% CO2 line to the heatmaps, both at Mike's request.
 
 Remaining work:
 
-- [ ] Send Mike the report's [questions](../reports/2026-12-10_other_imagers_and_updates.md#questions-for-mike-and-the-imagers). Timing comes first: the original microscope files or the time per row, and the CO2 sensor logs.
+- [ ] Send Mike the report's [questions](../reports/archived/other_imagers_and_updates_2026-12-10.md#questions-for-mike-and-the-imagers). Timing comes first: the original microscope files or the time per row, and the CO2 sensor logs.
 - [x] 10% line and heatmap lines: settled by the user on 2026-12-11. CO2 on/off = first / last sensor reading ≥ 9%, with notes; run breaks drawn as grey columns.
 - [ ] Once timing is settled: load the label-only format in `capillary_co2.py` (row labels instead of `_cycles.csv` datasets, per-vessel diameter column names), with unique animal IDs across imagers and imager as a factor.
 
 ## Data overview and questions for Mike (claude-opus-5-5, effort low)
 
-Status: first pass done 2026-12-09. Qinwen's answers applied the same day. Report: `reports/2026-12-09_capillary_diam_response.md`, with the answers and follow-ups at the end.
+Status: first pass done 2026-12-09. Qinwen's answers applied the same day. Report: `reports/archived/capillary_diam_response_2026-12-09.md`, with the answers and follow-ups at the end.
 
 Remaining work:
 
-- [ ] Send Mike the 4 [CO2-timing questions](../experiment_background.md#what-we-dont-know-yet) (onset reference, 0831M2's stepped CO2, 9% floor / 13.4% top, gas off at recovery start), with the updated [capillary diameter response report](../reports/2026-12-09_capillary_diam_response.md) figures. The CO2 definitions are in [`experiment_background.md`](../experiment_background.md#the-gas-what-10-co2-means).
+- [ ] Send Mike the 4 [CO2-timing questions](../experiment_background.md#what-we-dont-know-yet) (onset reference, 0831M2's stepped CO2, 9% floor / 13.4% top, gas off at recovery start), with the updated [capillary diameter response report](../reports/archived/capillary_diam_response_2026-12-09.md) figures. The CO2 definitions are in [`experiment_background.md`](../experiment_background.md#the-gas-what-10-co2-means).
 - [ ] When Mike or Qinwen answer an item in [`experiment_background.md`](../experiment_background.md#what-we-dont-know-yet) (dye, gas delivery, window/dura, depth setting, redose, projection), update it there.
 - [x] Qinwen answered Q1–3, 5–7 and part of 8. Applied: 0903M9 excluded, vessels > 8 µm out, light-KX controls confirmed, sensor timing kept (±3 s).
-- [ ] Send Qinwen the [follow-up questions](../reports/2026-12-09_capillary_diam_response.md#follow-up-questions): the deep-KX control mismatch (M7/M8 got CO2, M2 "Only Baseline"), the redose animal IDs, diameter-group cut-offs, and the projection type.
+- [ ] Send Qinwen the [follow-up questions](../reports/archived/capillary_diam_response_2026-12-09.md#follow-up-questions): the deep-KX control mismatch (M7/M8 got CO2, M2 "Only Baseline"), the redose animal IDs, diameter-group cut-offs, and the projection type.
 - [x] Deep-KX vessel measurements arrived 2026-12-11.
 - [ ] Waiting on Qinwen: which stack is missing in 0901M4 v7–v12.
 - [ ] Zoom with Mike: question 4 (anesthesia measure) is still open. He answered 9 (feature definitions): see [Response features](#response-features-claude-opus-5-5-effort-low).
@@ -51,14 +51,15 @@ Remaining work:
 
 ## Imager comparison and feature correlations (claude-opus-5-5, effort low)
 
-Status: Mike's request of 2026-12-13 (via the user). Done the same day: the 7 feature definitions are fixed (`feature_definitions.py`, `reports/2026-12-13_feature_definitions.md`), and the imager comparison's first pass is in `imagers.py` / `reports/2026-12-13_imager_comparison.md`. Mike's ppt has been read; it is in the project root and git-ignored.
+Status: Mike's request of 2026-12-13 (via the user). Done the same day: the 7 feature definitions are fixed (`feature_definitions.py`, `reports/feature_definitions_2026-12-13.md`), and the imager comparison's first pass is in `imagers.py` / `reports/imager_comparison_2026-12-13.md`. Mike's ppt has been read; it is in the project root and git-ignored.
 
 Remaining work:
 
-- [ ] Send the imager report's [questions](../reports/2026-12-13_imager_comparison.md#questions). The two that block the rest: the 6 sessions still 8-17% above baseline at the end, and the stack interval per session. Also tell Yingshan about the 4 vessel tables with shifted headers.
+- [ ] Send the imager report's [questions](../reports/imager_comparison_2026-12-13.md#questions). The two that block the rest: the 6 sessions still 8-17% above baseline at the end, and the stack interval per session. Also tell Yingshan about the 4 vessel tables with shifted headers.
 - [ ] Decide with Mike whether to pool. Recommendation in the report: not yet; when pooling, imager as a random effect. Light KX is the only group with all three imagers.
 - [ ] Once the stack interval is known: time features for Stella's and Yingshan's sessions, then redo the imager comparison with onset, time to peak and recovery.
-- [ ] The correlations, in the order feasibility allows ([what blocks what](../reports/2026-12-13_imager_comparison.md#what-the-next-step-cant-do-yet)): first peak size and undershoot size against baseline diameter, depth and bodyweight, per imager — no pooling and no times needed, and agreement between imagers is itself evidence they can be pooled. Then, once the stack interval arrives, the five timing features. Sex, age and anesthesia need pooling to be testable at all (Qinwen's and Stella's animals are all female; Qinwen's span 74-99 days; Stella has only light KX). Artery/vein side exists only in Yingshan's data (Qinwen 4% of vessels, Stella 0%), and branch order in ~44 vessels overall.
+- [x] First correlation slice done 2026-12-13 (`correlations.py`, `reports/correlations_2026-12-13.md`): nothing established, imagers do not disagree.
+- [ ] The remaining correlations, in the order feasibility allows ([what blocks what](../reports/imager_comparison_2026-12-13.md#what-the-next-step-can-and-cant-do-yet)): first peak size and undershoot size against baseline diameter, depth and bodyweight, per imager — no pooling and no times needed, and agreement between imagers is itself evidence they can be pooled. Then, once the stack interval arrives, the five timing features. Sex, age and anesthesia need pooling to be testable at all (Qinwen's and Stella's animals are all female; Qinwen's span 74-99 days; Stella has only light KX). Artery/vein side exists only in Yingshan's data (Qinwen 4% of vessels, Stella 0%), and branch order in ~44 vessels overall.
 - [ ] Rewrite `features.py` on `feature_definitions.vessel_features` once the 2026-12-11 report is superseded; drop the model fit.
 - [ ] Not done yet: the median over `Line` columns instead of `Mean_microns_` (robust to bad lines). A continuous anesthesia covariate from HR/RESP, if Mike agrees.
 

@@ -11,7 +11,7 @@ The goal is per-vessel response measures relative to baseline: diameter over tim
 - CO2 times come from the sensor log: the rise start (when it leaves room air) and the ~10% period, from the first to the last reading ≥ 9%. Dilation onsets are timed from the rise start.
 - CO2 dilates capillaries under both light and deep KX: the median responding capillary peaks at +19% (light) and +17% (deep), and no control capillary shows sustained dilation. A small dip below baseline after CO2 is not yet distinguishable from the drift in controls.
 
-Write-ups for Mike: [`reports/2026-12-09_capillary_diam_response.md`](reports/2026-12-09_capillary_diam_response.md) (the first analysis, with Qinwen's answers) and [`reports/2026-12-11_capillary_diam_response_updated_data.md`](reports/2026-12-11_capillary_diam_response_updated_data.md) (the same analysis with all deep-KX sessions, its assumptions and questions). All numbers: [`results/summary.txt`](results/summary.txt). How each response feature is measured from now on (onset, peak, time dilated, recovery, undershoot), and why where it differs from Mike's proposal: [`reports/2026-12-13_feature_definitions.md`](reports/2026-12-13_feature_definitions.md), numbers in [`results/feature_definitions.txt`](results/feature_definitions.txt). The first-pass features behind the 2026-12-11 report are in [`results/features_summary.txt`](results/features_summary.txt).
+Write-ups for Mike: [`reports/archived/capillary_diam_response_2026-12-09.md`](reports/archived/capillary_diam_response_2026-12-09.md) (the first analysis, with Qinwen's answers) and [`reports/capillary_diam_response_2026-12-11.md`](reports/capillary_diam_response_2026-12-11.md) (the same analysis with all deep-KX sessions, its assumptions and questions). All numbers: [`results/summary.txt`](results/summary.txt). How each response feature is measured from now on (onset, peak, time dilated, recovery, undershoot), and why where it differs from Mike's proposal: [`reports/feature_definitions_2026-12-13.md`](reports/feature_definitions_2026-12-13.md), numbers in [`results/feature_definitions.txt`](results/feature_definitions.txt). The first-pass features behind the 2026-12-11 report are in [`results/features_summary.txt`](results/features_summary.txt).
 
 | Figure | Files |
 |---|---|
@@ -25,6 +25,7 @@ Write-ups for Mike: [`reports/2026-12-09_capillary_diam_response.md`](reports/20
 | The seven response features on an example CO2 and control capillary | `figures/feature_definitions_example.{png,pdf}` |
 | Peak per animal, by anesthesia group and imager | `figures/imagers_peak_per_animal.{png,pdf}` |
 | Response traces per animal, by group and imager | `figures/imagers_traces.{png,pdf}` |
+| Peak and undershoot against baseline diameter, depth and bodyweight | `figures/correlations_slopes.{png,pdf}` |
 
 ## Run
 
@@ -37,6 +38,7 @@ python capillary_co2.py                                      # -> results/ + fig
 python features.py                                           # first-pass features (2026-12-11 report) -> results/ + figures/
 python feature_definitions.py                                # the chosen feature definitions and their checks
 python imagers.py                                            # imager comparison (needs data/export_others/)
+python correlations.py                                       # features vs. vessel and mouse properties
 python -m pytest -q tests
 ```
 

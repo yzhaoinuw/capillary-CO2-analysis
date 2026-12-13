@@ -1,8 +1,8 @@
 # New data from other imagers, the 6 µm cut-off and the 10% CO2 line
 
-*2026-12-10. Code: [`export_mat.m`](../export_mat.m), [`capillary_co2.py`](../capillary_co2.py). The new files are exported with `export_mat(SRC, 'data/export_others', {'Baseline*.mat', 'Capillary*.mat', '*summary.mat'})`. They are not in the analysis yet; the comparison below was run as a one-off script on that export.*
+*2026-12-10. Code: [`export_mat.m`](../../export_mat.m), [`capillary_co2.py`](../../capillary_co2.py). The new files are exported with `export_mat(SRC, 'data/export_others', {'Baseline*.mat', 'Capillary*.mat', '*summary.mat'})`. They are not in the analysis yet; the comparison below was run as a one-off script on that export.*
 
-> **Update 2026-12-11:** the CO2 times are no longer the halfway crossings. Dilation onsets are now timed from the CO2 rise start (the sensor leaves room air, ~18 s before the old halfway time), so they come out 11–16 s longer than below (median over responding vessels: first stack above 2 SD 37 → 53 s, fitted onset 22 → 33 s). CO2 on/off is now the first / last sensor reading ≥ 9% (the ~10% period), so peak and recovery times shift by about 10 s. Detection rates and conclusions hold. The heatmaps and traces now show the sensor above each mouse, with the rise start dotted and the ~10% period solid/dashed; the dotted 10% line is gone. Definitions: [`experiment_background.md`](../experiment_background.md#the-gas-what-10-co2-means); per-session times: [`co2_timing.csv`](../results/co2_timing.csv).
+> **Update 2026-12-11:** the CO2 times are no longer the halfway crossings. Dilation onsets are now timed from the CO2 rise start (the sensor leaves room air, ~18 s before the old halfway time), so they come out 11–16 s longer than below (median over responding vessels: first stack above 2 SD 37 → 53 s, fitted onset 22 → 33 s). CO2 on/off is now the first / last sensor reading ≥ 9% (the ~10% period), so peak and recovery times shift by about 10 s. Detection rates and conclusions hold. The heatmaps and traces now show the sensor above each mouse, with the rise start dotted and the ~10% period solid/dashed; the dotted 10% line is gone. Definitions: [`experiment_background.md`](../../experiment_background.md#the-gas-what-10-co2-means); per-session times: [`co2_timing.csv`](../../results/co2_timing.csv).
 
 ## Summary
 
@@ -60,18 +60,18 @@ The names say "shallow" and "deep" KX, but Yingshan's "shallow" file includes ve
 
 ## Capillary cut-off: 6 µm
 
-Mike's cut-off. Vessels wider than 6 µm at baseline are still listed in [`vessel_summary.csv`](../results/vessel_summary.csv) (`capillary = False`), but they are left out of everything else. In Qinwen's data (without 0903M9), this removes 28 of 294 vessels instead of 12, leaving 266 capillaries.
+Mike's cut-off. Vessels wider than 6 µm at baseline are still listed in [`vessel_summary.csv`](../../results/vessel_summary.csv) (`capillary = False`), but they are left out of everything else. In Qinwen's data (without 0903M9), this removes 28 of 294 vessels instead of 12, leaving 266 capillaries.
 
-What changes: the light-KX CO2 group goes from 120 to 110 capillaries and the light-KX controls from 117 to 112. The share of vessels with sustained dilation is 63% (was 64%) in light KX and 41% (was 43%) in deep KX. The feature report's conclusions all hold: false-positive rates, fitted onsets, z vs. relative size, and no constriction vs. controls at matched times. The numbers in the [2026-12-09 reports](2026-12-09_capillary_diam_response.md) were computed with the 8 µm cut. The current numbers are in [`summary.txt`](../results/summary.txt) and [`features_summary.txt`](../results/features_summary.txt).
+What changes: the light-KX CO2 group goes from 120 to 110 capillaries and the light-KX controls from 117 to 112. The share of vessels with sustained dilation is 63% (was 64%) in light KX and 41% (was 43%) in deep KX. The feature report's conclusions all hold: false-positive rates, fitted onsets, z vs. relative size, and no constriction vs. controls at matched times. The numbers in the [2026-12-09 reports](capillary_diam_response_2026-12-09.md) were computed with the 8 µm cut. The current numbers are in [`summary.txt`](../../results/summary.txt) and [`features_summary.txt`](../../results/features_summary.txt).
 
 ## 10% CO2 line in the heatmaps
 
-![Heatmaps](../figures/heatmaps_relative_diameter.png)
+![Heatmaps](../../figures/heatmaps_relative_diameter.png)
 
 *Every capillary, per mouse. Solid and dashed lines: start and end of the CO2 imaging run. Dotted line: when the CO2 sensor first reads 10%.*
 
 - **The solid and dashed lines mark the imaging runs, not the gas.** Per the sensor, CO2 actually starts about 17 s after the solid line. It stops 27–65 s after the dashed line, which is why the dilation in the CO2 sessions runs past the dashed line. We can switch these two lines to the sensor's on/off times if that is clearer.
-- **When 10% is reached:** 23–37 s after CO2 on in 0920M1 and 0902M6. In 0831M2, it takes 76 s, because CO2 stepped from about 7% to 13%. Per-session times are in [`co2_timing.csv`](../results/co2_timing.csv) (`reach_target_s`).
+- **When 10% is reached:** 23–37 s after CO2 on in 0920M1 and 0902M6. In 0831M2, it takes 76 s, because CO2 stepped from about 7% to 13%. Per-session times are in [`co2_timing.csv`](../../results/co2_timing.csv) (`reach_target_s`).
 - **0901M4 and 0908M1 never reach 10%.** Their sensor peaks at 9.7% and 9.9%, so they have no line. If Mike means "reaches its plateau" rather than exactly 10%, we can mark, for example, 95% of each session's plateau instead.
 
 ## Questions for Mike and the imagers

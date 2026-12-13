@@ -23,6 +23,8 @@ Write-ups for Mike: [`reports/2026-12-09_capillary_diam_response.md`](reports/20
 | Peak vs. baseline diameter and noise | `figures/features_normalization.{png,pdf}` |
 | CO2 − control after CO2 off, matched times | `figures/features_constriction.{png,pdf}` |
 | The seven response features on an example CO2 and control capillary | `figures/feature_definitions_example.{png,pdf}` |
+| Peak per animal, by anesthesia group and imager | `figures/imagers_peak_per_animal.{png,pdf}` |
+| Response traces per animal, by group and imager | `figures/imagers_traces.{png,pdf}` |
 
 ## Run
 
@@ -34,6 +36,7 @@ module load miniforge3/25.11.0-1 && conda activate glucose_ne_spectra
 python capillary_co2.py                                      # -> results/ + figures/
 python features.py                                           # first-pass features (2026-12-11 report) -> results/ + figures/
 python feature_definitions.py                                # the chosen feature definitions and their checks
+python imagers.py                                            # imager comparison (needs data/export_others/)
 python -m pytest -q tests
 ```
 

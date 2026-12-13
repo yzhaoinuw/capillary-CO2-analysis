@@ -9,7 +9,7 @@ Active threads — read these first to know what work is in flight:
 - [Other imagers' data](#other-imagers-data-claude-opus-5-5-effort-low): Stella's and Yingshan's files compared with Qinwen's on 2026-12-10. They have no timing or sensor data. Next: send the report's questions to Mike, starting with timing.
 - [Deep KX complete](#deep-kx-complete-claude-opus-5-5-effort-low): all 9 deep-KX sessions analysed on 2026-12-11 under working assumptions. Figures and report layout revised on 2026-12-12 (lines stop at run breaks, four CO2 times, appendices). Next: Monday meeting with Mike and Qinwen, then the report's questions.
 - [Data overview and questions for Mike](#data-overview-and-questions-for-mike-claude-opus-5-5-effort-low): Qinwen (imager) answered most questions on 2026-12-09, and the analysis now applies his answers. Next: send him the follow-up questions (deep-KX control mismatch first). Settle the anesthesia measure with Mike.
-- [Imager comparison and feature correlations](#imager-comparison-and-feature-correlations-claude-opus-5-5-effort-low): Mike's request of 2026-12-13. The feature definitions are now fixed (supplement report). Next: compare the 3 imagers, then the correlations.
+- [Imager comparison and feature correlations](#imager-comparison-and-feature-correlations-claude-opus-5-5-effort-low): Mike's request of 2026-12-13. Definitions fixed, and the imager comparison done on what needs no seconds. Next: send the report's questions (the 6 sessions that never recover, and the stack interval), then the correlations.
 
 When an agent (or human) creates or significantly updates a thread/plan here, include model + version, effort/thinking mode, and token budget (if known) in parentheses after the thread name or at the end of the status line, using the same compact convention as `work_log.md`.
 
@@ -51,14 +51,14 @@ Remaining work:
 
 ## Imager comparison and feature correlations (claude-opus-5-5, effort low)
 
-Status: Mike's request of 2026-12-13 (via the user). Step 0 done the same day: the 7 feature definitions are fixed in `feature_definitions.py` and justified in `reports/2026-12-13_feature_definitions.md`. Later reports cite it and don't repeat its comparisons.
+Status: Mike's request of 2026-12-13 (via the user). Done the same day: the 7 feature definitions are fixed (`feature_definitions.py`, `reports/2026-12-13_feature_definitions.md`), and the imager comparison's first pass is in `imagers.py` / `reports/2026-12-13_imager_comparison.md`. Mike's ppt has been read; it is in the project root and git-ignored.
 
 Remaining work:
 
-- [ ] Get Mike's ppt (imaging and data organization; the user has it), and read it before the imager comparison.
-- [ ] Load Stella's and Yingshan's rows with times: row interval per session and their manual CO2 annotation as the reference (rise start and off). Check what the CO2 label marks.
-- [ ] Imager comparison: within light KX and deep KX, Dura On mice only (`Dura` in `_mice.csv`; some are "Unknown"). Same features, same rules; mice as the unit. Their "Baseline only" sessions check the false-alarm rate with ~10 baseline rows.
-- [ ] If the imager doesn't matter: pool, and correlate the 7 features with baseline diameter, depth, age, sex, bodyweight, anesthesia, and branch order (higher = farther from artery/vein; low priority, skip if hard). Mixed model with mouse (and maybe imager) as random effects; settle categorical vs. continuous with Mike. If it does matter: per imager.
+- [ ] Send the imager report's [questions](../reports/2026-12-13_imager_comparison.md#questions). The two that block the rest: the 6 sessions still 8-17% above baseline at the end, and the stack interval per session. Also tell Yingshan about the 4 vessel tables with shifted headers.
+- [ ] Decide with Mike whether to pool. Recommendation in the report: not yet; when pooling, imager as a random effect. Light KX is the only group with all three imagers.
+- [ ] Once the stack interval is known: time features for Stella's and Yingshan's sessions, then redo the imager comparison with onset, time to peak and recovery.
+- [ ] Then the correlations: the 7 features against baseline diameter, depth, age, sex, bodyweight, anesthesia and branch order (`artery_order` / `vein_order` in `_meta.csv`; higher = farther from artery/vein; low priority). Mixed model with mouse (and imager) as random effects; settle categorical vs. continuous with Mike.
 - [ ] Rewrite `features.py` on `feature_definitions.vessel_features` once the 2026-12-11 report is superseded; drop the model fit.
 - [ ] Not done yet: the median over `Line` columns instead of `Mean_microns_` (robust to bad lines). A continuous anesthesia covariate from HR/RESP, if Mike agrees.
 

@@ -169,3 +169,27 @@ def test_chosen_features_need_two_stacks_and_average_three():
         and np.isnan(quiet["peak_t_s"])
         and abs(quiet["peak_rel"] - 1.1 / 3 - 2 / 3) < 1e-9
     )
+
+
+def test_mean_column_found_by_content_and_band_middle():
+    import imagers as im
+
+    good = pd.DataFrame(
+        dict(Var1="AIR", Frame=[1, 2], Mean=[3.0, 4.0], SD=[0.1, 0.2], Line1=[2.0, 3.0], Line2=[4.0, 5.0])
+    )
+    assert im.mean_column(good) == "Mean"
+    # headers one place left of the data, as in 4 of Yingshan's tables: the mean sits under 'Frame'
+    shifted = pd.DataFrame(
+        dict(Var1="AIR", Frame=[3.0, 4.0], Mean=[0.1, 0.2], SD=[2.0, 3.0], Line1=[4.0, 5.0], Line2=[4.0, 5.0])
+    )
+    assert im.mean_column(shifted) == "Frame"
+    assert im.band_middle("Capillary Imaging in Depth 100-200um.mat", 200) == 150
+    assert im.band_middle("Shallow kx summary.mat", 120) == 120
+
+
+def test_session_group_follows_metadata_not_the_file():
+    import imagers as im
+
+    assert im.session_group(True, "Light KX", False) == "Light KX"
+    assert im.session_group(True, "Deep KX", True) == "Deep KX, redosed"
+    assert im.session_group(False, "Deep KX", False) == "Baseline (no CO2)"  # no CO2 wins over the anesthesia

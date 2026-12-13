@@ -38,6 +38,7 @@ module load matlab/r2024b && matlab -batch "export_mat"
 python capillary_co2.py
 python features.py                                          # first-pass features (~25 s; backs the 2026-12-11 report)
 python feature_definitions.py                               # the chosen feature definitions and their checks
+python imagers.py                                           # Qinwen vs. Stella vs. Yingshan (needs data/export_others/)
 python capillary_co2.py --export <dir> --dataset <name>     # another data drop (same options for features.py)
 ```
 
@@ -55,7 +56,7 @@ python -m pytest -q tests
 
 Pre-flight checklist before committing:
 
-- Formatter is clean: `black -l 110 --check capillary_co2.py features.py feature_definitions.py tests`
+- Formatter is clean: `black -l 110 --check capillary_co2.py features.py feature_definitions.py imagers.py tests`
 - Verification is green (matches the CI check job): `~/.local/venvs/treaty/bin/treaty validate .`
 - `git status` shows no data staged: no `.mat`, nothing under `data/` (see `.gitignore`). `results/` (CSV/TXT), `figures/` (PNG/PDF) and `reports/` are tracked on purpose.
 - A new `treaty_docs/work_log.md` entry records the decisions made and the verification commands actually run — see [When To Update Treaty Docs](#when-to-update-treaty-docs).
@@ -123,5 +124,5 @@ Add domain-specific gotchas here. These are the things that aren't obvious from 
 - **Exclusions:** 20260903M9 woke up at ~17.5 min and is dropped entirely (`EXCLUDE_MICE`, on Qinwen's advice). Vessels over 6 µm at baseline are not capillaries (Mike, 2026-12-10; was 8 µm): they are listed in `vessel_summary.csv` (`capillary = False`) and left out of everything else (`MAX_CAPILLARY_UM`). Vessel type "unknown" = capillary order unknown.
 - **Feature definitions are fixed (2026-12-13):** use `feature_definitions.vessel_features` in every new analysis and cite [`reports/2026-12-13_feature_definitions.md`](reports/2026-12-13_feature_definitions.md); don't redo its comparisons. In short: onset and recovery need 2 stacks in a row at / below 2 SD; peak and undershoot are extremes of a 3-stack average; sizes in relative diameter, z only for whether and when. Undershoot is only meaningful against controls at the same times. `features.py` (fitted onsets etc.) is the first pass behind the 2026-12-11 report only.
 - **Stats unit:** vessels are nested in mice. Never treat vessels or stacks as independent mice. Post-CO2 constriction is about as large as control drift (±5%), so judge it against controls at matched time points.
-- **Other imagers (Stella, Yingshan; 6 more `.mat` files in the same folder):** no frame clock, sensor log or imaging settings, only an Air/CO2_10 label per row (`Var1`). `export_mat` exports only `Qh_*.mat` by default; export the others to `data/export_others/` (pattern in the script's help). They are not in the analysis yet: see [`reports/2026-12-10_other_imagers_and_updates.md`](reports/2026-12-10_other_imagers_and_updates.md) and its questions. Their mouse names (M2, M4, 131…) collide with Qinwen's and each other's, with different birth dates: don't match animals by name.
+- **Other imagers (Stella, Yingshan; 6 more `.mat` files in the same folder):** no frame clock, sensor log or imaging settings, only an Air/CO2_10 label per row (`Var1`). `export_mat` exports only `Qh_*.mat` by default; export the others to `data/export_others/` (pattern in the script's help). `imagers.py` compares them with Qinwen's in stacks, not seconds ([report](reports/2026-12-13_imager_comparison.md)); earlier notes: [`reports/2026-12-10_other_imagers_and_updates.md`](reports/2026-12-10_other_imagers_and_updates.md). In 4 of Yingshan's vessel tables the headers are shifted against the data, so the `Mean` column is not the mean: find it by content (`imagers.mean_column`). Their mouse names (M2, M4, 131…) collide with Qinwen's and each other's, with different birth dates: don't match animals by name.
 - **Anesthesia:** the file decides the group (`FILE_GROUP`), except `SESSION_ANES`: 20260920M4 is in the deep-KX file but labelled "Light KX", and counts as light (the user's call, 2026-12-11). 0921M6's gas rose during the break before the CO2 run, so its onsets are left out (`ONSET_NOT_IMAGED`). `TotalAnesthesia` = weight × 0.01 is a dose, not a depth measure. Per-stack HR/RESP are in `_cycles.csv`.

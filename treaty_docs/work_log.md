@@ -10,6 +10,21 @@ Update this log at the end of any substantive work session unless the user expli
 
 ## 2026-12-13
 
+### Imager comparison, first pass; Mike's ppt read (claude-opus-5-5, effort low)
+
+- Request (user): read Mike's ppt (now in the project root, git-ignored) and start the imager comparison.
+- The ppt confirmed the data layout and added: branch order and depth per vessel (`Vessel.Artery/ArteryOrder/...`), the metadata fields to sort by at the end, and that Stella's and Yingshan's CO2 label is a manual annotation with no sensor and no ECG/RESP. Its slides 5 and 6 are hand-drawn mock-ups of the two figures Mike wants; `imagers.py` reproduces both with real data. LibreOffice wouldn't run headless here, so the ppt was read from its XML and media.
+- Groups from each session's own metadata (Mike's slide 6: Baseline / Light KX / Deep KX / Deep KX redosed), Dura On only. 15 of 48 sessions are left out, 11 of them Stella's and Yingshan's: Dura "Unknown" (4) and "No Anesthesia" (7). Both are report questions rather than our call to fix.
+- Compared only what needs no seconds (peak size, share responding, baseline noise): their stack interval is still unknown. Their rows get an assumed 30-s interval purely to size the windows after CO2; no time computed from it is reported.
+- Light KX, the only group all three imagers have: Qinwen's peaks run 6-8 points above Stella's and Yingshan's (p = 0.03, 0.005, capillaries nested in animals). Reported as weak: 4-6 animals each, and the within-imager spread is wider than the gap. Sampling rate and depth were tested and don't explain it (Qinwen at half her rate still peaks +14%; depth adds nothing). Strain, age, sex, microscope and CO2 arrival time all vary with the imager and can't be separated.
+- My recommendation to Mike is not to pool yet, and when pooling to put the imager in the model as a random effect rather than assume it away.
+- Found: 4 of Yingshan's 263 vessel tables have headers shifted against the data, so the `Mean` column holds frame numbers or the SD. One would have scored as a 4.4x dilation. `mean_column` now finds the mean by content and the summary lists the four files. The error is in the source `.mat`, so it is a question for Yingshan, not a fix on our side.
+- Also found: 6 of their CO2 sessions are still 8-17% above baseline at the end of the recording, which none of Qinwen's are. Until that is explained, those sessions have no usable recovery or undershoot.
+- Verification:
+  - `python imagers.py`; every number in the report checked against `results/imagers_summary.txt`; both figures looked at
+  - `python -m pytest -q tests`: 16 passed (new: shifted-header detection, depth band middle, group assignment); `black -l 110 --check capillary_co2.py features.py feature_definitions.py imagers.py tests`
+  - `~/.local/venvs/treaty/bin/treaty validate .`
+
 ### Feature definitions fixed in a short supplement; Mike's new request recorded (claude-opus-5-5, effort low)
 
 - Request (user): rewrite the 2026-12-09 feature-definitions draft as a much simpler supplement. It should only justify the definitions we choose where they differ from Mike's. Later analyses use those definitions with a quick reference to it and don't carry the comparisons. Mike's new request (imager comparison, then 7 features against 7 covariates) came in at the same time and is the next step. The user found the old draft confusing: its figures had been regenerated on the newer data but its text hadn't, and its normalization argument (z peak tracks noise, r = −0.54) no longer held at n = 262 (−0.22, with relative +0.39).

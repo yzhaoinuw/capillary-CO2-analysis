@@ -148,3 +148,24 @@ def test_fit_onset_recovers_synthetic_response():
     r = ft.fit_onset(t, y + np.random.default_rng(0).normal(0, 0.005, len(t)), 300.0)
     true_onset = 30 - 60 * np.log(1 - 0.1 * (1 - np.exp(-300 / 60)))
     assert abs(r["fit_peak"] - 0.15 * (1 - np.exp(-5))) < 0.02 and abs(r["onset_fit_s"] - true_onset) < 15
+
+
+def test_chosen_features_need_two_stacks_and_average_three():
+    import feature_definitions as fd
+
+    t = np.arange(-286.0, 900.0, 22.0)  # one row every 22 s (0, 22, 44, ...); CO2 rise start 0, CO2 off 300
+    rel = np.ones_like(t)
+    rel[t == 22] = 1.1  # one stack above 2 SD: not an onset
+    rel[(t >= 66) & (t <= 286)] = 1.2  # response; onset = first of 2 stacks in a row
+    rel[t == 154] = 1.0  # one low stack during CO2: not a recovery
+    rel[(t >= 506) & (t <= 550)] = 0.94  # 3 low stacks after CO2 off
+    f = fd.vessel_features(t, rel, 0.02, 0.0, 300.0)
+    assert f["responds"] and f["onset_s"] == 66 and f["peak_t_s"] == 88 and abs(f["peak_rel"] - 1.2) < 1e-9
+    assert f["recovery_s"] == 308 - 300 and f["dilated_s"] == 308 - 66
+    assert abs(f["undershoot_rel"] - 0.94) < 1e-9 and f["undershoot_t_s"] == 528 - 300
+    quiet = fd.vessel_features(t, np.where(t == 22, 1.1, 1.0), 0.02, 0.0, 300.0)
+    assert (
+        not quiet["responds"]
+        and np.isnan(quiet["peak_t_s"])
+        and abs(quiet["peak_rel"] - 1.1 / 3 - 2 / 3) < 1e-9
+    )

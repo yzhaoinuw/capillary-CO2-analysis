@@ -11,7 +11,7 @@ The goal is per-vessel response measures relative to baseline: diameter over tim
 - CO2 times come from the sensor log: the rise start (when it leaves room air) and the ~10% period, from the first to the last reading ≥ 9%. Dilation onsets are timed from the rise start.
 - CO2 dilates capillaries under both light and deep KX: the median responding capillary peaks at +19% (light) and +17% (deep), and no control capillary shows sustained dilation. A small dip below baseline after CO2 is not yet distinguishable from the drift in controls.
 
-Write-ups for Mike: [`reports/2026-12-09_capillary_diam_response.md`](reports/2026-12-09_capillary_diam_response.md) (the first analysis, with Qinwen's answers) and [`reports/2026-12-11_capillary_diam_response_updated_data.md`](reports/2026-12-11_capillary_diam_response_updated_data.md) (the same analysis with all deep-KX sessions, its assumptions and questions). All numbers: [`results/summary.txt`](results/summary.txt). Response features (onset, peak, recovery, constriction vs. controls): [`reports/2026-12-09_feature_definitions.md`](reports/2026-12-09_feature_definitions.md), numbers in [`results/features_summary.txt`](results/features_summary.txt).
+Write-ups for Mike: [`reports/2026-12-09_capillary_diam_response.md`](reports/2026-12-09_capillary_diam_response.md) (the first analysis, with Qinwen's answers) and [`reports/2026-12-11_capillary_diam_response_updated_data.md`](reports/2026-12-11_capillary_diam_response_updated_data.md) (the same analysis with all deep-KX sessions, its assumptions and questions). All numbers: [`results/summary.txt`](results/summary.txt). How each response feature is measured from now on (onset, peak, time dilated, recovery, undershoot), and why where it differs from Mike's proposal: [`reports/2026-12-13_feature_definitions.md`](reports/2026-12-13_feature_definitions.md), numbers in [`results/feature_definitions.txt`](results/feature_definitions.txt). The first-pass features behind the 2026-12-11 report are in [`results/features_summary.txt`](results/features_summary.txt).
 
 | Figure | Files |
 |---|---|
@@ -22,6 +22,7 @@ Write-ups for Mike: [`reports/2026-12-09_capillary_diam_response.md`](reports/20
 | Example vessels with the model fit and onsets | `figures/features_example_fits.{png,pdf}` |
 | Peak vs. baseline diameter and noise | `figures/features_normalization.{png,pdf}` |
 | CO2 − control after CO2 off, matched times | `figures/features_constriction.{png,pdf}` |
+| The seven response features on an example CO2 and control capillary | `figures/feature_definitions_example.{png,pdf}` |
 
 ## Run
 
@@ -31,7 +32,8 @@ Two steps: MATLAB reads the `.mat` files (they hold MATLAB tables, which Python 
 module load matlab/r2024b && matlab -batch "export_mat"     # -> data/export/ (git-ignored)
 module load miniforge3/25.11.0-1 && conda activate glucose_ne_spectra
 python capillary_co2.py                                      # -> results/ + figures/
-python features.py                                           # response features -> results/ + figures/
+python features.py                                           # first-pass features (2026-12-11 report) -> results/ + figures/
+python feature_definitions.py                                # the chosen feature definitions and their checks
 python -m pytest -q tests
 ```
 

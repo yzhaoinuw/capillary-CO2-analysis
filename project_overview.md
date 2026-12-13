@@ -6,7 +6,7 @@ This document orients a new agent (or human collaborator) to the codebase. It's 
 
 Analysis of 2-photon capillary diameter time series under inhaled CO2, for Mike G. (collaborator), started December 2026. Mice under light or deep ketamine/xylazine breathe ~10% CO2 for 5 min between a 5-min baseline and a 10-min recovery. Diameters were measured per z-stack with the Vasometrics plugin in FIJI and collated by Mike into MATLAB `ImagerStruct` files.
 
-Two steps: [`export_mat.m`](export_mat.m) (MATLAB) flattens the `.mat` files into CSVs in `data/export/`. [`capillary_co2.py`](capillary_co2.py) (Python 3.11: numpy, pandas, matplotlib) computes relative diameter, CO2 timing from the sensor, per-vessel and per-mouse summaries, and the figures. [`features.py`](features.py) then computes the per-vessel response features Mike asked for (onset, peak, recovery, time dilated, matched-time constriction). This is a first pass at his proposed definitions, not yet final.
+Two steps: [`export_mat.m`](export_mat.m) (MATLAB) flattens the `.mat` files into CSVs in `data/export/`. [`capillary_co2.py`](capillary_co2.py) (Python 3.11: numpy, pandas, matplotlib) computes relative diameter, CO2 timing from the sensor, per-vessel and per-mouse summaries, and the figures. [`features.py`](features.py) then computes the per-vessel response features Mike asked for (onset, peak, recovery, time dilated, matched-time constriction). This is a first pass at his proposed definitions; it backs the 2026-12-11 report. [`feature_definitions.py`](feature_definitions.py) holds the definitions chosen on 2026-12-13, which later analyses use.
 
 ## Data Conventions
 
@@ -43,11 +43,17 @@ Describe the path from "user invokes the app" to "result". List each layer brief
 - `add_vessel_times`: times each vessel at its depth band within the stack. `event_times`: the rise start and the ~10% period's start/end for CO2 sessions, or pseudo times for controls (run boundaries + the CO2 sessions' median offsets). Onsets and fits are timed from the rise start.
 - `vessel_features`: threshold onsets (z ≥ 2, one stack or two in a row), fitted onset (`response_model`/`fit_onset`), peak, recovery, time dilated.
 - `detection_rates` (controls = false positives), `mouse_medians`, `normalization_table`, `matched_bins`/`constriction_table` (mixed model per 2-min bin, light KX).
+- First pass (2026-12-09); it backs the 2026-12-11 report. Later analyses use `feature_definitions.py` instead.
+
+[`feature_definitions.py`](feature_definitions.py), `main()`; `--export`, and `--others` for the other imagers' export. Imports `capillary_co2.py` and `features.py`.
+
+- `vessel_features(t, rel, sd, rise, off)`: **the chosen definitions** (2026-12-13, [report](reports/2026-12-13_feature_definitions.md)): onset = first of 2 rows at z ≥ 2; peak and undershoot = extremes of a 3-row running mean of relative diameter; recovery = first of 2 rows back below 2 SD; time dilated. Works on any imager's rows once they have times.
+- `literal_features`: Mike's proposals as written, for comparison only. The `*_check` functions produce the report's tables; `plot_examples` its figure.
 
 ### 3. Outputs
 
-- `results/summary.txt`: every number in one text file. `vessel_summary.csv`, `mouse_summary.csv`, `co2_timing.csv` and `response_latencies.csv` hold the tables. From `features.py`: `features_summary.txt`, `vessel_features.csv`, `constriction_matched.csv`.
-- `figures/heatmaps_relative_diameter`, `traces_relative_diameter`, `co2_sensor`; from `features.py`: `features_group_traces`, `features_example_fits`, `features_normalization`, `features_constriction` (`.png`, `.pdf`).
+- `results/summary.txt`: every number in one text file. `vessel_summary.csv`, `mouse_summary.csv`, `co2_timing.csv` and `response_latencies.csv` hold the tables. From `features.py`: `features_summary.txt`, `vessel_features.csv`, `constriction_matched.csv`. From `feature_definitions.py`: `feature_definitions.txt`.
+- `figures/heatmaps_relative_diameter`, `traces_relative_diameter`, `co2_sensor`; from `features.py`: `features_group_traces`, `features_example_fits`, `features_normalization`, `features_constriction`; from `feature_definitions.py`: `feature_definitions_example` (`.png`, `.pdf`).
 - `reports/`: dated write-ups, written by hand from `results/` and `figures/`.
 
 ## Repo Structure Map
@@ -61,7 +67,8 @@ capillary-CO2-analysis/
 |- README.md
 |- export_mat.m              # .mat -> CSV (MATLAB)
 |- capillary_co2.py          # the analysis: loading, overview tables and figures
-|- features.py               # per-vessel response features (imports capillary_co2)
+|- features.py               # per-vessel response features, first pass (imports capillary_co2)
+|- feature_definitions.py    # the chosen feature definitions and the checks behind them
 |- tests/test_capillary_co2.py
 |- data/export/              # CSV export (git-ignored, regenerate)
 |- results/                  # tables + summary.txt (tracked)
@@ -86,6 +93,7 @@ Many repos accumulate parallel implementations during refactors; without an expl
 - [`export_mat.m`](export_mat.m)
 - [`capillary_co2.py`](capillary_co2.py)
 - [`features.py`](features.py)
+- [`feature_definitions.py`](feature_definitions.py)
 - [`tests/test_capillary_co2.py`](tests/test_capillary_co2.py)
 
 ### Likely older or secondary
@@ -101,14 +109,14 @@ Applies to any repo with codegen, migrations, lockfiles, compiled assets, extrac
 ### Authored — hand-edit these
 
 - [`export_mat.m`](export_mat.m): generates `data/export/`.
-- [`capillary_co2.py`](capillary_co2.py) and [`features.py`](features.py): generate `results/` and `figures/`.
+- [`capillary_co2.py`](capillary_co2.py), [`features.py`](features.py) and [`feature_definitions.py`](feature_definitions.py): generate `results/` and `figures/`.
 - [`reports/`](reports/): hand-written; quote numbers from `results/`.
 - [`experiment_background.md`](experiment_background.md): hand-written; update it when Mike or Qinwen answer one of its open questions.
 
 ### Derived — never hand-edit; regenerate instead
 
 - `data/export/`: regenerate with `matlab -batch "export_mat"`. The source of truth is Mike's `.mat` files.
-- [`results/`](results/) and [`figures/`](figures/): regenerate with `python capillary_co2.py && python features.py`.
+- [`results/`](results/) and [`figures/`](figures/): regenerate with `python capillary_co2.py && python features.py && python feature_definitions.py`.
 - [`.copier-answers.yml`](.copier-answers.yml): written by `treaty init` / `treaty update`.
 
 ## Tests And Fixtures

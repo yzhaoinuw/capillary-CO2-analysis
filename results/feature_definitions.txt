@@ -1,0 +1,71 @@
+# feature_definitions.py summary (Qinwen's capillaries; definitions in the module docstring)
+
+
+## Onset: share of vessels with an onset (controls = false alarms)
+
+        group  vessels  one_row  two_rows
+     deep/CO2      134     0.85      0.61
+ deep/control       56     0.55      0.14
+    light/CO2      128     0.93      0.83
+light/control      112     0.22      0.04
+
+
+## Peak: control vessels by baseline noise, median 'peak' (no response, so noise)
+
+         noise  vessels  baseline_sd  raw_max  running_mean_max
+quietest third       56        0.018    1.019             1.007
+        middle       56        0.030    1.055             1.026
+      noisiest       56        0.055    1.120             1.066
+
+
+## Recovery: responding CO2 vessels 'recovered' before CO2 off while still dilated
+
+ responding  still_dilated_at_off  early_one_row  early_two_rows
+        188                   170             31               6
+
+
+## Recovery per mouse, median s after CO2 off: one row (Mike) vs. two rows (ours)
+
+     mouse  recovery1_s  recovery_s
+20260831M2         62.0        70.0
+20260901M4        -63.0        41.0
+20260902M6         71.0        71.0
+20260908M1         37.0        57.0
+20260920M1         46.0        48.0
+20260920M4         27.0        27.0
+20260921M6         27.0        47.0
+20260921M7         51.0        97.0
+20260921M8        -49.0        28.0
+20260921M9         25.0        34.0
+
+
+## Scale: baseline noise (SD / mean) per imager, capillaries
+
+  imager  capillaries  baseline_rows  baseline_sd  sd_q1  sd_q3
+  Qinwen          430           13.0        0.031  0.022  0.044
+  Stella          111           10.0        0.025  0.019  0.032
+Yingshan          110           10.0        0.026  0.019  0.034
+
+
+## Undershoot: lowest 3-row mean in the 10 min after CO2 off; crossing rule = 2 rows at z <= -2
+
+        group  vessels  undershoot_median  mouse_median_min  mouse_median_max  time_median_s  crosses_minus_2sd
+     deep/CO2      134              0.952             0.940             0.994        349.480              0.358
+ deep/control       56              0.960             0.953             0.966        263.685              0.089
+    light/CO2      128              0.939             0.924             0.964        296.177              0.453
+light/control      112              0.950             0.913             0.967        330.444              0.446
+
+
+## The chosen features per CO2 mouse (medians; timing over responding vessels)
+
+    group      mouse  vessels  responding  onset_s  peak_t_s  recovery_s  dilated_s  peak_rel  undershoot_rel  undershoot_t_s
+ deep/CO2 20260920M1       22          16   92.309   270.906      48.000    257.744     1.098           0.940         335.686
+ deep/CO2 20260921M6       33          31      NaN   292.601      46.688        NaN     1.177           0.994         314.685
+ deep/CO2 20260921M7        9           9   50.667   236.302      97.110    346.121     1.245           0.958         364.978
+ deep/CO2 20260921M8       50          12  204.250   269.233      28.029    141.904     1.042           0.949         390.753
+ deep/CO2 20260921M9       20          14  130.593   243.111      34.328    228.898     1.111           0.941         316.433
+light/CO2 20260831M2       46          35   74.130   278.810      69.664    319.534     1.126           0.924         295.831
+light/CO2 20260901M4       15          13   75.173   168.014      41.109    312.825     1.128           0.964         319.373
+light/CO2 20260902M6       23          23   53.172   271.245      70.578    339.406     1.223           0.956         267.312
+light/CO2 20260908M1       26          24   44.065   244.755      56.887    310.861     1.186           0.941         271.354
+light/CO2 20260920M4       18          11   58.388   235.061      27.043    296.655     1.102           0.944         348.963

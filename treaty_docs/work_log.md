@@ -8,6 +8,22 @@ If today's date already has a `## YYYY-MM-DD` header at the top, add a new `###`
 
 Update this log at the end of any substantive work session unless the user explicitly asks not to document it. **The log records decisions about the project, not the content of the work produced** — the diff already says what changed. See [Work Log Discipline](treaty_conventions.md#work-log-discipline) for what counts as substantive and what to skip.
 
+## 2026-12-13
+
+### Feature definitions fixed in a short supplement; Mike's new request recorded (claude-opus-5-5, effort low)
+
+- Request (user): rewrite the 2026-12-09 feature-definitions draft as a much simpler supplement. It should only justify the definitions we choose where they differ from Mike's. Later analyses use those definitions with a quick reference to it and don't carry the comparisons. Mike's new request (imager comparison, then 7 features against 7 covariates) came in at the same time and is the next step. The user found the old draft confusing: its figures had been regenerated on the newer data but its text hadn't, and its normalization argument (z peak tracks noise, r = −0.54) no longer held at n = 262 (−0.22, with relative +0.39).
+- Chosen, on Qinwen's data, with controls as the false-alarm check: onset and recovery need 2 stacks in a row; peak and undershoot are extremes of a 3-stack running mean of relative diameter; z only for whether and when. Rules count stacks, not seconds, so they carry over to the other imagers' slower sampling.
+- 3-stack average over Mike's raw maximum: in control capillaries the raw "peak" grows with noise (+1.9% → +12%, quietest to noisiest third); averaging halves it. Baseline noise differs by imager (Qinwen 3.1%, Stella 2.5%, Yingshan 2.6%), which also rules out z for sizes in an imager comparison.
+- Undershoot is new (Mike gave no per-vessel definition): the lowest 3-stack mean in the 10 min after CO2 off. Controls get about the same values, and a −2 SD crossing rule fires in 45% of light-KX controls. So it's kept because Mike asked for it, but it must always be read against controls at the same times.
+- The model fit is dropped (nobody asked for it; 2 in a row has a similar false-alarm rate). `features.py` is left unchanged because the 2026-12-11 report, due Monday, quotes its fitted onsets and uses two of its figures. New code is `feature_definitions.py`; `features.py` gets rebuilt on it once that report is superseded.
+- The old draft was removed (it's in git history) rather than kept with a "superseded" note.
+- Mike's ppt (imaging and data organization) was mentioned but isn't in the repo yet.
+- Verification:
+  - `python feature_definitions.py`; every number in the report checked against `results/feature_definitions.txt`; the example figure looked at
+  - `python -m pytest -q tests`: 14 passed (new: the chosen features on a synthetic vessel); `black -l 110 --check capillary_co2.py features.py feature_definitions.py tests`
+  - `~/.local/venvs/treaty/bin/treaty validate .`
+
 ## 2026-12-12
 
 ### Trace lines stop at run breaks; four colour-coded CO2 times; report appendices (claude-opus-5-5, effort low)

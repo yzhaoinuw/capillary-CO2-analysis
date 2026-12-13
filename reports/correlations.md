@@ -1,6 +1,6 @@
 # What the CO2 response depends on: the part we can answer today
 
-*2026-12-13. Code: [`correlations.py`](../correlations.py). Numbers: [`results/correlations_summary.txt`](../results/correlations_summary.txt), per slope [`correlations_slopes.csv`](../results/correlations_slopes.csv). Features as defined in the [supplement](feature_definitions_2026-12-13.md). Preliminary. This is the slice of Mike's second goal that needs neither the missing stack times nor a decision about pooling; what blocks the rest is in the [imager report](imager_comparison_2026-12-13.md#what-the-next-step-can-and-cant-do-yet).*
+*Last revised 2026-12-13. Code: [`correlations.py`](../correlations.py). Numbers: [`results/correlations_summary.txt`](../results/correlations_summary.txt), per slope [`correlations_slopes.csv`](../results/correlations_slopes.csv). Features as defined in the [supplement](feature_definitions.md). Preliminary. This is the slice of Mike's second goal that needs neither the missing stack times nor a decision about pooling; what blocks the rest is in the [imager report](imager_comparison.md#what-the-next-step-can-and-cant-do-yet).*
 
 Mike asked whether the response features correlate with properties of the vessel and the mouse. Two features need no clock (peak size, undershoot size) and three covariates vary inside every imager's own data (baseline diameter, depth, bodyweight). That gives six questions answerable now, each imager on its own.
 
@@ -60,11 +60,11 @@ Refitting Qinwen's deep-KX sessions (5 animals, 134 capillaries) gives the same 
 
 | Not here | Why |
 |---|---|
-| Onset, time of peak, time dilated, time to recover, time of undershoot | Need the stack interval for Stella and Yingshan ([question 2](imager_comparison_2026-12-13.md#questions)). Within one imager they can be counted in stacks once we decide that is worth doing. |
+| Onset, time of peak, time dilated, time to recover, time of undershoot | Need the stack interval for Stella and Yingshan ([question 2](imager_comparison.md#questions)). Within one imager they can be counted in stacks once we decide that is worth doing. |
 | Age, sex, anesthesia | Barely vary inside one imager's animals, so they need pooled data: Qinwen's and Stella's animals are all female, Qinwen's span 74–99 days, Stella has only light KX. |
 | Artery/vein side, branch order | Exist only in Yingshan's data (Qinwen 4% of vessels, Stella 0%); branch order on about 44 vessels in total. |
-| Controls (no-CO2 sessions) | They have no response to correlate. They stay the yardstick for the undershoot, as in the [supplement](feature_definitions_2026-12-13.md#undershoot-only-meaningful-against-controls). |
+| Controls (no-CO2 sessions) | They have no response to correlate. They stay the yardstick for the undershoot, as in the [supplement](feature_definitions.md#undershoot-only-meaningful-against-controls). |
 
 ### Method
 
-Per imager, `feature ~ covariate + (1 | animal)` with the covariate centred within the animal (vessel-level covariates), or Spearman over per-animal medians with an exact permutation p-value (bodyweight). Shared-slope test: likelihood ratio between models with and without a covariate × imager interaction. Features in relative diameter, never z, as the [supplement](feature_definitions_2026-12-13.md) sets out. Twelve tests are reported without correction for multiplicity; nothing is significant, so correcting would not change the conclusion.
+Per imager, `feature ~ covariate + (1 | animal)` with the covariate centred within the animal (vessel-level covariates), or Spearman over per-animal medians with an exact permutation p-value (bodyweight). Shared-slope test: likelihood ratio between models with and without a covariate × imager interaction. Features in relative diameter, never z, as the [supplement](feature_definitions.md) sets out. Twelve tests are reported without correction for multiplicity; nothing is significant, so correcting would not change the conclusion.

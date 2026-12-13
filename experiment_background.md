@@ -143,7 +143,7 @@ These are open questions for Mike or Qinwen. The lists in the reports are the ma
 - Whether the surgery is a cranial window, and what the `Dura` field means.
 - How anesthesia depth was set and checked.
 - What the "redose" was.
-- Whether the deep-KX controls are labelled correctly (M7/M8 have CO2 traces; M2 is "Only Baseline"). For now 0921M7 and 0921M8 count as CO2 sessions and 0920M2 as a control; see the [updated-data report](reports/capillary_diam_response_2026-12-11.md#assumptions-made-to-run-the-analysis).
+- Whether the deep-KX controls are labelled correctly (M7/M8 have CO2 traces; M2 is "Only Baseline"). For now 0921M7 and 0921M8 count as CO2 sessions and 0920M2 as a control; see the [updated-data report](reports/capillary_diam_response.md#assumptions-made-to-run-the-analysis).
 - Which animals the redose sessions are.
 - Whether a stack is scanned top to bottom: the analysis assumes plane 1 comes first.
 - Which z-projection is used for the depth bands.

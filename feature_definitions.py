@@ -1,6 +1,6 @@
 """The per-vessel CO2 response features, as decided on 2026-12-13, and the checks behind each decision.
 
-Write-up: reports/feature_definitions_2026-12-13.md. `vessel_features` is the definition every later analysis
+Write-up: reports/feature_definitions.md. `vessel_features` is the definition every later analysis
 uses. `main` runs it next to Mike's literal proposals on Qinwen's data and writes the numbers the report quotes
 (results/feature_definitions.txt) and its example figure.
 

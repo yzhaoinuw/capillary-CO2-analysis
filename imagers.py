@@ -1,6 +1,6 @@
 """Does the imager change the CO2 response? Qinwen vs. Stella vs. Yingshan (Mike's first goal, 2026-12-13).
 
-Write-up: reports/imager_comparison_2026-12-13.md. Features come from feature_definitions.vessel_features (the
+Write-up: reports/imager_comparison.md. Features come from feature_definitions.vessel_features (the
 definitions fixed on 2026-12-13); nothing is redefined here.
 
 Sessions: Dura On only, sorted by the metadata's AnesthesiaClassification into Mike's four groups (his slide 6):

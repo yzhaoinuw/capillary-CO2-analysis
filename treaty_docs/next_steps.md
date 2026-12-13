@@ -15,11 +15,11 @@ When an agent (or human) creates or significantly updates a thread/plan here, in
 
 ## Deep KX complete (claude-opus-5-5, effort low)
 
-Status: Qinwen measured the 7 missing deep-KX sessions (file updated 2026-12-11). Analysed the same day: `reports/capillary_diam_response_2026-12-11.md`. The collaborators see it on Monday (2026-12-14). Redose and the other imagers are on hold.
+Status: Qinwen measured the 7 missing deep-KX sessions (file updated 2026-12-11). Analysed the same day: `reports/capillary_diam_response.md`. The collaborators see it on Monday (2026-12-14). Redose and the other imagers are on hold.
 
 Remaining work:
 
-- [ ] Get answers to the report's [questions](../reports/capillary_diam_response_2026-12-11.md#questions-for-mike-and-qinwen): the deep-KX control roles (0921M7/M8 CO2, 0920M2 control), whether 0920M4 is light KX, and the 0921M7 v2/v4 ROIs (1.75×, 3×). If an answer differs, change `SESSION_ANES` / the metadata override and rerun.
+- [ ] Get answers to the report's [questions](../reports/capillary_diam_response.md#questions-for-mike-and-qinwen): the deep-KX control roles (0921M7/M8 CO2, 0920M2 control), whether 0920M4 is light KX, and the 0921M7 v2/v4 ROIs (1.75×, 3×). If an answer differs, change `SESSION_ANES` / the metadata override and rerun.
 - [ ] A within-animal light-vs-deep comparison (M1, M6 got CO2 in both), with animal rather than session as the random effect.
 - [ ] Trends against anesthesia depth and baseline diameter, now that both groups have 5 CO2 mice.
 - [ ] Ask Mike whether the four CO2 times (rise start, 9% on/off, below 1%) match how he thinks of CO2 on/off. All of them are our choices so far.
@@ -51,15 +51,15 @@ Remaining work:
 
 ## Imager comparison and feature correlations (claude-opus-5-5, effort low)
 
-Status: Mike's request of 2026-12-13 (via the user). Done the same day: the 7 feature definitions are fixed (`feature_definitions.py`, `reports/feature_definitions_2026-12-13.md`), and the imager comparison's first pass is in `imagers.py` / `reports/imager_comparison_2026-12-13.md`. Mike's ppt has been read; it is in the project root and git-ignored.
+Status: Mike's request of 2026-12-13 (via the user). Done the same day: the 7 feature definitions are fixed (`feature_definitions.py`, `reports/feature_definitions.md`), and the imager comparison's first pass is in `imagers.py` / `reports/imager_comparison.md`. Mike's ppt has been read; it is in the project root and git-ignored.
 
 Remaining work:
 
-- [ ] Send the imager report's [questions](../reports/imager_comparison_2026-12-13.md#questions). The two that block the rest: the 6 sessions still 8-17% above baseline at the end, and the stack interval per session. Also tell Yingshan about the 4 vessel tables with shifted headers.
+- [ ] Send the imager report's [questions](../reports/imager_comparison.md#questions). The two that block the rest: the 6 sessions still 8-17% above baseline at the end, and the stack interval per session. Also tell Yingshan about the 4 vessel tables with shifted headers.
 - [ ] Decide with Mike whether to pool. Recommendation in the report: not yet; when pooling, imager as a random effect. Light KX is the only group with all three imagers.
 - [ ] Once the stack interval is known: time features for Stella's and Yingshan's sessions, then redo the imager comparison with onset, time to peak and recovery.
-- [x] First correlation slice done 2026-12-13 (`correlations.py`, `reports/correlations_2026-12-13.md`): nothing established, imagers do not disagree.
-- [ ] The remaining correlations, in the order feasibility allows ([what blocks what](../reports/imager_comparison_2026-12-13.md#what-the-next-step-can-and-cant-do-yet)): first peak size and undershoot size against baseline diameter, depth and bodyweight, per imager — no pooling and no times needed, and agreement between imagers is itself evidence they can be pooled. Then, once the stack interval arrives, the five timing features. Sex, age and anesthesia need pooling to be testable at all (Qinwen's and Stella's animals are all female; Qinwen's span 74-99 days; Stella has only light KX). Artery/vein side exists only in Yingshan's data (Qinwen 4% of vessels, Stella 0%), and branch order in ~44 vessels overall.
+- [x] First correlation slice done 2026-12-13 (`correlations.py`, `reports/correlations.md`): nothing established, imagers do not disagree.
+- [ ] The remaining correlations, in the order feasibility allows ([what blocks what](../reports/imager_comparison.md#what-the-next-step-can-and-cant-do-yet)): first peak size and undershoot size against baseline diameter, depth and bodyweight, per imager — no pooling and no times needed, and agreement between imagers is itself evidence they can be pooled. Then, once the stack interval arrives, the five timing features. Sex, age and anesthesia need pooling to be testable at all (Qinwen's and Stella's animals are all female; Qinwen's span 74-99 days; Stella has only light KX). Artery/vein side exists only in Yingshan's data (Qinwen 4% of vessels, Stella 0%), and branch order in ~44 vessels overall.
 - [ ] Rewrite `features.py` on `feature_definitions.vessel_features` once the 2026-12-11 report is superseded; drop the model fit.
 - [ ] Not done yet: the median over `Line` columns instead of `Mean_microns_` (robust to bad lines). A continuous anesthesia covariate from HR/RESP, if Mike agrees.
 

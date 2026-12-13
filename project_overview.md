@@ -47,10 +47,10 @@ Describe the path from "user invokes the app" to "result". List each layer brief
 
 [`feature_definitions.py`](feature_definitions.py), `main()`; `--export`, and `--others` for the other imagers' export. Imports `capillary_co2.py` and `features.py`.
 
-- `vessel_features(t, rel, sd, rise, off)`: **the chosen definitions** (2026-12-13, [report](reports/feature_definitions_2026-12-13.md)): onset = first of 2 rows at z ≥ 2; peak and undershoot = extremes of a 3-row running mean of relative diameter; recovery = first of 2 rows back below 2 SD; time dilated. Works on any imager's rows once they have times.
+- `vessel_features(t, rel, sd, rise, off)`: **the chosen definitions** (2026-12-13, [report](reports/feature_definitions.md)): onset = first of 2 rows at z ≥ 2; peak and undershoot = extremes of a 3-row running mean of relative diameter; recovery = first of 2 rows back below 2 SD; time dilated. Works on any imager's rows once they have times.
 - `literal_features`: Mike's proposals as written, for comparison only. The `*_check` functions produce the report's tables; `plot_examples` its figure.
 
-[`imagers.py`](imagers.py), `main()`; `--export` and `--others`. Imports all three above. Qinwen vs. Stella vs. Yingshan ([report](reports/imager_comparison_2026-12-13.md)).
+[`imagers.py`](imagers.py), `main()`; `--export` and `--others`. Imports all three above. Qinwen vs. Stella vs. Yingshan ([report](reports/imager_comparison.md)).
 
 - `session_table`/`session_group`: Mike's four groups from each session's metadata, Dura On only, with the reason a session is left out. `animal`: imager + name + birth date; names are never matched across imagers.
 - `other_vessels`: the other imagers' rows, timed by `OTHERS_ROW_S` (window lengths only — their stack interval is unknown). `mean_column` finds the mean diameter by content, because 4 of Yingshan's tables have shifted headers. `band_middle`: Stella's depth is her band's bottom.

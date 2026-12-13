@@ -1,6 +1,6 @@
 """What the CO2 response depends on: the slice that needs neither times nor pooling (Mike's second goal).
 
-Write-up: reports/correlations_2026-12-13.md. Features from feature_definitions.vessel_features, loaded through
+Write-up: reports/correlations.md. Features from feature_definitions.vessel_features, loaded through
 imagers.load_all so all three imagers come in the same shape.
 
 Two features need no clock, so they can be compared across imagers today:
@@ -26,7 +26,7 @@ Light KX is the headline: the only group all three imagers have. Qinwen's deep K
 check the slopes don't depend on the anesthesia. CO2 sessions only; controls have no response to correlate.
 
 The four remaining covariates (age, sex, anesthesia, artery/vein side) and the five timing features are not here:
-see reports/imager_comparison_2026-12-13.md for what blocks each.
+see reports/imager_comparison.md for what blocks each.
 
 Usage: python correlations.py [--export DIR] [--others DIR]
 """

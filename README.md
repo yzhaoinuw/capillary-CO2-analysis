@@ -11,7 +11,16 @@ The goal is per-vessel response measures relative to baseline: diameter over tim
 - CO2 times come from the sensor log: the rise start (when it leaves room air) and the ~10% period, from the first to the last reading ≥ 9%. Dilation onsets are timed from the rise start.
 - CO2 dilates capillaries under both light and deep KX: the median responding capillary peaks at +19% (light) and +17% (deep), and no control capillary shows sustained dilation. A small dip below baseline after CO2 is not yet distinguishable from the drift in controls.
 
-Write-ups for Mike: [`reports/archived/capillary_diam_response_2026-12-09.md`](reports/archived/capillary_diam_response_2026-12-09.md) (the first analysis, with Qinwen's answers) and [`reports/capillary_diam_response_2026-12-11.md`](reports/capillary_diam_response_2026-12-11.md) (the same analysis with all deep-KX sessions, its assumptions and questions). All numbers: [`results/summary.txt`](results/summary.txt). How each response feature is measured from now on (onset, peak, time dilated, recovery, undershoot), and why where it differs from Mike's proposal: [`reports/feature_definitions_2026-12-13.md`](reports/feature_definitions_2026-12-13.md), numbers in [`results/feature_definitions.txt`](results/feature_definitions.txt). The first-pass features behind the 2026-12-11 report are in [`results/features_summary.txt`](results/features_summary.txt).
+**Write-ups for Mike** live in [`reports/`](reports/) — four living reports, one per purpose, updated in place ([index and the rule](reports/README.md)):
+
+| Report | What it answers | Numbers |
+|---|---|---|
+| [`capillary_diam_response.md`](reports/capillary_diam_response.md) | the measurements: diameter over time and the CO2 sensor, by anesthesia group | [`summary.txt`](results/summary.txt), [`features_summary.txt`](results/features_summary.txt) |
+| [`feature_definitions.md`](reports/feature_definitions.md) | how each response feature is measured, and why where it differs from Mike's proposal | [`feature_definitions.txt`](results/feature_definitions.txt) |
+| [`imager_comparison.md`](reports/imager_comparison.md) | whether Qinwen, Stella and Yingshan get the same answer | [`imagers_summary.txt`](results/imagers_summary.txt) |
+| [`correlations.md`](reports/correlations.md) | what the response depends on: features vs. vessel and mouse properties | [`correlations_summary.txt`](results/correlations_summary.txt) |
+
+Superseded write-ups are in [`reports/archived/`](reports/archived/).
 
 | Figure | Files |
 |---|---|

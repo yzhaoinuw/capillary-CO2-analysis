@@ -1,6 +1,6 @@
 # Supplement: how each CO2 response feature is measured
 
-*2026-12-13. Code: [`feature_definitions.py`](../feature_definitions.py). Numbers: [`results/feature_definitions.txt`](../results/feature_definitions.txt). Replaces the 2026-12-09 draft on feature definitions. Later reports use these definitions and link here, without repeating the comparisons.*
+*Last revised 2026-12-13. Code: [`feature_definitions.py`](../feature_definitions.py). Numbers: [`results/feature_definitions.txt`](../results/feature_definitions.txt). Replaces the 2026-12-09 draft on feature definitions. Later reports use these definitions and link here, without repeating the comparisons.*
 
 This report fixes one definition for each of the seven features Mike asked for. Where we depart from Mike's proposal, it gives the reason and the data behind it. The checks use Qinwen's data, the only set with a CO2 sensor and controls on the same clock.
 

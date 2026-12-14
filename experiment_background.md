@@ -132,6 +132,17 @@ The runs are recording starts and stops, not gas events. The gas goes on as run 
 6. **Constriction is compared with controls at the same time points**, because the dip after CO2 (a few %) is about as large as control drift.
 7. **Mice are the unit:** capillaries are summarized per mouse first. With 5 CO2 and 4 control mice in light KX, and 5 and 3 in deep KX, group comparisons are still thin.
 
+### Drift, and Why We Don't Detrend
+
+Capillaries drift slowly on their own: control capillaries end a session about −3% to +7% from their baseline, depending on the mouse. A common fix in other kinds of recording is to *detrend*, that is, to fit a slow trend and subtract it. That works when the drift is steady and well measured, as when a dye slowly fades. It is common in fMRI, fiber photometry and calcium imaging. In vessel-diameter studies with a single CO2 period, the usual approach is instead to divide by the pre-CO2 baseline, as here, and to compare with controls imaged at the same times.
+
+We checked this on Qinwen's 430 capillaries (2026-12-14, a one-off check, not in `results/`):
+- **The baseline noise is mostly random scatter, not drift.** About 9–23% of capillaries show a straight-line trend during baseline (5% would be chance). But removing it lowers the baseline SD only slightly, for example 3.0% → 2.8%.
+- **Removing each capillary's own trend makes things worse.** The only trend we can estimate without touching the CO2 period comes from the 13 baseline stacks, and it has to be extended over the full 20 minutes. Errors in that slope grow as it is extended. In controls, false "responses" rose from 4% to 24% (light KX), and the spread of the post-CO2 dip more than doubled.
+- **Part of the drift is shared by all capillaries in a mouse.** This points to focus drift or the anesthesia changing.
+
+So drift is handled with controls, not by detrending. CO2 capillaries are compared with control capillaries at the same time points, and the mixed model gives each mouse its own offset.
+
 ## Words That Mean Different Things Here
 
 - **Run / dataset:** one of the three recordings in a session (baseline, CO2, recovery). "Dataset" is the data's name for it.

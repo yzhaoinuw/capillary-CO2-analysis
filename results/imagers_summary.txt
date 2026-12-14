@@ -80,7 +80,7 @@ Baseline (no CO2) Yingshan        1       1          Wild Type 1    174.0       
  Deep KX, redosed Yingshan        2       1 Prox1 1, Wild Type 1    163.0       203.0    243.0
 
 
-## Check 1, sampling: Qinwen's light-KX CO2 capillaries at her rate and at half of it
+## Check 1, sampling: Qinwen's light-KX CO2 capillaries at his rate and at half of it
 
           qinwen_sampling  peak_median_animal  responding_median_animal
       every stack (~22 s)               1.156                     0.842

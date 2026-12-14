@@ -240,7 +240,7 @@ def who_table(A):
 
 
 def checks(F, group="Light KX"):
-    """Could sampling or depth explain imager differences? (1) Qinwen at half her sampling rate; (2) the peak
+    """Could sampling or depth explain imager differences? (1) Qinwen at half his sampling rate; (2) the peak
     model with depth added."""
     Q = F[(F.group == group) & (F.imager == "Qinwen")]
     a = Q.groupby("animal")[["peak_rel", "peak_half", "responds", "responds_half"]].agg(
@@ -423,7 +423,7 @@ def main():
         block("Light KX, every imager pair: capillaries nested in animals (mixed model)", K),
         block("Light KX, the same with the animal as the unit (per-animal medians)", P),
         block("Who the animals are (age at imaging in days)", W),
-        block("Check 1, sampling: Qinwen's light-KX CO2 capillaries at her rate and at half of it", C1),
+        block("Check 1, sampling: Qinwen's light-KX CO2 capillaries at his rate and at half of it", C1),
         block("Check 2, depth: light-KX peak model with depth (per 100 um) added", C2),
         block("CO2 sessions: median capillary over the last 10 stacks (relative to baseline)", E),
         block("Per animal", A),

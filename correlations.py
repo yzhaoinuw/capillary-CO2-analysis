@@ -68,7 +68,7 @@ def prepare(F, group=GROUP):
     D["x_bodyweight"] = D.Weight
     # A vessel-level covariate is also centred within the animal, so its slope uses only the variation inside
     # an animal. The uncentred slope mixes that with differences between animals, which for Stella's depth is
-    # the session: each of her sessions is one depth band.
+    # the session: each session is one depth band.
     for cov, (_, _, _, level) in COVARIATES.items():
         if level == "vessel":
             x = _xcol(cov)

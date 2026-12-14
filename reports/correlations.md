@@ -1,6 +1,6 @@
 # What the CO2 response depends on: the part we can answer today
 
-*Last revised 2026-12-13. Code: [`correlations.py`](../correlations.py). Numbers: [`results/correlations_summary.txt`](../results/correlations_summary.txt), per slope [`correlations_slopes.csv`](../results/correlations_slopes.csv). Features as defined in the [supplement](feature_definitions.md). Preliminary. This is the slice of Mike's second goal that needs neither the missing stack times nor a decision about pooling; what blocks the rest is in the [imager report](imager_comparison.md#what-the-next-step-can-and-cant-do-yet).*
+*Last revised 2026-12-14. Code: [`correlations.py`](../correlations.py). Numbers: [`results/correlations_summary.txt`](../results/correlations_summary.txt), per slope [`correlations_slopes.csv`](../results/correlations_slopes.csv). Features as defined in the [supplement](feature_definitions.md). Preliminary. This is the slice of Mike's second goal that needs neither the missing stack times nor a decision about pooling; what blocks the rest is in the [imager report](imager_comparison.md#what-the-next-step-can-and-cant-do-yet).*
 
 Mike asked whether the response features correlate with properties of the vessel and the mouse. Two features need no clock (peak size, undershoot size) and three covariates vary inside every imager's own data (baseline diameter, depth, bodyweight). That gives six questions answerable now, each imager on its own.
 
@@ -39,19 +39,19 @@ The closest thing to a signal is Yingshan's: larger capillaries dilate slightly 
 Two results looked significant before this was done, and both were artefacts worth recording:
 
 - **Yingshan, peak vs. bodyweight: p < 0.001 became p = 0.20.** Fitting 55 capillaries against a number that only varies between 6 mice makes the model treat 55 points as independent evidence about 6. Over the animals, the relationship is r = 0.64 with 6 points — suggestive at best. The same trap will apply to age and sex when those become testable.
-- **Stella, both features vs. depth: p < 0.001, from one animal.** Each of Stella's sessions is a single depth band, so depth is almost the same thing as session. Only one of her four animals (736) was imaged at two depths, so after restricting to within-animal variation her whole "depth effect" rests on that one mouse's 0–100 µm session against its 200–300 µm session — two recordings that differ in date and much else. The summary now reports, for every slope, how many animals actually inform it.
+- **Stella, both features vs. depth: p < 0.001, from one animal.** Each of Stella's sessions is a single depth band, so depth is almost the same thing as session. Only one of Stella's four animals (736) was imaged at two depths, so after restricting to within-animal variation the whole "depth effect" of Stella's data rests on that one mouse's 0–100 µm session against its 200–300 µm session — two recordings that differ in date and much else. The summary now reports, for every slope, how many animals actually inform it.
 
 The second trap also explains the one disagreeing interaction test (undershoot vs. depth, p = 0.003): it is Stella's single animal against the other two imagers, not three imagers disagreeing.
 
 ## Does anesthesia change the picture?
 
-Refitting Qinwen's deep-KX sessions (5 animals, 134 capillaries) gives the same answer as her light KX: no relationship with baseline diameter or depth (p = 0.07 to 0.81). So these nulls are not specific to one anesthesia state.
+Refitting Qinwen's deep-KX sessions (5 animals, 134 capillaries) gives the same answer as his light KX: no relationship with baseline diameter or depth (p = 0.07 to 0.81). So these nulls are not specific to one anesthesia state.
 
 ## Questions
 
 1. **Yingshan's artery/vein flags are almost all "vein"** (127 venous, 17 arterial, 3 unknown). Is that a real classification, or a default that was never changed? It matters because this is the only dataset where Mike's artery/vein covariate exists at all.
 2. **Would Qinwen and Stella classify their vessels?** Qinwen has 24 of 537 vessels classified and Stella none. Without that, the artery/vein question can only ever be answered in Yingshan's animals.
-3. **Is depth measured the same way by all three?** Stella records one band per session (we use the band's middle, 50/150/250 µm), Qinwen and Yingshan record a depth per vessel. If Stella could give per-vessel depths, her data would contribute to the depth question instead of being confounded with the session.
+3. **Is depth measured the same way by all three?** Stella records one band per session (we use the band's middle, 50/150/250 µm), Qinwen and Yingshan record a depth per vessel. If Stella could give per-vessel depths, Stella's data would contribute to the depth question instead of being confounded with the session.
 4. **How many animals can Mike add?** The honest limit here is 4–6 per imager. Everything in this report would change character with 10–15.
 
 ## Appendix

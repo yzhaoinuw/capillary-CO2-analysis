@@ -1,6 +1,6 @@
 # Supplement: how each CO2 response feature is measured
 
-*Last revised 2026-12-13. Code: [`feature_definitions.py`](../feature_definitions.py). Numbers: [`results/feature_definitions.txt`](../results/feature_definitions.txt). Replaces the 2026-12-09 draft on feature definitions. Later reports use these definitions and link here, without repeating the comparisons.*
+*Last revised 2026-12-14. Code: [`feature_definitions.py`](../feature_definitions.py). Numbers: [`results/feature_definitions.txt`](../results/feature_definitions.txt). Replaces the 2026-12-09 draft on feature definitions. Later reports use these definitions and link here, without repeating the comparisons.*
 
 This report fixes one definition for each of the seven features Mike asked for. Where we depart from Mike's proposal, it gives the reason and the data behind it. The checks use Qinwen's data, the only set with a CO2 sensor and controls on the same clock.
 
@@ -54,6 +54,8 @@ Two in a row cuts the false alarms to about a quarter or less, and still finds 8
 | Noisiest third | 5.5% | +12.0% | +6.6% |
 
 Averaging 3 stacks halves this bias. This matters for comparing imagers: a noisier setup, or one with more stacks during CO2, would otherwise show larger peaks without larger responses.
+
+*Why 3 stacks.* We picked this number on judgement, without testing other window sizes. It's the smallest window centred on a stack (a 2-stack average falls between two stacks and shifts the peak time by half a stack). It's short compared with the response: about 66 s for Qinwen and about 90 s for Stella and Yingshan, while a dilation lasts minutes. It cuts random noise to about 58% (1/√3). And it counts stacks, not seconds, so it works the same way for the other imagers.
 
 **Relative diameter, not z, for size** (Mike asked us to compare the two). z divides each vessel's response by its own baseline noise, and that noise differs between imagers:
 

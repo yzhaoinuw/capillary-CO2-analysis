@@ -80,6 +80,12 @@ Sessions that don't fit cleanly get a footnote in the figures and in `results/co
 
 **How the width is measured: Vasometrics.** Vasometrics is a plugin for the image program FIJI. The user traces a capillary segment, and the plugin draws 5–28 short measuring lines across it along its length. On each line it measures the width of the bright profile (full width at half maximum: the width where the brightness is above half its peak). The average over the lines is the capillary's diameter for that stack (`Mean_microns_`). Averaging over many lines makes it less noisy than any single line.
 
+**Which way things run.** The imaging planes, the projected image and the measuring lines all lie in the horizontal x-y plane, parallel to the brain surface. Depth (z) runs down into the brain.
+- **Average along, not through.** A capillary's diameter for a stack is an average *along* its traced segment, over the measuring lines. It is not an average over depth.
+- **Penetrating vessels are not in the data.** The vessels that run straight down along z are the penetrating arterioles and the venules that rise back to the surface. They are wider than 6 µm and are left out.
+- **Capillaries run every way.** They form a mesh and wind in all directions, partly up and down. The depth band (30 planes) is there to catch a whole segment despite that winding.
+- **Measured segments run mostly sideways.** A segment heading straight down would look like a dot in the flattened image, with nothing to draw lines across. So the measured segments are in practice ones that run mostly in x-y. A tilted segment still works: in principle its width across, in x-y, is still its true diameter, but it looks shorter and so gets fewer lines. It also has to stay inside its band. Whether Qinwen picked segments for this on purpose hasn't been confirmed.
+
 ## One Session, Start to Finish
 
 Each session is three separate microscope recordings ("runs"; `dataset` 1–3 in the data), with breaks in between when nothing is imaged:
@@ -130,7 +136,7 @@ The runs are recording starts and stops, not gas events. The gas goes on as run 
 
 - **Run / dataset:** one of the three recordings in a session (baseline, CO2, recovery). "Dataset" is the data's name for it.
 - **Stack / row:** one 3-D pass = one time point. A row of the diameter table is one stack, but a horizontal strip in a heatmap is one capillary.
-- **Line:** a Vasometrics measuring line across a vessel (`Line1…LineN`). In the figures, "lines" are the vertical time markers.
+- **Line:** a Vasometrics measuring line across a vessel (`Line1…LineN`), drawn in the x-y plane of the flattened image. In the figures, "lines" are the vertical time markers.
 - **Depth:** the bottom of a capillary's depth band, in µm. "Deep" / "light" refer to anesthesia, not imaging depth.
 - **CO2 on / off:** first / last sensor reading ≥ 9%, not when the valve was switched (that isn't recorded).
 - **Baseline:** the 13 stacks of run 1, per capillary.
@@ -147,6 +153,7 @@ These are open questions for Mike or Qinwen. The lists in the reports are the ma
 - Which animals the redose sessions are.
 - Whether a stack is scanned top to bottom: the analysis assumes plane 1 comes first.
 - Which z-projection is used for the depth bands.
+- How capillary segments were chosen for measurement: on purpose ones that run mostly sideways (in x-y), or every capillary visible in the band.
 - Whether 0920M4 is light KX (its label, assumed for now) or deep KX (its file).
 
 **CO2 timing, to confirm with Mike:**

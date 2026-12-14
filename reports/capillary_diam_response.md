@@ -106,6 +106,8 @@ Per CO2 mouse ("responding" = 2 stacks in a row ≥ 2 SD during CO2; onset, peak
 4. **0921M8's band folders** (45, 75, 105, 135, 151): is each the middle slice of a 30-slice band?
 5. **0921M6:** the gas went on ~46 s before the CO2 imaging run. Was that intended?
 6. **Control drift:** deep-KX controls drift slightly upward over 20 min (0920M2 and 0921M5 end ~3% above baseline), and most light-KX controls slightly downward (0831M3 ends 4% below). Is anything known that would explain it, such as the anesthesia wearing off or the focus drifting?
+7. **Projection:** for each depth band, are the 30 planes flattened by taking the brightest value at each pixel (maximum projection), or by averaging?
+8. **Choosing capillaries:** how were the segments to measure chosen? Were they picked on purpose as ones that run mostly sideways (parallel to the surface), or was every capillary visible in the band measured?
 
 ## Appendix
 

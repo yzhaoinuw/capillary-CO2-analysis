@@ -10,6 +10,14 @@ Update this log at the end of any substantive work session unless the user expli
 
 ## 2026-12-14
 
+### Correlation report: bodyweight as its own result (claude-opus-5-5, effort low)
+
+- Request (user): bodyweight goes in its own Results subsection, since its test differs (exact Spearman over animals, not a within-animal slope), with r shown next to p and a note that with 4 animals the exact p can't go below 0.083. Stella's 4 animals weigh only 24 or 25 g, so that test is uninformative. A footnote on "Same slope?" now says what that likelihood-ratio test's null is.
+- Fixed while there: the summary claimed the shared-slope test was comfortable for "five of the six"; there are only four such tests (none for bodyweight), three comfortable. The appendix's "twelve tests" became 18 per-imager plus 4 shared-slope tests.
+- Verification:
+  - `~/.local/venvs/treaty/bin/treaty validate .`
+  - all r and p values checked against `results/correlations_summary.txt`
+
 ### Correlation report: standard section names (claude-opus-5-5, effort low)
 
 - Request (user): the intro says first that the time features can't be correlated (no stack interval for Stella and Yingshan), then points to the appendix for the rest; "The six answers" becomes "Results", "How each covariate was fitted, and two traps" becomes "Methodology", and the deep-KX check moves to the end of Results. Section names should give the big picture, not steer the reader.

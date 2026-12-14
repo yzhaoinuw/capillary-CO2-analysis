@@ -15,7 +15,7 @@ This report answers, for light-KX CO2 capillaries and each imager on its own:
 - **(1) Nothing is established.** None of the six relationships is clear in any of the three imagers. The only two that came out significant at first were artefacts, and are explained below.
 - **(1) Capillary-to-capillary scatter swamps everything.** Within one mouse, peaks range from about 0% to +60%. A 1 µm difference in baseline diameter shifts the peak by at most about 1 point either way, which is invisible against that spread.
 - **(1) The expected relationships are not refuted, only untested.** With 4–6 animals per imager, a real effect of this size would not be detectable. These are null results from a small sample, not evidence of no relationship.
-- **(2) The three imagers don't contradict each other either.** For five of the six, the test for whether they share one slope is comfortable (p = 0.08 to 0.33). That is mild evidence for pooling, but with 4–6 animals each it is a weak test.
+- **(2) The three imagers don't contradict each other either.** For three of the four slopes (baseline diameter and depth), the test for whether they share one slope is comfortable (p = 0.08 to 0.33); the fourth disagreement comes from a single animal of Stella's ([Methodology](#methodology)). That is mild evidence for pooling, but with 4–6 animals each it is a weak test.
 - **(3) Deep KX gives the same answer.** In Qinwen's 5 deep-KX animals (134 capillaries), peak and undershoot don't depend on baseline diameter or depth either (p = 0.07 to 0.81).
 
 ![Slopes](../figures/correlations_slopes.png)
@@ -24,20 +24,35 @@ This report answers, for light-KX CO2 capillaries and each imager on its own:
 
 ## Results
 
-Light KX, CO2 capillaries: Qinwen 128 capillaries in 4 animals, Stella 55 in 4, Yingshan 55 in 6. Slopes are percentage points of the feature.
+Light KX, CO2 capillaries: Qinwen 128 capillaries in 4 animals, Stella 55 in 4, Yingshan 55 in 6.
+
+### Baseline diameter and depth
+
+These vary from capillary to capillary, so each is a slope within the animals (mixed model, [Methodology](#methodology)), in percentage points of the feature.
 
 | Feature | Covariate | Qinwen | Stella | Yingshan | Same slope?[^same-slope] |
 |---|---|---|---|---|---|
 | Peak | per 1 µm baseline diameter | +1.0 (p = 0.36) | −0.2 (p = 0.69) | −1.3 (p = 0.06) | p = 0.33 |
 | Peak | per 100 µm depth | +1.9 (p = 0.29) | −2.7 (*see [Methodology](#methodology)*) | +0.8 (p = 0.50) | p = 0.08 |
-| Peak | per 1 g bodyweight | p = 1.00 | p = 1.00 | p = 0.20 | – |
 | Undershoot | per 1 µm baseline diameter | −1.0 (p = 0.10) | +0.4 (p = 0.65) | +0.1 (p = 0.88) | p = 0.31 |
 | Undershoot | per 100 µm depth | +1.6 (p = 0.09) | −2.8 (*see [Methodology](#methodology)*) | +0.5 (p = 0.67) | p = 0.003 |
-| Undershoot | per 1 g bodyweight | p = 0.92 | p = 1.00 | p = 0.30 | – |
 
 The closest thing to a signal is Yingshan's: larger capillaries dilate slightly *less* (−1.3 points per µm, p = 0.06). Qinwen's data lean the other way (+1.0), so it is not a finding.
 
-**Under deep KX** (Qinwen only, 5 animals, 134 capillaries), the same model gives the same answer: no slope is clear. Bodyweight isn't tested here, because it is one value per animal and 5 animals are too few.
+### Bodyweight
+
+Bodyweight is one number per animal, so it is tested differently: a rank correlation (Spearman r) between each animal's weight and the median of its capillaries, over the 4, 4 and 6 animals, with an exact p-value ([Methodology](#methodology)).
+
+| Feature | Qinwen (4 animals) | Stella (4) | Yingshan (6) |
+|---|---|---|---|
+| Peak | r = 0.00 (p = 1.00) | r = 0.26 (p = 1.00) | r = 0.64 (p = 0.20) |
+| Undershoot | r = 0.20 (p = 0.92) | r = −0.26 (p = 1.00) | r = 0.52 (p = 0.30) |
+
+**With 4 animals, p can't go below 0.083.** Even a perfect ordering (heaviest animal, largest peak, and so on down) is matched by 2 of the 24 possible orderings. So for Qinwen and Stella no result could be significant, however strong the relationship. With Yingshan's 6 animals the floor is 0.003, and a result would need a near-perfect ordering. Stella's 4 animals weigh only 24 or 25 g, so their ranks are mostly ties and the test carries no information. These are not tests of "no relationship"; they are too small to be tests at all. Yingshan's r = 0.64 is the only hint, and it rests on 6 points.
+
+### Under deep KX
+
+Qinwen only, 5 animals, 134 capillaries. The same model gives the same answer: no slope is clear. Bodyweight isn't tested here, for the reason above.
 
 | Feature | Covariate | Light KX (4 animals) | Deep KX (5 animals) |
 |---|---|---|---|
@@ -85,6 +100,6 @@ The second trap also explains the one disagreeing interaction test (undershoot v
 
 ### Model formulas
 
-Per imager, `feature ~ covariate + (1 | animal)` with the covariate centred within the animal (vessel-level covariates), or Spearman over per-animal medians with an exact permutation p-value (bodyweight). Shared-slope test: likelihood ratio between models with and without a covariate × imager interaction. Features in relative diameter, never z, as the [supplement](feature_definitions.md) sets out. Twelve tests are reported without correction for multiplicity; nothing is significant, so correcting would not change the conclusion.
+Per imager, `feature ~ covariate + (1 | animal)` with the covariate centred within the animal (vessel-level covariates), or Spearman over per-animal medians with an exact permutation p-value (bodyweight). Shared-slope test: likelihood ratio between models with and without a covariate × imager interaction. Features in relative diameter, never z, as the [supplement](feature_definitions.md) sets out. The 18 per-imager tests and 4 shared-slope tests are reported without correction for multiplicity. The only small p-values are the artefacts explained under [Methodology](#methodology), so correcting would not change the conclusion.
 
-[^same-slope]: One test per row, over all three imagers. The null hypothesis is that they **share one slope**; the alternative is that each has its own (likelihood-ratio test between the two fits). A small p means at least one imager's slope differs, without saying which. A large p means no evidence that they differ, which with 4–6 animals per imager is not proof that they agree. The p next to each imager's slope tests something else: whether that slope is zero. Bodyweight has no shared-slope test ("–"), because it is tested over the animals by rank correlation, not as a slope.
+[^same-slope]: One test per row, over all three imagers. The null hypothesis is that they **share one slope**; the alternative is that each has its own (likelihood-ratio test between the two fits). A small p means at least one imager's slope differs, without saying which. A large p means no evidence that they differ, which with 4–6 animals per imager is not proof that they agree. The p next to each imager's slope tests something else: whether that slope is zero.

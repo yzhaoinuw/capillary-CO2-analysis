@@ -126,7 +126,7 @@ Applies to any repo with codegen, migrations, lockfiles, compiled assets, extrac
 
 - [`export_mat.m`](export_mat.m): generates `data/export/`.
 - [`capillary_co2.py`](capillary_co2.py), [`features.py`](features.py), [`feature_definitions.py`](feature_definitions.py) and [`imagers.py`](imagers.py): generate `results/` and `figures/`.
-- [`reports/`](reports/): hand-written; quote numbers from `results/`. Four living reports, one per purpose, updated in place; superseded ones go to `reports/archived/`. See [`reports/README.md`](reports/README.md).
+- [`reports/`](reports/): hand-written; quote numbers from `results/`. Four living reports, one per purpose, updated in place; superseded ones go to `reports/archived/`. Conventions: `AGENTS.md` (Project-Specific Reminders, Reports).
 - [`experiment_background.md`](experiment_background.md): hand-written; update it when Mike or Qinwen answer one of its open questions.
 
 ### Derived — never hand-edit; regenerate instead

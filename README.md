@@ -11,7 +11,7 @@ The goal is per-vessel response measures relative to baseline: diameter over tim
 - CO2 times come from the sensor log: the rise start (when it leaves room air) and the ~10% period, from the first to the last reading ≥ 9%. Dilation onsets are timed from the rise start.
 - CO2 dilates capillaries under both light and deep KX: the median responding capillary peaks at +19% (light) and +17% (deep), and no control capillary shows sustained dilation. A small dip below baseline after CO2 is not yet distinguishable from the drift in controls.
 
-**Write-ups for Mike** live in [`reports/`](reports/) — four living reports, one per purpose, updated in place ([index and the rule](reports/README.md)):
+**Write-ups for Mike** live in [`reports/`](reports/) — four living reports, one per purpose, updated in place ([index](reports/README.md)):
 
 | Report | What it answers | Numbers |
 |---|---|---|

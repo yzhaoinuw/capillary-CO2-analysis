@@ -1,6 +1,6 @@
 # Does the imager change the CO2 response? Qinwen vs. Stella vs. Yingshan
 
-*Last revised 2026-12-14. Code: [`imagers.py`](../imagers.py). Numbers: [`results/imagers_summary.txt`](../results/imagers_summary.txt), per animal [`imagers_animals.csv`](../results/imagers_animals.csv), per session [`imagers_sessions.csv`](../results/imagers_sessions.csv). Features as defined in the [supplement](feature_definitions.md). Preliminary; the data organization follows Mike's slides.*
+*Last revised 2026-12-14. Code: [`imagers.py`](../imagers.py). Numbers: [`results/imagers_summary.txt`](../results/imagers_summary.txt), per animal [`imagers_animals.csv`](../results/imagers_animals.csv), per session [`imagers_sessions.csv`](../results/imagers_sessions.csv). Features as defined in the [supplement](feature_definitions.md). The data organization follows Mike's slides.*
 
 Mike's first goal: sort by anesthesia, keep the Dura On mice, and see whether the three imagers get different answers. This report does that for what can be compared without knowing Stella's and Yingshan's stack times: how large the dilation is and how many capillaries respond.
 
@@ -11,7 +11,7 @@ Mike's first goal: sort by anesthesia, keep the Dura On mice, and see whether th
 - **But it doesn't hold up at the animal level, and the second measure splits differently.** Of the two things compared — how large the dilation is (peak) and how many capillaries respond at all — the second splits Stella against Yingshan (p = 0.01), the two who share a scope, with neither differing from Qinwen. With the animal as the unit, the real replication at 4/4/6, nothing is significant for either measure (Kruskal-Wallis p = 0.10 and 0.31). So this is not one clean systematic imager effect.
 - **Two things that could explain it are ruled out; three can't be.** Sampling rate doesn't: Qinwen's capillaries scored at half his rate still peak at +14%. Depth doesn't: adding it to the model changes nothing. Not ruled out, and all confounded with the imager: the animals (Qinwen's are wild-type and 74–98 days old, Stella's are Prox1/THY1 and 42–195 days), the microscope, and when CO2 reached the mouse.
 - **Six sessions of Stella's and Yingshan's are still 8–17% above baseline at the end of the recording.** None of Qinwen's are (−3% to +4%). This likely means CO2 was still flowing, or that the recording stopped too early to see recovery. It affects which stacks count as "after CO2" and so the undershoot features.
-- **So: don't pool yet.** The difference is small and may well be the animals rather than the imagers, but it points the same way as the unanswered timing questions. The answers at the end would settle it.
+- **So: keep the imagers separate for now.** Mainly because a 6–8 point gap between imagers is not ruled out, and because five of the seven features need stack times that two imagers lack. The reasons, in order, are under [Suggestions](#suggestions).
 - **Only Qinwen has enough deep-KX and baseline animals to compare.** Yingshan has 1 deep-KX animal, 2 redosed and 1 baseline; Stella has none of these.
 
 ![Peak per animal](../figures/imagers_peak_per_animal.png)
@@ -104,11 +104,15 @@ Either CO2 was still flowing after the "Air" label returned, or the recording en
 
 Only Qinwen has a real sample. Yingshan's single deep-KX animal peaks at +10%, close to Qinwen's median of +11% over 5 animals. The two redosed animals peak at +1% and +3%, with 0% and 25% of capillaries responding — the flat response Mike's slide 6 notes for "no toe pinch response". Qinwen's 5 no-CO2 animals peak at +0% to +7% (that is drift and noise, not a response: see the [supplement](feature_definitions.md#peak-size-3-stack-average-in-relative-diameter)), Yingshan's one at −1%.
 
-## What I suggest
+## Suggestions
 
-1. **Don't pool yet.** The imager difference is small and confounded, but four of the questions below could change the numbers. Answering them is cheaper than redoing the analysis later.
-2. **If the answers come back clean, pool with the imager in the model** as a random effect, rather than assuming it has no effect. That uses all 11 light-KX animals while letting the data say how much the imager matters.
-3. **Light KX is the only group worth pooling.** Deep KX and the baselines are Qinwen's alone either way.
+1. **Keep the imagers separate for now.** The reasons, most important first:
+   1. **The imager has not been shown not to matter.** Qinwen's light-KX capillaries peak 6–8 points above Stella's and Yingshan's, against responses of 10–16%. With capillaries nested in animals the gap is significant (p = 0.03 and 0.005). With the animal as the unit it is not (p = 0.11 and 0.07), but that test can't settle it: with 4 animals per imager, a rank test reaches p < 0.05 only if every one of Qinwen's animals lies above every one of Stella's. The share responding also differs, between a different pair (Stella and Yingshan).
+   2. **Five of the seven features can't be put on one clock.** Onset, time of the peak, time dilated, time to recover and time of the undershoot need the stack interval, which Stella's and Yingshan's files don't hold. Whatever the imager comparison shows, these can't be pooled in seconds; only the peak size and the undershoot size can.
+   3. **Open data questions could change the comparison itself.** Six of Stella's and Yingshan's sessions never return to baseline, and their CO2 label may mark the valve rather than the gas reaching the mouse, which would shift their baseline and peak ([Questions](#questions) 1 and 3).
+   4. **The mouse properties go with the imager.** Only Yingshan has male mice, only Stella has Prox1/THY1 mice (and only in light KX), and Qinwen's animals span just 74–99 days. In a pooled model, an effect of sex, strain or age is partly an imager effect. This doesn't rule out pooling, but it decides how to pool (next point).
+2. **Once the answers come back clean, pool with the imager in the model** as a random effect, rather than assuming it has no effect. That uses all 14 light-KX animals while letting the data say how much the imager matters.
+3. **Pool light KX only.** Deep KX and the baselines are Qinwen's alone either way.
 
 ## What the next step can and can't do yet
 

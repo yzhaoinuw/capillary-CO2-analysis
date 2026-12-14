@@ -10,6 +10,13 @@ Update this log at the end of any substantive work session unless the user expli
 
 ## 2026-12-14
 
+### Imager report: ranked reasons not to pool yet (claude-opus-5-5, effort low)
+
+- Request (user): state the arguments against pooling in order of importance, rename "What I suggest" to "Suggestions", and drop the preliminary tone.
+- Ranking chosen: (1) the 6-8 point peak gap is not ruled out. It is significant with capillaries nested in animals; not at the animal level, but with 4 animals per imager a rank test is significant only with complete separation, so non-significance isn't agreement. (2) No stack interval, so 5 of 7 features can't be pooled in seconds at all. (3) Open data questions (6 sessions never recovering, what the CO2 label marks) could change the comparison. (4) Sex, strain and age go with the imager; this governs how to pool (imager in the model), not whether.
+- Corrected the animal count for pooled light KX: 14 (4/4/6), not 11.
+- Verification: `~/.local/venvs/treaty/bin/treaty validate .`; numbers checked against `results/imagers_summary.txt`
+
 ### Why the peak uses 3 stacks; pronouns in the reports (claude-opus-5-5, effort low)
 
 - Question (user): why a 3-stack average for the peak, not 2? It was a judgement call, never swept; the only written comparison was against Mike's raw maximum. A sweep over 1-5 stacks (scratch, not kept) showed 3 is sensible but not unique: control "peaks" fall steeply up to 3 and slowly after, the true peak shrinks steadily, and light-KX CO2-vs-control separation is best at 3 (4 about equal). The user asked for the reasoning only, without the table, as a brief note in the feature definitions report: smallest window centred on a stack, short next to the response, noise to ~58%, counted in stacks.

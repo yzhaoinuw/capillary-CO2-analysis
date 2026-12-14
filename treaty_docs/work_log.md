@@ -10,6 +10,13 @@ Update this log at the end of any substantive work session unless the user expli
 
 ## 2026-12-14
 
+### Correlation report: standard section names (claude-opus-5-5, effort low)
+
+- Request (user): the intro says first that the time features can't be correlated (no stack interval for Stella and Yingshan), then points to the appendix for the rest; "The six answers" becomes "Results", "How each covariate was fitted, and two traps" becomes "Methodology", and the deep-KX check moves to the end of Results. Section names should give the big picture, not steer the reader.
+- The deep-KX check now shows its four slopes beside light KX (from `results/correlations_summary.txt`), and says outright that it is the same mixed model, not a separate correlation. Methodology now opens with what a slope is; the appendix "Method" became "Model formulas" so the two don't read as duplicates.
+- Verification:
+  - `~/.local/venvs/treaty/bin/treaty validate .`
+
 ### Reports: one opening structure; capillary report tightened (claude-opus-5-5, effort low)
 
 - Request (user): every report opens with the code line, then the questions it answers; summary points follow those questions. Drop "Mike's question/goal" framing, but keep naming Mike where a method or definition is his. Recorded as the convention in `reports/README.md`.

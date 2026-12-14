@@ -2,9 +2,11 @@
 
 *Last revised 2026-12-14. Code: [`correlations.py`](../correlations.py). Numbers: [`results/correlations_summary.txt`](../results/correlations_summary.txt), per slope [`correlations_slopes.csv`](../results/correlations_slopes.csv). Features as defined in the [supplement](feature_definitions.md). Preliminary: this is the part of the correlation analysis that needs neither the missing stack times nor a decision about pooling; what blocks the rest is in the [imager report](imager_comparison.md#what-the-next-step-can-and-cant-do-yet).*
 
+Five of the seven response features are times (onset, time of the peak, time dilated, time to recover, time of the undershoot). They can't be correlated across imagers yet, because Stella's and Yingshan's files don't hold the time between stacks. That leaves the two sizes: peak and undershoot. Several vessel and mouse properties can't be tested yet either, for other reasons; what is left out, and why, is in the [appendix](#what-is-not-in-this-report-and-why).
+
 This report answers, for light-KX CO2 capillaries and each imager on its own:
 
-1. Do the peak size and the undershoot size depend on baseline diameter, depth or bodyweight? Only these two features need no clock, and only these three properties vary inside every imager's own data, which makes six relationships answerable today. The rest: [appendix](#what-is-not-in-this-report-and-why).
+1. Do the peak size and the undershoot size depend on baseline diameter, depth or bodyweight? These three properties vary inside every imager's own data, so each imager can be tested on its own, without pooling.
 2. Do the three imagers show the same relationships? That is a direct test of whether they can be pooled.
 3. Does the answer change under deep KX?
 
@@ -20,37 +22,48 @@ This report answers, for light-KX CO2 capillaries and each imager on its own:
 
 *Figure 1. Light KX, CO2 capillaries. Each dot is a capillary, each line a fit per imager. The tables below use mixed models that keep capillaries nested in animals; the lines here are plain fits, for the eye.*
 
-## The six answers
+## Results
 
 Light KX, CO2 capillaries: Qinwen 128 capillaries in 4 animals, Stella 55 in 4, Yingshan 55 in 6. Slopes are percentage points of the feature.
 
-| Feature | Covariate | Qinwen | Stella | Yingshan | Same slope? |
+| Feature | Covariate | Qinwen | Stella | Yingshan | Same slope?[^same-slope] |
 |---|---|---|---|---|---|
 | Peak | per 1 µm baseline diameter | +1.0 (p = 0.36) | −0.2 (p = 0.69) | −1.3 (p = 0.06) | p = 0.33 |
-| Peak | per 100 µm depth | +1.9 (p = 0.29) | −2.7 (*see below*) | +0.8 (p = 0.50) | p = 0.08 |
+| Peak | per 100 µm depth | +1.9 (p = 0.29) | −2.7 (*see [Methodology](#methodology)*) | +0.8 (p = 0.50) | p = 0.08 |
 | Peak | per 1 g bodyweight | p = 1.00 | p = 1.00 | p = 0.20 | – |
 | Undershoot | per 1 µm baseline diameter | −1.0 (p = 0.10) | +0.4 (p = 0.65) | +0.1 (p = 0.88) | p = 0.31 |
-| Undershoot | per 100 µm depth | +1.6 (p = 0.09) | −2.8 (*see below*) | +0.5 (p = 0.67) | p = 0.003 |
+| Undershoot | per 100 µm depth | +1.6 (p = 0.09) | −2.8 (*see [Methodology](#methodology)*) | +0.5 (p = 0.67) | p = 0.003 |
 | Undershoot | per 1 g bodyweight | p = 0.92 | p = 1.00 | p = 0.30 | – |
 
 The closest thing to a signal is Yingshan's: larger capillaries dilate slightly *less* (−1.3 points per µm, p = 0.06). Qinwen's data lean the other way (+1.0), so it is not a finding.
 
-## How each covariate was fitted, and two traps
+**Under deep KX** (Qinwen only, 5 animals, 134 capillaries), the same model gives the same answer: no slope is clear. Bodyweight isn't tested here, because it is one value per animal and 5 animals are too few.
+
+| Feature | Covariate | Light KX (4 animals) | Deep KX (5 animals) |
+|---|---|---|---|
+| Peak | per 1 µm baseline diameter | +1.0 (p = 0.36) | +0.4 (p = 0.81) |
+| Peak | per 100 µm depth | +1.9 (p = 0.29) | −2.9 (p = 0.42) |
+| Undershoot | per 1 µm baseline diameter | −1.0 (p = 0.10) | −0.3 (p = 0.52) |
+| Undershoot | per 100 µm depth | +1.6 (p = 0.09) | +1.6 (p = 0.07) |
+
+So these nulls are not specific to one anesthesia state.
+
+## Methodology
+
+**Every slope is a straight-line fit** of the feature against the covariate, in percentage points per unit. Capillaries are nested in animals, so the fit is a *mixed model*: it lets each animal have its own overall level, and so it doesn't count 30 capillaries from one mouse as 30 independent mice. The exact model formulas are in the [appendix](#model-formulas).
 
 **Baseline diameter and depth belong to the vessel**, so they vary inside one animal. Their slopes come from a mixed model on the *within-animal* part of the covariate: each capillary is compared with the others in the same mouse. That way the slope cannot pick up differences between animals or between sessions.
 
 **Bodyweight belongs to the animal** — one number per mouse. No amount of capillary data adds information about it, so it is tested over the animals (4, 4 and 6 points), with an exact permutation p-value.
 
-Two results looked significant before this was done, and both were artefacts worth recording:
+**Whether the imagers share a slope** is tested by fitting all three together, with and without a separate slope per imager, and comparing the two fits (a likelihood-ratio test).
+
+Fitted the naive way, with every capillary as an independent point, two results look significant. Both are artefacts:
 
 - **Yingshan, peak vs. bodyweight: p < 0.001 became p = 0.20.** Fitting 55 capillaries against a number that only varies between 6 mice makes the model treat 55 points as independent evidence about 6. Over the animals, the relationship is r = 0.64 with 6 points — suggestive at best. The same trap will apply to age and sex when those become testable.
-- **Stella, both features vs. depth: p < 0.001, from one animal.** Each of Stella's sessions is a single depth band, so depth is almost the same thing as session. Only one of Stella's four animals (736) was imaged at two depths, so after restricting to within-animal variation the whole "depth effect" of Stella's data rests on that one mouse's 0–100 µm session against its 200–300 µm session — two recordings that differ in date and much else. The summary now reports, for every slope, how many animals actually inform it.
+- **Stella, both features vs. depth: p < 0.001, from one animal.** Each of Stella's sessions is a single depth band, so depth is almost the same thing as session. Only one of Stella's four animals (736) was imaged at two depths, so after restricting to within-animal variation the whole "depth effect" of Stella's data rests on that one mouse's 0–100 µm session against its 200–300 µm session — two recordings that differ in date and much else. The [numbers file](../results/correlations_summary.txt) gives, for every slope, how many animals actually inform it.
 
 The second trap also explains the one disagreeing interaction test (undershoot vs. depth, p = 0.003): it is Stella's single animal against the other two imagers, not three imagers disagreeing.
-
-## Does anesthesia change the picture?
-
-Refitting Qinwen's deep-KX sessions (5 animals, 134 capillaries) gives the same answer as his light KX: no relationship with baseline diameter or depth (p = 0.07 to 0.81). So these nulls are not specific to one anesthesia state.
 
 ## Questions
 
@@ -70,6 +83,8 @@ Refitting Qinwen's deep-KX sessions (5 animals, 134 capillaries) gives the same 
 | Artery/vein side, branch order | Exist only in Yingshan's data (Qinwen 4% of vessels, Stella 0%); branch order on about 44 vessels in total. |
 | Controls (no-CO2 sessions) | They have no response to correlate. They stay the yardstick for the undershoot, as in the [supplement](feature_definitions.md#undershoot-only-meaningful-against-controls). |
 
-### Method
+### Model formulas
 
 Per imager, `feature ~ covariate + (1 | animal)` with the covariate centred within the animal (vessel-level covariates), or Spearman over per-animal medians with an exact permutation p-value (bodyweight). Shared-slope test: likelihood ratio between models with and without a covariate × imager interaction. Features in relative diameter, never z, as the [supplement](feature_definitions.md) sets out. Twelve tests are reported without correction for multiplicity; nothing is significant, so correcting would not change the conclusion.
+
+[^same-slope]: One test per row, over all three imagers. The null hypothesis is that they **share one slope**; the alternative is that each has its own (likelihood-ratio test between the two fits). A small p means at least one imager's slope differs, without saying which. A large p means no evidence that they differ, which with 4–6 animals per imager is not proof that they agree. The p next to each imager's slope tests something else: whether that slope is zero. Bodyweight has no shared-slope test ("–"), because it is tested over the animals by rank correlation, not as a slope.

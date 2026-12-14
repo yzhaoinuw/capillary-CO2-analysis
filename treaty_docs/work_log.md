@@ -10,6 +10,16 @@ Update this log at the end of any substantive work session unless the user expli
 
 ## 2026-12-14
 
+### Reports: one opening structure; capillary report tightened (claude-opus-5-5, effort low)
+
+- Request (user): every report opens with the code line, then the questions it answers; summary points follow those questions. Drop "Mike's question/goal" framing, but keep naming Mike where a method or definition is his. Recorded as the convention in `reports/README.md`.
+- Capillary report: version history removed from the header and the Updates section deleted (git and this log hold it). The four CO2 times are now the first summary point, with their rationale in a new appendix section. The deep-KX false-alarm section moved into the appendix, under a rewritten response-rules section laid out like the supplement (used here / Mike's proposal / fixed definition), pointing to the supplement instead of repeating its comparisons.
+- Dropped the capillary report's question "keep the 2-SD and 3-SD rules, or one?": the fixed definitions (2026-12-13) already settled it on 2 SD.
+- The same-animal light/deep table is now plain columns; the arrow read as a causal direction. Light KX was always imaged first, which the text already states.
+- No analysis or number changed. New numbers quoted in the appendix (recovery with 2 in a row: 0901M4 +64 s, 0921M8 −7 s; fitted onsets 16 s–2.5 min earlier than 2-in-a-row) are from `results/features_summary.txt`.
+- Verification:
+  - `~/.local/venvs/treaty/bin/treaty validate .`
+
 ### Imager report: ranked reasons not to pool yet (claude-opus-5-5, effort low)
 
 - Request (user): state the arguments against pooling in order of importance, rename "What I suggest" to "Suggestions", and drop the preliminary tone.

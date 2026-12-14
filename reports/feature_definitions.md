@@ -1,8 +1,13 @@
 # Supplement: how each CO2 response feature is measured
 
-*Last revised 2026-12-14. Code: [`feature_definitions.py`](../feature_definitions.py). Numbers: [`results/feature_definitions.txt`](../results/feature_definitions.txt). Replaces the 2026-12-09 draft on feature definitions. Later reports use these definitions and link here, without repeating the comparisons.*
+*Last revised 2026-12-14. Code: [`feature_definitions.py`](../feature_definitions.py). Numbers: [`results/feature_definitions.txt`](../results/feature_definitions.txt). Later reports use these definitions and link here, without repeating the comparisons.*
 
-This report fixes one definition for each of the seven features Mike asked for. Where we depart from Mike's proposal, it gives the reason and the data behind it. The checks use Qinwen's data, the only set with a CO2 sensor and controls on the same clock.
+This report answers two questions:
+
+1. How is each of the seven response features measured: onset, time and size of the peak, time spent dilated, time to recover, and time and size of the undershoot?
+2. Where a definition departs from Mike's proposal, why, and what do the data show?
+
+The [table](#the-definitions) answers the first, the [next section](#why-we-changed-mikes-proposals) the second. The checks use Qinwen's data, the only set with a CO2 sensor and controls on the same clock.
 
 ## The definitions
 
@@ -89,7 +94,7 @@ Mike didn't define a per-vessel undershoot. He proposed comparing with controls 
 | Deep KX, CO2 | −4.8% | −6.0 to −0.6% | 36% |
 | Deep KX, control | −4.0% | −4.7 to −3.4% | 9% |
 
-So in Qinwen's data, the undershoot features mostly measure slow drift and noise, not a CO2 effect. A threshold rule doesn't solve this (45% of light-KX controls cross −2 SD). We keep the features because Mike asked for them. Any analysis of them compares CO2 capillaries with controls at the same times, which was his own proposal.
+So in Qinwen's data, the undershoot features mostly measure slow drift and noise, not a CO2 effect. A threshold rule doesn't solve this (45% of light-KX controls cross −2 SD). We keep the features because they are among the seven to be correlated. Any analysis of them compares CO2 capillaries with controls at the same times, which was his own proposal.
 
 ## Appendix
 
@@ -97,11 +102,11 @@ So in Qinwen's data, the undershoot features mostly measure slow drift and noise
 
 Qinwen's 17 sessions with diameter data (10 CO2, 7 controls), 430 capillaries ≤ 6 µm at baseline. 0903M9 is excluded (woke up). The baseline-noise row for Stella and Yingshan uses their air stacks before the first CO2 label; nothing else from their data is used here. 0921M6's gas rose before its CO2 run was imaged, so its onsets and times dilated are left out of the per-mouse numbers.
 
-### What was dropped from the 2026-12-09 draft
+### Dropped from the first-pass rules
 
-- **The model fit** (onset at 10% of a fitted curve, after the Nature Comms 2024 paper Mike cited). Nobody asked for it, and the 2-in-a-row rule has a similar false-alarm rate (4–14% vs. 4–9% in controls) with much less machinery. The 2026-12-11 report still quotes fitted onsets; later reports will not.
+- **The model fit** (onset at 10% of a fitted curve, after the Nature Comms 2024 paper Mike cited). It isn't one of the seven features, and the 2-in-a-row rule has a similar false-alarm rate (4–14% vs. 4–9% in controls) with much less machinery. The [capillary response report](capillary_diam_response.md) still quotes fitted onsets; later reports do not.
 - **The comparison figures** (example fits, peak vs. noise). Their conclusions are summarized above.
-- **The matched-time constriction comparison.** It is an analysis rather than a definition, and is still in the 2026-12-11 report. It will come back in the main analysis, with the undershoot features.
+- **The matched-time constriction comparison.** It is an analysis rather than a definition, and is still in the [capillary response report](capillary_diam_response.md). It will come back in the main analysis, with the undershoot features.
 
 ### Still to settle
 

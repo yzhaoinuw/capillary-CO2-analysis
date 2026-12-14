@@ -1,15 +1,20 @@
 # What the CO2 response depends on: the part we can answer today
 
-*Last revised 2026-12-14. Code: [`correlations.py`](../correlations.py). Numbers: [`results/correlations_summary.txt`](../results/correlations_summary.txt), per slope [`correlations_slopes.csv`](../results/correlations_slopes.csv). Features as defined in the [supplement](feature_definitions.md). Preliminary. This is the slice of Mike's second goal that needs neither the missing stack times nor a decision about pooling; what blocks the rest is in the [imager report](imager_comparison.md#what-the-next-step-can-and-cant-do-yet).*
+*Last revised 2026-12-14. Code: [`correlations.py`](../correlations.py). Numbers: [`results/correlations_summary.txt`](../results/correlations_summary.txt), per slope [`correlations_slopes.csv`](../results/correlations_slopes.csv). Features as defined in the [supplement](feature_definitions.md). Preliminary: this is the part of the correlation analysis that needs neither the missing stack times nor a decision about pooling; what blocks the rest is in the [imager report](imager_comparison.md#what-the-next-step-can-and-cant-do-yet).*
 
-Mike asked whether the response features correlate with properties of the vessel and the mouse. Two features need no clock (peak size, undershoot size) and three covariates vary inside every imager's own data (baseline diameter, depth, bodyweight). That gives six questions answerable now, each imager on its own.
+This report answers, for light-KX CO2 capillaries and each imager on its own:
+
+1. Do the peak size and the undershoot size depend on baseline diameter, depth or bodyweight? Only these two features need no clock, and only these three properties vary inside every imager's own data, which makes six relationships answerable today. The rest: [appendix](#what-is-not-in-this-report-and-why).
+2. Do the three imagers show the same relationships? That is a direct test of whether they can be pooled.
+3. Does the answer change under deep KX?
 
 ## Summary
 
-- **Nothing is established.** None of the six relationships is clear in any of the three imagers. The only two that came out significant at first were artefacts, and are explained below.
-- **The three imagers don't contradict each other either.** For five of the six, the test for whether they share one slope is comfortable (p = 0.08 to 0.33). That is mild evidence for pooling, but with 4–6 animals each it is a weak test.
-- **Capillary-to-capillary scatter swamps everything.** Within one mouse, peaks range from about 0% to +60%. A 1 µm difference in baseline diameter shifts the peak by at most about 1 point either way, which is invisible against that spread.
-- **Mike's hypotheses are not refuted, only untested.** With 4–6 animals per imager, a real effect of this size would not be detectable. These are null results from a small sample, not evidence of no relationship.
+- **(1) Nothing is established.** None of the six relationships is clear in any of the three imagers. The only two that came out significant at first were artefacts, and are explained below.
+- **(1) Capillary-to-capillary scatter swamps everything.** Within one mouse, peaks range from about 0% to +60%. A 1 µm difference in baseline diameter shifts the peak by at most about 1 point either way, which is invisible against that spread.
+- **(1) The expected relationships are not refuted, only untested.** With 4–6 animals per imager, a real effect of this size would not be detectable. These are null results from a small sample, not evidence of no relationship.
+- **(2) The three imagers don't contradict each other either.** For five of the six, the test for whether they share one slope is comfortable (p = 0.08 to 0.33). That is mild evidence for pooling, but with 4–6 animals each it is a weak test.
+- **(3) Deep KX gives the same answer.** In Qinwen's 5 deep-KX animals (134 capillaries), peak and undershoot don't depend on baseline diameter or depth either (p = 0.07 to 0.81).
 
 ![Slopes](../figures/correlations_slopes.png)
 
@@ -28,7 +33,7 @@ Light KX, CO2 capillaries: Qinwen 128 capillaries in 4 animals, Stella 55 in 4, 
 | Undershoot | per 100 µm depth | +1.6 (p = 0.09) | −2.8 (*see below*) | +0.5 (p = 0.67) | p = 0.003 |
 | Undershoot | per 1 g bodyweight | p = 0.92 | p = 1.00 | p = 0.30 | – |
 
-The closest thing to a signal is Yingshan's: larger capillaries dilate slightly *less* (−1.3 points per µm, p = 0.06). Qinwen's data lean the other way (+1.0), so this is not something to report to Mike as a finding.
+The closest thing to a signal is Yingshan's: larger capillaries dilate slightly *less* (−1.3 points per µm, p = 0.06). Qinwen's data lean the other way (+1.0), so it is not a finding.
 
 ## How each covariate was fitted, and two traps
 
@@ -49,10 +54,10 @@ Refitting Qinwen's deep-KX sessions (5 animals, 134 capillaries) gives the same 
 
 ## Questions
 
-1. **Yingshan's artery/vein flags are almost all "vein"** (127 venous, 17 arterial, 3 unknown). Is that a real classification, or a default that was never changed? It matters because this is the only dataset where Mike's artery/vein covariate exists at all.
+1. **Yingshan's artery/vein flags are almost all "vein"** (127 venous, 17 arterial, 3 unknown). Is that a real classification, or a default that was never changed? It matters because this is the only dataset where the artery/vein covariate exists at all.
 2. **Would Qinwen and Stella classify their vessels?** Qinwen has 24 of 537 vessels classified and Stella none. Without that, the artery/vein question can only ever be answered in Yingshan's animals.
 3. **Is depth measured the same way by all three?** Stella records one band per session (we use the band's middle, 50/150/250 µm), Qinwen and Yingshan record a depth per vessel. If Stella could give per-vessel depths, Stella's data would contribute to the depth question instead of being confounded with the session.
-4. **How many animals can Mike add?** The honest limit here is 4–6 per imager. Everything in this report would change character with 10–15.
+4. **Can more animals be added?** The honest limit here is 4–6 per imager. Everything in this report would change character with 10–15.
 
 ## Appendix
 

@@ -19,7 +19,7 @@ Status: Qinwen measured the 7 missing deep-KX sessions (file updated 2026-12-11)
 
 Remaining work:
 
-- [ ] Get answers to the report's [questions](../reports/capillary_diam_response.md#questions-for-mike-and-qinwen): the deep-KX control roles (0921M7/M8 CO2, 0920M2 control), whether 0920M4 is light KX, and the 0921M7 v2/v4 ROIs (1.75×, 3×). If an answer differs, change `SESSION_ANES` / the metadata override and rerun.
+- [ ] Get answers to the report's [questions](../reports/capillary_diam_response.md#questions): the deep-KX control roles (0921M7/M8 CO2, 0920M2 control), whether 0920M4 is light KX, and the 0921M7 v2/v4 ROIs (1.75×, 3×). If an answer differs, change `SESSION_ANES` / the metadata override and rerun.
 - [ ] A within-animal light-vs-deep comparison (M1, M6 got CO2 in both), with animal rather than session as the random effect.
 - [ ] Trends against anesthesia depth and baseline diameter, now that both groups have 5 CO2 mice.
 - [ ] Ask Mike whether the four CO2 times (rise start, 9% on/off, below 1%) match how he thinks of CO2 on/off. All of them are our choices so far.

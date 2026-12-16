@@ -5,7 +5,7 @@ definitions fixed on 2026-12-13); nothing is redefined here.
 
 Sessions: Dura On only, sorted by the metadata's AnesthesiaClassification into Mike's four groups (his slide 6):
 Baseline (no CO2), Light KX, Deep KX, Deep KX redosed. "No Anesthesia" and Dura "Unknown" sessions are listed and
-left out. Qinwen's sessions keep capillary_co2's exclusions and anesthesia override.
+left out. Qinwen's sessions keep capillary_co2's exclusions and anesthesia groups.
 
 Stella's and Yingshan's rows have no times, only an Air / CO2_10 label (the gas switch, noted by hand; Mike's
 ppt). So this compares what needs no seconds: peak size, the share of capillaries that respond, baseline noise.

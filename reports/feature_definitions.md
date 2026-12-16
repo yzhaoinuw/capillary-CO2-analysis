@@ -1,6 +1,6 @@
 # Supplement: how each CO2 response feature is measured
 
-*Last revised 2026-12-14. Code: [`feature_definitions.py`](../feature_definitions.py). Numbers: [`results/feature_definitions.txt`](../results/feature_definitions.txt). Later reports use these definitions and link here, without repeating the comparisons.*
+*Last revised 2026-12-16. Code: [`feature_definitions.py`](../feature_definitions.py). Numbers: [`results/feature_definitions.txt`](../results/feature_definitions.txt). Later reports use these definitions and link here, without repeating the comparisons.*
 
 This report answers two questions:
 
@@ -41,12 +41,12 @@ A single stack at 2 SD often fires by chance. With 13 baseline stacks, one noisy
 
 | Group | Capillaries | Onset found, 1 stack (Mike) | Onset found, 2 in a row (ours) |
 |---|---|---|---|
-| Light KX, CO2 | 128 | 93% | 83% |
+| Light KX, CO2 | 110 | 95% | 86% |
 | Light KX, control | 112 | **22%** | 4% |
-| Deep KX, CO2 | 134 | 85% | 61% |
+| Deep KX, CO2 | 152 | 85% | 61% |
 | Deep KX, control | 56 | **55%** | 14% |
 
-Two in a row cuts the false alarms to about a quarter or less, and still finds 83% of light-KX CO2 capillaries. It means two measurements one stack apart (~22 s for Qinwen) are both above 2 SD.
+Two in a row cuts the false alarms to about a quarter or less, and still finds 86% of light-KX CO2 capillaries. It means two measurements one stack apart (~22 s for Qinwen) are both above 2 SD.
 
 ### Peak size: 3-stack average, in relative diameter
 
@@ -91,7 +91,7 @@ Mike didn't define a per-vessel undershoot. He proposed comparing with controls 
 |---|---|---|---|
 | Light KX, CO2 | −6.1% | −7.6 to −3.6% | 45% |
 | Light KX, control | −5.0% | −8.7 to −3.3% | 45% |
-| Deep KX, CO2 | −4.8% | −6.0 to −0.6% | 36% |
+| Deep KX, CO2 | −5.0% | −6.0 to −0.6% | 38% |
 | Deep KX, control | −4.0% | −4.7 to −3.4% | 9% |
 
 So in Qinwen's data, the undershoot features mostly measure slow drift and noise, not a CO2 effect. A threshold rule doesn't solve this (45% of light-KX controls cross −2 SD). We keep the features because they are among the seven to be correlated. Any analysis of them compares CO2 capillaries with controls at the same times, which was his own proposal.

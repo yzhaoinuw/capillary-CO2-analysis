@@ -127,8 +127,8 @@ def test_first_run_and_band_center():
     assert ft.band_center(r"Z:\x\roi\45\1.csv") == 45.0  # 20260921M8's single-number band folders
 
 
-def test_session_anes_override_and_onset_mask():
-    assert cc.anes_group("Qh_deep KX_.mat", "20260920M4") == "light"
+def test_file_decides_anes_and_onset_mask():
+    assert cc.anes_group("Qh_deep KX_.mat", "20260920M4") == "deep"
     assert cc.anes_group("Qh_deep KX_.mat", "20260920M1") == "deep"
     import features as ft
 

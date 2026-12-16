@@ -6,6 +6,7 @@ Baseline (no CO2),Qinwen,Qinwen M7,1,32,1.011,0.031,0.02,4.058,90.0,Female,Wild 
 Baseline (no CO2),Qinwen,Qinwen M8,1,39,1.001,0.0,0.018,4.081,90.0,Female,Wild Type,81.0
 Baseline (no CO2),Yingshan,Yingshan F6 (born 01-Jan-2026),1,10,0.994,0.0,0.021,3.638,30.0,Female,Wild Type,174.0
 Deep KX,Qinwen,Qinwen M1,1,22,1.098,0.727,0.029,3.72,75.0,Female,Wild Type,94.0
+Deep KX,Qinwen,Qinwen M4,1,18,1.102,0.611,0.033,4.107,90.0,Female,Wild Type,98.0
 Deep KX,Qinwen,Qinwen M6,1,33,1.177,0.939,0.042,3.837,90.0,Female,Wild Type,99.0
 Deep KX,Qinwen,Qinwen M7,1,9,1.245,1.0,0.026,4.088,90.0,Female,Wild Type,99.0
 Deep KX,Qinwen,Qinwen M8,1,50,1.042,0.24,0.026,3.69,60.0,Female,Wild Type,99.0
@@ -15,7 +16,7 @@ Deep KX,Yingshan,Yingshan F6 (born 01-Jan-2026),1,7,1.101,0.714,0.03,4.247,52.0,
 "Deep KX, redosed",Yingshan,Yingshan F6 (born 01-Jan-2026),1,8,1.031,0.25,0.024,3.952,40.0,Male,Wild Type,243.0
 Light KX,Qinwen,Qinwen M1,1,26,1.186,0.923,0.035,4.282,75.0,Female,Wild Type,82.0
 Light KX,Qinwen,Qinwen M2,1,46,1.126,0.761,0.031,4.065,90.0,Female,Wild Type,74.0
-Light KX,Qinwen,Qinwen M4,2,33,1.112,0.727,0.034,3.949,120.0,Female,Wild Type,98.0
+Light KX,Qinwen,Qinwen M4,1,15,1.128,0.867,0.035,3.741,120.0,Female,Wild Type,79.0
 Light KX,Qinwen,Qinwen M6,1,23,1.223,1.0,0.029,4.647,60.0,Female,Wild Type,80.0
 Light KX,Stella,Stella 130 (born 09-Feb-2026),1,13,1.091,1.0,0.028,3.53,50.0,Female,Prox1,160.0
 Light KX,Stella,Stella 131 (born 09-Feb-2026),1,12,1.07,0.917,0.019,3.895,50.0,Female,Prox1,160.0

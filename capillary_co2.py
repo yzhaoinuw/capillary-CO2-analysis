@@ -42,9 +42,9 @@ FILE_GROUP = {
     "Qh_deep KX_.mat": "deep",
     "Qh_deep KX_with_redose.mat": "deep_redose",
 }
-# Sessions whose anesthesia group is not their file's. 20260920M4 sits in the deep-KX file, but its metadata says
-# "Light KX"; the user's call (2026-12-11): trust the label, the file placement is the error.
-SESSION_ANES = {"20260920M4": "light"}
+# Sessions whose anesthesia group is not their file's. None at present: 20260920M4's metadata says "Light KX", but
+# it sits in the deep-KX file, and Qinwen confirmed (2026-12-16) that it is a deep-KX CO2 session (the label is wrong).
+SESSION_ANES = {}
 # Sessions whose CO2 started before the CO2 imaging run (in the unimaged break): the dilation onset was not
 # imaged, so onset times are left out of the summaries (peak and recovery are kept).
 ONSET_NOT_IMAGED = {
@@ -59,11 +59,10 @@ EXCLUDE_MICE = {
 # Wider vessels at baseline are not counted as capillaries; they are listed but not analysed. Mike's cut-off
 # (2026-12-10); it was 8 um on the imager's first advice (2026-12-09).
 MAX_CAPILLARY_UM = 6.0
-# Control animals per the imager (2026-12-09); light- and deep-KX sessions with the same Mx are the same animal.
-# The CO2/control group still comes from each session's metadata and sensor; the summary lists disagreements.
-# Deep KX disagrees (decided 2026-12-11, pending the imager's answer): 0921M7 and 0921M8 have a normal ~10% sensor
-# trace and stay CO2 sessions (M7 dilates clearly, M8 only weakly, +2-3%); 0920M2 has no sensor log and no
-# response and stays a control.
+# Control animals under light KX, per the imager (2026-12-09); light- and deep-KX sessions with the same Mx are the
+# same animal. The CO2/control group comes from each session's metadata and sensor; the summary lists disagreements.
+# Deep KX is expected to disagree: there M7 and M8 got CO2 (M8 responds only weakly) and M2 is a control (the imager
+# confirmed, 2026-12-16).
 CONTROL_ANIMALS = {"M3", "M5", "M7", "M8"}
 # The ~10% CO2 period = first to last sensor reading >= CO2_LO_PCT (the user's choice, 2026-12-11: the valve times
 # are not recorded, and 9% keeps sessions that peak just under 10%). A plateau outside CO2_LO_PCT-CO2_HI_PCT, or a
@@ -294,6 +293,24 @@ def timing_table(cycles, export_dir):
     return O[cols + [c for c in O.columns if c not in cols]]
 
 
+def event_times(cycles, timing):
+    """CO2 rise start and ~10% period (on/off) per session: the sensor for CO2 sessions; run boundaries + the
+    CO2 sessions' median offsets for controls ("pseudo" times)."""
+    tim = timing.set_index("mouse")[["co2_rise_s", "co2_on_s", "co2_off_s"]]
+    d_rise, d_on = timing.rise_after_ds2_start_s.median(), timing.on_after_ds2_start_s.median()
+    d_off = timing.off_after_ds2_end_s.median()
+    out = []
+    for m, c in cycles.groupby("mouse"):
+        ds2 = c[c.dataset == 2]
+        if m in tim.index:
+            rise, on, off, src = *tim.loc[m], "sensor"
+        else:
+            t0, t1 = ds2.t_start_s.min(), ds2.t_end_s.max()
+            rise, on, off, src = t0 + d_rise, t0 + d_on, t1 + d_off, "pseudo"
+        out.append(dict(mouse=m, rise_s=rise, on_s=on, off_s=off, source=src))
+    return pd.DataFrame(out)
+
+
 def vessel_table(D):
     out = []
     for i, g in D.sort_values("row").groupby("id"):
@@ -407,11 +424,11 @@ def _cell_edges(c, M):
     return np.asarray(edges), np.hstack(cols)
 
 
-def _mark_gaps(ax, c):
-    """Light grey for the breaks between imaging runs."""
+def _mark_gaps(ax, c, t0=0.0):
+    """Light grey for the breaks between imaging runs (t0 = the time put at zero, in s)."""
     runs = c.groupby("dataset").agg(start=("t_start_s", "min"), end=("t_end_s", "max"))
     for a, b in zip(runs.end.iloc[:-1], runs.start.iloc[1:]):
-        ax.axvspan(a / 60, b / 60, color="#dcdcdc", lw=0, zorder=0)
+        ax.axvspan((a - t0) / 60, (b - t0) / 60, color="#dcdcdc", lw=0, zorder=0)
 
 
 def _mouse_panels(n, width, main_h, strip_h=0.5):
@@ -422,24 +439,27 @@ def _mouse_panels(n, width, main_h, strip_h=0.5):
     return fig, [(fig.add_subplot(gs[4 * k]), fig.add_subplot(gs[4 * k + 2])) for k in range(n)]
 
 
-def _mark_co2(axes, tr):
-    """The four CO2 times (CO2_MARKS) as vertical lines; tr = timing row."""
+def _mark_co2(axes, tr, t0=0.0):
+    """The four CO2 times (CO2_MARKS) as vertical lines; tr = timing row (None for a control: a grey dashed
+    line at its pseudo rise start, which is then t0)."""
     if tr is None:
+        for ax in axes:
+            ax.axvline(0, color=TEXT2, lw=1.0, ls="--", alpha=CO2_MARK_ALPHA, zorder=4)
         return
     for col, ls, color in CO2_MARKS:
         if np.isfinite(tr[col]):
             for ax in axes:
-                ax.axvline(tr[col] / 60, color=color, lw=1.3, ls=ls, alpha=CO2_MARK_ALPHA, zorder=4)
+                ax.axvline((tr[col] - t0) / 60, color=color, lw=1.3, ls=ls, alpha=CO2_MARK_ALPHA, zorder=4)
 
 
-def _sensor_strip(ax, S, c):
-    _mark_gaps(ax, c)
+def _sensor_strip(ax, S, c, t0=0.0):
+    _mark_gaps(ax, c, t0)
     if S is None:
         ax.text(0.5, 0.45, "no CO2 sensor log (control)", transform=ax.transAxes, ha="center", va="center",
                 fontsize=8, color=TEXT2)  # fmt: skip
     else:
         ax.axhline(CO2_LO_PCT, color=TEXT2, lw=0.6, ls=":")
-        ax.plot(S.t_s / 60, S.pct, color=BLUE, lw=1.3)
+        ax.plot((S.t_s - t0) / 60, S.pct, color=BLUE, lw=1.3)
     ax.set_ylim(-1, 14.5)
     ax.set_yticks([0, 10])
     ax.set_ylabel("CO2 %", fontsize=8)
@@ -453,6 +473,19 @@ def _session_rows(r, cycles, timing, export_dir):
     return c, tr, load_sensor(export_dir, c)
 
 
+def _aligned_xlim(cycles, rise):
+    """x range (min) that holds every session once each is shifted to its rise start; rise = mouse -> s."""
+    span = cycles.groupby("mouse").agg(a=("t_start_s", "min"), b=("t_end_s", "max"))
+    span = span.loc[span.index.intersection(rise.index)].sub(rise, axis=0) / 60
+    return span.a.min() - 0.2, span.b.max() + 0.2
+
+
+TIME_AXIS = (
+    "time from the CO2 rise start (min; controls: the CO2 sessions' typical rise start, grey dashed). "
+    "The baseline run is the stretch before the first grey column; how long before 0 it ends varies by session"
+)
+
+
 CO2_LINES = (
     f"orange = CO2 rising: dashed = rise start (leaves room air), solid = reaches {CO2_LO_PCT:g}%; "
     f"violet = CO2 falling: solid = last reading ≥ {CO2_LO_PCT:g}%, dashed = below {CO2_CLEAR_PCT:g}%.\n"
@@ -464,58 +497,62 @@ CO2_LEGEND = (
 )
 
 
-def plot_heatmaps(D, cycles, timing, export_dir, fig_dir):
+def plot_heatmaps(D, cycles, timing, events, export_dir, fig_dir):
+    """Every vessel per mouse, with t = 0 at the session's CO2 rise start (events.rise_s)."""
     order = _mouse_order(D)
+    rise = events.set_index("mouse").rise_s
     fig, panels = _mouse_panels(len(order), 9, 1.6)
-    xmax = cycles.t_end_s.max() / 60 + 0.3
+    xlim = _aligned_xlim(cycles[cycles.mouse.isin(order.mouse)], rise)
     for (sx, ax), r in zip(panels, order.itertuples()):
         d = D[D.mouse == r.mouse]
         c, tr, S = _session_rows(r, cycles, timing, export_dir)
+        t0 = rise[r.mouse]
         M = d.pivot_table(index="vessel", columns="row", values="rel", dropna=False)
         resp = d[d.phase == "C_late"].groupby("vessel").rel.median().reindex(M.index)
         M = M.loc[resp.sort_values(ascending=False).index]
         edges, vals = _cell_edges(c, M.reindex(columns=range(len(c))).to_numpy())
         im = ax.pcolormesh(
-            edges / 60,
+            (edges - t0) / 60,
             np.arange(len(M) + 1),
             np.ma.masked_invalid(vals),
             cmap=DIVERGING,
             norm=TwoSlopeNorm(1, 0.7, 1.3),
         )
-        _sensor_strip(sx, S, c)
-        _mark_co2((sx,), tr)  # lines in the sensor strip only: nothing drawn over the heatmap
+        _sensor_strip(sx, S, c, t0)
+        _mark_co2((sx,), tr, t0)  # lines in the sensor strip only: nothing drawn over the heatmap
         note = f" · {tr.note}" if tr is not None and tr.note else ""
         for a in (sx, ax):
-            a.set_xlim(0, xmax)
+            a.set_xlim(*xlim)
         ax.set_yticks([])
         ax.set_ylabel("vessel")
         ax.tick_params(labelbottom=ax is panels[-1][1])
         sx.set_title(f"{r.mouse} · {r.group} · {len(M)} vessels{note}", loc="left", fontsize=9, color=TEXT)
-    panels[-1][1].set_xlabel(
-        "time from start of baseline (min); vessels sorted by late-CO2 response\n" + CO2_LEGEND, fontsize=8
-    )
+    panels[-1][1].set_xlabel(TIME_AXIS + ".\nVessels sorted by late-CO2 response. " + CO2_LEGEND, fontsize=8)
     cb = fig.colorbar(im, cax=fig.add_axes([0.92, 0.45, 0.012, 0.1]))
     cb.set_label("diameter / baseline mean")
     _save(fig, fig_dir, "heatmaps_relative_diameter")
 
 
-def plot_traces(D, cycles, timing, export_dir, fig_dir):
+def plot_traces(D, cycles, timing, events, export_dir, fig_dir):
     """One panel per mouse: diameter traces on the left axis and, for CO2 sessions, the sensor on a right axis.
-    Each imaging run is its own line segment, so the breaks between runs (not imaged) stay empty."""
+    t = 0 at the session's CO2 rise start (events.rise_s; Qinwen's suggestion, 2026-12-16). Each imaging run is
+    its own line segment, so the breaks between runs (not imaged) stay empty."""
     order = _mouse_order(D)
+    rise = events.set_index("mouse").rise_s
     n = len(order)
     fig, axs = plt.subplots(n, 1, figsize=(8, 2.2 * n), sharex=True, gridspec_kw={"hspace": 0.45})
-    xmax = cycles.t_end_s.max() / 60 + 0.3
+    xlim = _aligned_xlim(cycles[cycles.mouse.isin(order.mouse)], rise)
     for ax, r in zip(axs, order.itertuples()):
         d = D[D.mouse == r.mouse]
         c, tr, S = _session_rows(r, cycles, timing, export_dir)
-        _mark_gaps(ax, c)
-        _mark_co2((ax,), tr)
+        t0 = rise[r.mouse]
+        _mark_gaps(ax, c, t0)
+        _mark_co2((ax,), tr, t0)
         for _, g in d.groupby(["id", "dataset"]):
-            ax.plot(g.t / 60, g.rel, color="#b5b5b5", lw=0.5, zorder=1)
+            ax.plot((g.t - t0) / 60, g.rel, color="#b5b5b5", lw=0.5, zorder=1)
         mm = d.groupby("row").agg(t=("t", "first"), dataset=("dataset", "first"), rel=("rel", "median"))
         for _, g in mm.groupby("dataset"):
-            ax.plot(g.t / 60, g.rel, color=TEXT, lw=2, zorder=3)
+            ax.plot((g.t - t0) / 60, g.rel, color=TEXT, lw=2, zorder=3)
         ax.axhline(1, color=TEXT2, lw=0.8, ls=":")
         ax.set_ylim(0.75, 1.6)
         ax.set_yticks([0.8, 1.0, 1.2, 1.4])
@@ -529,13 +566,13 @@ def plot_traces(D, cycles, timing, export_dir, fig_dir):
             tx.tick_params(axis="y", colors=BLUE, labelsize=7)
             tx.set_ylabel("CO2 %", fontsize=8, color=BLUE)
             tx.axhline(CO2_LO_PCT, color=BLUE, lw=0.6, ls=":", alpha=0.4)
-            tx.plot(S.t_s / 60, S.pct, color=BLUE, lw=0.9, alpha=0.55, zorder=2)
-        ax.set_xlim(0, xmax)
+            tx.plot((S.t_s - t0) / 60, S.pct, color=BLUE, lw=0.9, alpha=0.55, zorder=2)
+        ax.set_xlim(*xlim)
         note = f" · {tr.note}" if tr is not None and tr.note else ""
         ax.set_title(f"{r.mouse} · {r.group} · {d.id.nunique()} vessels{note}", loc="left", fontsize=9,
                      color=TEXT)  # fmt: skip
     axs[-1].set_xlabel(
-        "time from start of baseline (min). Left axis: diameter / baseline mean, grey = vessels, black = median. "
+        TIME_AXIS + ".\nLeft axis: diameter / baseline mean, grey = vessels, black = median. "
         f"Right axis (blue, CO2 sessions only): CO2 sensor, dotted at {CO2_LO_PCT:g}%.\n"
         f"Vertical lines: {CO2_LINES}.\nGrey columns = breaks between the 3 imaging runs (not imaged), "
         "so the lines stop there.",
@@ -603,7 +640,12 @@ def write_summary(path, mice, meta, dropped, D, timing, M, L, V):
         f"Not capillaries (baseline > {MAX_CAPILLARY_UM:g} um), left out below: {len(big)} of {len(V)} vessels"
     )
     s.append(big[["id", "group", "base_um", "dilates"]].round(2).to_string(index=False))
-    s.append(block("Sessions whose CO2 status disagrees with the control-animal list", control_check(mice)))
+    s.append(
+        block(
+            "Sessions whose CO2 status disagrees with the light-KX control-animal list (deep KX: expected)",
+            control_check(mice),
+        )
+    )
     s.append(
         f"Thresholds: {N_SD} x baseline SD, sustained = {RUN} consecutive stacks; undershoot from recovery stack {UNDERSHOOT_FROM_STACK}"
     )
@@ -658,8 +700,9 @@ def main():
     L.to_csv(res_dir / "response_latencies.csv", index=False)
     write_summary(res_dir / "summary.txt", mice, meta, dropped, D, timing, M, L, V)
 
-    plot_heatmaps(D, cycles, timing, a.export, fig_dir)
-    plot_traces(D, cycles, timing, a.export, fig_dir)
+    events = event_times(cycles, timing)
+    plot_heatmaps(D, cycles, timing, events, a.export, fig_dir)
+    plot_traces(D, cycles, timing, events, a.export, fig_dir)
     plot_co2(cycles, timing, a.export, fig_dir)
     print(f"Wrote {res_dir} and {fig_dir}")
 

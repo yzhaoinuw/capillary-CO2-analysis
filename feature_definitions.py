@@ -19,7 +19,7 @@ to any imager's data once each row has a time. For one vessel:
   CO2 off. Given for every vessel, controls included: it is only meaningful against controls at the same times.
 
 Reference times: CO2 rise start / off come from the sensor for Qinwen's CO2 sessions (capillary_co2.co2_timing)
-and are "pseudo" times for controls (features.event_times).
+and are "pseudo" times for controls (capillary_co2.event_times).
 
 Usage: python feature_definitions.py [--export DIR] [--others DIR]
 """

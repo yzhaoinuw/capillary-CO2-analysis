@@ -6,7 +6,7 @@ The goal is per-vessel response measures relative to baseline: diameter over tim
 
 ## Current state: capillary diameter response (2026-12-11)
 
-- 20 imaging sessions in 3 files; **18 have diameter data**. Analysed: light KX 5 CO2 + 4 control sessions, deep KX 5 CO2 + 3 control (430 capillaries). The two redose sessions have no vessel measurements yet; 0903M9 is excluded (woke up). The group assignments rest on working assumptions, listed in the updated-data report.
+- 20 imaging sessions in 3 files; **18 have diameter data**. Analysed: light KX 4 CO2 + 4 control sessions, deep KX 6 CO2 + 3 control (430 capillaries). The two redose sessions have no vessel measurements yet; 0903M9 is excluded (woke up). The group assignments are as Qinwen confirmed them (2026-12-16).
 - One diameter per vessel about every 22 s (one z-stack): ~5 min baseline, ~5 min CO2, ~10 min recovery.
 - CO2 times come from the sensor log: the rise start (when it leaves room air) and the ~10% period, from the first to the last reading ≥ 9%. Dilation onsets are timed from the rise start.
 - CO2 dilates capillaries under both light and deep KX: the median responding capillary peaks at +19% (light) and +17% (deep), and no control capillary shows sustained dilation. A small dip below baseline after CO2 is not yet distinguishable from the drift in controls.

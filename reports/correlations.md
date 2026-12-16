@@ -1,6 +1,6 @@
 # What the CO2 response depends on: the part we can answer today
 
-*Last revised 2026-12-14. Code: [`correlations.py`](../correlations.py). Numbers: [`results/correlations_summary.txt`](../results/correlations_summary.txt), per slope [`correlations_slopes.csv`](../results/correlations_slopes.csv). Features as defined in the [supplement](feature_definitions.md). Preliminary: this is the part of the correlation analysis that needs neither the missing stack times nor a decision about pooling; what blocks the rest is in the [imager report](imager_comparison.md#what-the-next-step-can-and-cant-do-yet).*
+*Last revised 2026-12-16. Code: [`correlations.py`](../correlations.py). Numbers: [`results/correlations_summary.txt`](../results/correlations_summary.txt), per slope [`correlations_slopes.csv`](../results/correlations_slopes.csv). Features as defined in the [supplement](feature_definitions.md). Preliminary: this is the part of the correlation analysis that needs neither the missing stack times nor a decision about pooling; what blocks the rest is in the [imager report](imager_comparison.md#what-the-next-step-can-and-cant-do-yet).*
 
 Five of the seven response features are times (onset, time of the peak, time dilated, time to recover, time of the undershoot). They can't be correlated across imagers yet, because Stella's and Yingshan's files don't hold the time between stacks. That leaves the two sizes: peak and undershoot. Several vessel and mouse properties can't be tested yet either, for other reasons; what is left out, and why, is in the [appendix](#what-is-not-in-this-report-and-why).
 
@@ -15,8 +15,8 @@ This report answers, for light-KX CO2 capillaries and each imager on its own:
 - **(1) Nothing is established.** None of the six relationships is clear in any of the three imagers. The only two that came out significant at first were artefacts, and are explained below.
 - **(1) Capillary-to-capillary scatter swamps everything.** Within one mouse, peaks range from about 0% to +60%. A 1 µm difference in baseline diameter shifts the peak by at most about 1 point either way, which is invisible against that spread.
 - **(1) The expected relationships are not refuted, only untested.** With 4–6 animals per imager, a real effect of this size would not be detectable. These are null results from a small sample, not evidence of no relationship.
-- **(2) The three imagers don't contradict each other either.** For three of the four slopes (baseline diameter and depth), the test for whether they share one slope is comfortable (p = 0.08 to 0.33); the fourth disagreement comes from a single animal of Stella's ([Methodology](#methodology)). That is mild evidence for pooling, but with 4–6 animals each it is a weak test.
-- **(3) Deep KX gives the same answer.** In Qinwen's 5 deep-KX animals (134 capillaries), peak and undershoot don't depend on baseline diameter or depth either (p = 0.07 to 0.81).
+- **(2) The three imagers don't contradict each other either.** For three of the four slopes (baseline diameter and depth), the test for whether they share one slope is comfortable (p = 0.17 to 0.41); the fourth disagreement comes from a single animal of Stella's ([Methodology](#methodology)). That is mild evidence for pooling, but with 4–6 animals each it is a weak test.
+- **(3) Deep KX gives the same answer.** In Qinwen's 6 deep-KX animals (152 capillaries), peak and undershoot don't depend on baseline diameter or depth either (p = 0.11 to 0.73).
 
 ![Slopes](../figures/correlations_slopes.png)
 
@@ -24,7 +24,7 @@ This report answers, for light-KX CO2 capillaries and each imager on its own:
 
 ## Results
 
-Light KX, CO2 capillaries: Qinwen 128 capillaries in 4 animals, Stella 55 in 4, Yingshan 55 in 6.
+Light KX, CO2 capillaries: Qinwen 110 capillaries in 4 animals, Stella 55 in 4, Yingshan 55 in 6.
 
 ### Baseline diameter and depth
 
@@ -32,10 +32,10 @@ These vary from capillary to capillary, so each is a slope within the animals (m
 
 | Feature | Covariate | Qinwen | Stella | Yingshan | Same slope?[^same-slope] |
 |---|---|---|---|---|---|
-| Peak | per 1 µm baseline diameter | +1.0 (p = 0.36) | −0.2 (p = 0.69) | −1.3 (p = 0.06) | p = 0.33 |
-| Peak | per 100 µm depth | +1.9 (p = 0.29) | −2.7 (*see [Methodology](#methodology)*) | +0.8 (p = 0.50) | p = 0.08 |
-| Undershoot | per 1 µm baseline diameter | −1.0 (p = 0.10) | +0.4 (p = 0.65) | +0.1 (p = 0.88) | p = 0.31 |
-| Undershoot | per 100 µm depth | +1.6 (p = 0.09) | −2.8 (*see [Methodology](#methodology)*) | +0.5 (p = 0.67) | p = 0.003 |
+| Peak | per 1 µm baseline diameter | +1.0 (p = 0.40) | −0.2 (p = 0.69) | −1.3 (p = 0.06) | p = 0.35 |
+| Peak | per 100 µm depth | +1.2 (p = 0.56) | −2.7 (*see [Methodology](#methodology)*) | +0.8 (p = 0.50) | p = 0.17 |
+| Undershoot | per 1 µm baseline diameter | −0.8 (p = 0.19) | +0.4 (p = 0.65) | +0.1 (p = 0.88) | p = 0.41 |
+| Undershoot | per 100 µm depth | +1.7 (p = 0.09) | −2.8 (*see [Methodology](#methodology)*) | +0.5 (p = 0.67) | p = 0.004 |
 
 The closest thing to a signal is Yingshan's: larger capillaries dilate slightly *less* (−1.3 points per µm, p = 0.06). Qinwen's data lean the other way (+1.0), so it is not a finding.
 
@@ -45,21 +45,21 @@ Bodyweight is one number per animal, so it is tested differently: a rank correla
 
 | Feature | Qinwen (4 animals) | Stella (4) | Yingshan (6) |
 |---|---|---|---|
-| Peak | r = 0.00 (p = 1.00) | r = 0.26 (p = 1.00) | r = 0.64 (p = 0.20) |
-| Undershoot | r = 0.20 (p = 0.92) | r = −0.26 (p = 1.00) | r = 0.52 (p = 0.30) |
+| Peak | r = 0.40 (p = 0.75) | r = 0.26 (p = 1.00) | r = 0.64 (p = 0.20) |
+| Undershoot | r = 0.40 (p = 0.75) | r = −0.26 (p = 1.00) | r = 0.52 (p = 0.30) |
 
 **With 4 animals, p can't go below 0.083.** Even a perfect ordering (heaviest animal, largest peak, and so on down) is matched by 2 of the 24 possible orderings. So for Qinwen and Stella no result could be significant, however strong the relationship. With Yingshan's 6 animals the floor is 0.003, and a result would need a near-perfect ordering. Stella's 4 animals weigh only 24 or 25 g, so their ranks are mostly ties and the test carries no information. These are not tests of "no relationship"; they are too small to be tests at all. Yingshan's r = 0.64 is the only hint, and it rests on 6 points.
 
 ### Under deep KX
 
-Qinwen only, 5 animals, 134 capillaries. The same model gives the same answer: no slope is clear. Bodyweight isn't tested here, for the reason above.
+Qinwen only, 6 animals, 152 capillaries. The same model gives the same answer: no slope is clear. Bodyweight isn't tested here, for the reason above.
 
-| Feature | Covariate | Light KX (4 animals) | Deep KX (5 animals) |
+| Feature | Covariate | Light KX (4 animals) | Deep KX (6 animals) |
 |---|---|---|---|
-| Peak | per 1 µm baseline diameter | +1.0 (p = 0.36) | +0.4 (p = 0.81) |
-| Peak | per 100 µm depth | +1.9 (p = 0.29) | −2.9 (p = 0.42) |
-| Undershoot | per 1 µm baseline diameter | −1.0 (p = 0.10) | −0.3 (p = 0.52) |
-| Undershoot | per 100 µm depth | +1.6 (p = 0.09) | +1.6 (p = 0.07) |
+| Peak | per 1 µm baseline diameter | +1.0 (p = 0.40) | +0.6 (p = 0.73) |
+| Peak | per 100 µm depth | +1.2 (p = 0.56) | −1.8 (p = 0.57) |
+| Undershoot | per 1 µm baseline diameter | −0.8 (p = 0.19) | −0.4 (p = 0.40) |
+| Undershoot | per 100 µm depth | +1.7 (p = 0.09) | +1.3 (p = 0.11) |
 
 So these nulls are not specific to one anesthesia state.
 
@@ -78,7 +78,7 @@ Fitted the naive way, with every capillary as an independent point, two results 
 - **Yingshan, peak vs. bodyweight: p < 0.001 became p = 0.20.** Fitting 55 capillaries against a number that only varies between 6 mice makes the model treat 55 points as independent evidence about 6. Over the animals, the relationship is r = 0.64 with 6 points — suggestive at best. The same trap will apply to age and sex when those become testable.
 - **Stella, both features vs. depth: p < 0.001, from one animal.** Each of Stella's sessions is a single depth band, so depth is almost the same thing as session. Only one of Stella's four animals (736) was imaged at two depths, so after restricting to within-animal variation the whole "depth effect" of Stella's data rests on that one mouse's 0–100 µm session against its 200–300 µm session — two recordings that differ in date and much else. The [numbers file](../results/correlations_summary.txt) gives, for every slope, how many animals actually inform it.
 
-The second trap also explains the one disagreeing interaction test (undershoot vs. depth, p = 0.003): it is Stella's single animal against the other two imagers, not three imagers disagreeing.
+The second trap also explains the one disagreeing interaction test (undershoot vs. depth, p = 0.004): it is Stella's single animal against the other two imagers, not three imagers disagreeing.
 
 ## Questions
 

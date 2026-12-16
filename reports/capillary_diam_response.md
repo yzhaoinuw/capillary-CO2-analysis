@@ -1,6 +1,6 @@
 # Capillary diameter under CO2: the measurements, by anesthesia group
 
-*Last revised 2026-12-14. Code: [`capillary_co2.py`](../capillary_co2.py) (Figures 1–2), [`features.py`](../features.py) (Figures 3–4 and the tables). Numbers: [`summary.txt`](../results/summary.txt), [`features_summary.txt`](../results/features_summary.txt). Preliminary: a few session labels are working assumptions, listed with their questions in the [appendix](#assumptions-made-to-run-the-analysis). The response measures are the first-pass rules of `features.py`; how they differ from the fixed definitions in the [supplement](feature_definitions.md) is also in the [appendix](#the-response-rules-in-this-report).*
+*Last revised 2026-12-16. Code: [`capillary_co2.py`](../capillary_co2.py) (Figures 1–2), [`features.py`](../features.py) (Figures 3–4 and the tables). Numbers: [`summary.txt`](../results/summary.txt), [`features_summary.txt`](../results/features_summary.txt). Which sessions are CO2 or control, and light or deep KX, is as Qinwen confirmed (2026-12-16). The response measures are the first-pass rules of `features.py`; how they differ from the fixed definitions in the [supplement](feature_definitions.md) is also in the [appendix](#the-response-rules-in-this-report).*
 
 This report answers three questions, for Qinwen's light- and deep-KX sessions:
 
@@ -24,15 +24,15 @@ This report answers three questions, for Qinwen's light- and deep-KX sessions:
 
   | | CO2 | Control (no CO2) |
   |---|---|---|
-  | **Light KX** | 5 mice, 128 capillaries | 4 mice, 112 capillaries |
-  | **Deep KX** | 5 mice, 134 capillaries | 3 mice, 56 capillaries |
+  | **Light KX** | 4 mice, 110 capillaries | 4 mice, 112 capillaries |
+  | **Deep KX** | 6 mice, 152 capillaries | 3 mice, 56 capillaries |
 
-  This rests on two assumptions: 0921M7 and 0921M8 count as CO2 sessions, and 0920M4 counts as light KX (see the appendix). The redose sessions are not analysed yet.
+  Qinwen confirmed the groups: M7 and M8 were controls under light KX but got CO2 under deep KX, M2 is a deep-KX control, and 0920M4 is a deep-KX CO2 session (its metadata says "Light KX", but the file it sits in is right). The redose sessions are not analysed yet.
 - **(1) In every CO2 mouse, capillaries widen while the gas is on and come back after it goes off** (Figures 1–2). Per mouse, the median capillary sits 2% to 16% above baseline at the end of CO2; 0921M8 responds only weakly (+2%). No control capillary shows sustained dilation.
-- **(2) Capillaries dilate about as much in deep KX as in light KX.** The average trace over mice rises ~11% in deep KX and ~13% in light KX (Figure 3). Per mouse, the median responding capillary peaks at +17% (deep) and +19% (light).
-- **(2) Fewer capillaries respond in deep KX, but that comes down to one mouse.** A median of 73% of capillaries per deep-KX CO2 mouse respond, against 87% in light KX. 0921M8 drives the difference: only 24% of its capillaries respond, and only weakly. Without it, deep KX looks like light KX.
-- **(2) Onset is a little later in deep KX, but within the spread.** Median fitted onset is 29 s from the rise start in deep KX and 23 s in light KX (4 and 5 mice). Recovery after CO2 off: 27 s and 37 s.
-- **(3) There may be a small constriction after CO2 in deep KX, but it is not established.** From 2 to 10 min after CO2 off, deep-KX CO2 capillaries sit 2–4% below the deep-KX controls. None of the time bins clears chance: 6–8 min comes closest (p = 0.06, 95% CI −8% to 0%). Part of the gap is the controls drifting *upward* (+1–3%), not the CO2 capillaries dropping. In light KX, CO2 and controls are the same from 2 min on.
+- **(2) Capillaries dilate a little less in deep KX than in light KX.** The average trace over mice rises ~11% in deep KX and ~14% in light KX (Figure 3). Per mouse, the median responding capillary peaks at +18% (deep) and +20% (light).
+- **(2) Fewer capillaries respond in deep KX.** A median of 71% of capillaries per deep-KX CO2 mouse respond, against 89% in light KX. 0921M8 is the lowest by far: only 24% of its capillaries respond, and only weakly. Without it, deep KX is at 73%, still below light KX.
+- **(2) Onset is the same in both; recovery looks quicker in deep KX, but within a wide spread.** Median fitted onset is 25 s from the rise start in both groups (5 deep-KX and 4 light-KX mice). Recovery after CO2 off: 27 s in deep KX, 49 s in light KX.
+- **(3) There may be a small constriction after CO2 in deep KX, but it is not established.** From 2 to 10 min after CO2 off, deep-KX CO2 capillaries sit 2–5% below the deep-KX controls. One of the five 2-min bins clears p < 0.05 (6–8 min: −4.5%, 95% CI −8% to −0.5%, p = 0.03), but with five bins tested, one such hit is not unusual by chance. About half of the gap is the controls drifting *upward* (+1–3%), not the CO2 capillaries dropping. In light KX, CO2 and controls are the same from 2 min on.
 
 ## Results
 
@@ -40,11 +40,11 @@ This report answers three questions, for Qinwen's light- and deep-KX sessions:
 
 ![Relative diameter traces](../figures/traces_relative_diameter.png)
 
-*Figure 1. Diameter ÷ the vessel's baseline mean, per mouse (left axis): grey = single capillaries, black = median. Blue, right axis (CO2 mice only): the CO2 sensor. Vertical lines: the four CO2 times (orange dashed = rise start, orange solid = CO2 on, violet solid = CO2 off, violet dashed = mostly cleared). Grey columns: breaks between imaging runs. Nothing is imaged there, so the lines stop.*
+*Figure 1. Diameter ÷ the vessel's baseline mean, per mouse (left axis): grey = single capillaries, black = median. Blue, right axis (CO2 mice only): the CO2 sensor. Time 0 is each session's CO2 rise start (Qinwen's suggestion), so the mice line up on when the gas arrived; controls have their 0 at the CO2 sessions' typical rise start (grey dashed). The baseline run ends at a slightly different time before 0 in each session. Vertical lines: the four CO2 times (orange dashed = rise start, orange solid = CO2 on, violet solid = CO2 off, violet dashed = mostly cleared). Grey columns: breaks between imaging runs. Nothing is imaged there, so the lines stop.*
 
 ![Heatmaps](../figures/heatmaps_relative_diameter.png)
 
-*Figure 2. Every capillary, per mouse, sorted by its response at the end of CO2. Red = wider than baseline, blue = narrower; blank columns = breaks between runs. The strip above each mouse is the CO2 sensor, with the same vertical lines as Figure 1.*
+*Figure 2. Every capillary, per mouse, sorted by its response at the end of CO2. Red = wider than baseline, blue = narrower; blank columns = breaks between runs. The strip above each mouse is the CO2 sensor, with the same time axis (0 = CO2 rise start) and vertical lines as Figure 1.*
 
 ### Light vs. deep KX
 
@@ -59,6 +59,7 @@ Per CO2 mouse ("responding" = 2 stacks in a row ≥ 2 SD during CO2; onset, peak
 | Mouse | KX | Capillaries | Median at end of CO2 | Responding | Sustained dilation (3 SD) | Fitted onset | Peak | Recovery after CO2 off |
 |---|---|---|---|---|---|---|---|---|
 | 0920M1 | deep | 22 | +7% | 73% | 41% | 33 s | +16% | 46 s |
+| 0920M4 | deep | 18 | +6% | 61% | 28% | 23 s | +19% | 27 s |
 | 0921M6 | deep | 33 | +14% | 94% | 73% | not imaged | +22% | 27 s |
 | 0921M7 | deep | 9 | +14% | 100% | 78% | 4 s | +40% | 51 s |
 | 0921M8 | deep | 50 | +2% | 24% | 2% | 57 s | +8% | before CO2 off |
@@ -67,13 +68,13 @@ Per CO2 mouse ("responding" = 2 stacks in a row ≥ 2 SD during CO2; onset, peak
 | 0901M4 | light | 15 | +10% | 87% | 40% | 9 s | +17% | before CO2 off |
 | 0902M6 | light | 23 | +14% | 100% | 87% | 37 s | +26% | 71 s |
 | 0908M1 | light | 26 | +16% | 92% | 69% | 14 s | +24% | 37 s |
-| 0920M4 | light | 18 | +6% | 61% | 28% | 23 s | +19% | 27 s |
 
-- **The same animal in both groups.** M1 and M6 got CO2 under both light and deep KX. Both responded less under deep KX:
+- **The same animal in both groups.** M1, M4 and M6 got CO2 under both light and deep KX. All three had fewer capillaries with sustained dilation under deep KX; M1 and M6 also peaked lower, M4 about the same:
 
   | Animal | Peak, light KX | Peak, deep KX | Sustained dilation, light KX | Sustained dilation, deep KX |
   |---|---|---|---|---|
   | M1 | +24% | +16% | 69% | 41% |
+  | M4 | +17% | +19% | 40% | 28% |
   | M6 | +26% | +22% | 87% | 73% |
 
   That fits deeper anesthesia damping the response. But every animal was imaged under light KX first and under deep KX about 2 weeks later, so anesthesia depth and time since surgery can't be told apart.
@@ -84,30 +85,27 @@ Per CO2 mouse ("responding" = 2 stacks in a row ≥ 2 SD during CO2; onset, peak
 
 ![Constriction](../figures/features_constriction.png)
 
-*Figure 4. CO2 minus control at matched times after CO2 off (mixed model with a random intercept per mouse; bars = 95% CI). Top: deep KX (5 vs. 3 mice); bottom: light KX (5 vs. 4).*
+*Figure 4. CO2 minus control at matched times after CO2 off (mixed model with a random intercept per mouse; bars = 95% CI). Top: deep KX (6 vs. 3 mice); bottom: light KX (4 vs. 4).*
 
-- **Deep KX:** CO2 capillaries sit 2–4% below the controls from 2 to 10 min after CO2 off. Every CI includes zero (closest: 6–8 min, −4%, p = 0.06). The CO2 mice sit at 0.98–1.00 and the controls at 1.01–1.03, so the controls' upward drift makes up about half of the gap.
-- **Light KX:** CO2 capillaries are still 8% wider in the first 2 min (some of the gas is still in the line). After that they match the controls (within ±1%).
-- **Both:** the comparison takes on whatever the controls do. Upward drift makes CO2 capillaries look constricted (deep KX); downward drift would hide a small constriction (light KX). At 3 to 5 mice per group, a 2–4% constriction can't be confirmed or ruled out.
+- **Deep KX:** CO2 capillaries sit 2–5% below the controls from 2 to 10 min after CO2 off. Only the 6–8 min bin excludes zero (−4.5%, 95% CI −8% to −0.5%, p = 0.03); the others don't (p = 0.10–0.21). The CO2 mice sit at 0.98–0.99 and the controls at 1.01–1.03, so the controls' upward drift makes up about half of the gap.
+- **Light KX:** CO2 capillaries are still 9% wider in the first 2 min (some of the gas is still in the line). After that they match the controls (within ±2%).
+- **Both:** the comparison takes on whatever the controls do. Upward drift makes CO2 capillaries look constricted (deep KX); downward drift would hide a small constriction (light KX). At 3 to 6 mice per group, a 2–5% constriction can't be confirmed or ruled out.
 
 ## Caveats
 
-- **The deep-KX groups are small:** 5 CO2 and 3 control mice. 0921M5 has only 7 capillaries, and 0921M7 only 9 after the 6 µm cut-off.
-- **The CO2 vs. control split in deep KX rests on assumptions 1–3 (appendix).** If 0921M8 is in fact a control, the deep-KX results change the most.
-- **Animals, not sessions, are the true unit.** M4 has two light-KX sessions (0901M4 and 0920M4), and M1, M6 and others appear in both groups. The statistics treat each session as a separate mouse, which overstates the number of independent animals a little.
+- **The deep-KX controls are few:** 3 mice. 0921M5 has only 7 capillaries, and 0921M7 only 9 after the 6 µm cut-off.
+- **Animals, not sessions, are the true unit.** M1, M4, M6 and others appear in both groups. The statistics treat each session as a separate mouse; that is right within an anesthesia group, where every animal has one session, but not across the two groups.
 - **Depth and session order are tied together.** Deep KX was always the second imaging session, ~2 weeks after light KX.
 - **No capillary order is known.** All deep-KX vessels are "unknown" type.
 
 ## Questions
 
-1. **Deep-KX controls:** are 0921M7 and 0921M8 CO2 sessions (as their sensor logs and metadata say) and 0920M2 a control? Or did the roles change between sessions? In particular, did 0921M8 really get CO2? Its sensor says yes, but its capillaries barely respond.
-2. **0920M4:** light or deep KX? It sits in the deep-KX file but is labelled "Light KX". If it is light KX, why was M4 imaged under light KX twice (0901 and 0920)?
-3. **0921M7 v2 and v4:** these capillaries widen 1.75× and 3× under CO2. Could you check those ROIs?
-4. **0921M8's band folders** (45, 75, 105, 135, 151): is each the middle slice of a 30-slice band?
-5. **0921M6:** the gas went on ~46 s before the CO2 imaging run. Was that intended?
-6. **Control drift:** deep-KX controls drift slightly upward over 20 min (0920M2 and 0921M5 end ~3% above baseline), and most light-KX controls slightly downward (0831M3 ends 4% below). Is anything known that would explain it, such as the anesthesia wearing off or the focus drifting?
-7. **Projection:** for each depth band, are the 30 planes flattened by taking the brightest value at each pixel (maximum projection), or by averaging?
-8. **Choosing capillaries:** how were the segments to measure chosen? Were they picked on purpose as ones that run mostly sideways (parallel to the surface), or was every capillary visible in the band measured?
+1. **0921M7 v2 and v4:** these capillaries widen 1.75× and 3× under CO2. Could you check those ROIs?
+2. **0921M8's band folders** (45, 75, 105, 135, 151): is each the middle slice of a 30-slice band?
+3. **0921M6:** the gas went on ~46 s before the CO2 imaging run. Was that intended?
+4. **Control drift:** deep-KX controls drift slightly upward over 20 min (0920M2 and 0921M5 end ~3% above baseline), and most light-KX controls slightly downward (0831M3 ends 4% below). Is anything known that would explain it, such as the anesthesia wearing off or the focus drifting?
+5. **Projection:** for each depth band, are the 30 planes flattened by taking the brightest value at each pixel (maximum projection), or by averaging?
+6. **Choosing capillaries:** how were the segments to measure chosen? Were they picked on purpose as ones that run mostly sideways (parallel to the surface), or was every capillary visible in the band measured?
 
 ## Appendix
 
@@ -125,12 +123,8 @@ The valve times aren't recorded, so all four times are read off the CO2 sensor i
 
 | # | Issue | What we assumed | Why | Effect if wrong |
 |---|---|---|---|---|
-| 1 | Qinwen listed M7 and M8 as control animals, but in the deep-KX session both have a normal ~10% CO2 sensor trace and are marked as CO2 sessions. | **0921M7 and 0921M8 are CO2 sessions.** The control list applies to the light-KX session. | Both sensor traces look like every other CO2 session: a 30–33 s climb, a plateau at 10.2% and 10.9%, a normal washout. 0921M7's capillaries clearly dilate (+14%). | Deep KX would lose 2 of its 5 CO2 mice. |
-| 2 | 0921M8 got CO2 by its sensor, but its capillaries barely respond: the median rises 2–3% and comes back when CO2 goes off. | **0921M8 stays a CO2 session** (a weak responder), not a control. | The gas reached the line. Sorting sessions into CO2 and control by how much they respond would be circular, and it would make the CO2 effect look bigger than it is. | Deep-KX response rates would go up (median dilation fraction 41% → 57%), and controls would gain a mouse. |
-| 3 | M2 is a CO2 animal by Qinwen's list, but 0920M2 is "Only Baseline" with no sensor log. | **0920M2 is a control.** | No sensor log, and its capillaries don't respond. | None while it shows no response. |
-| 4 | 0920M4 is in the deep-KX file, but its metadata says "Light KX". | **0920M4 is light KX**: the label is right and the file placement is wrong. | The label is a per-session field; the file grouping could be a filing slip. | Light KX would lose 1 of its 5 CO2 mice, and deep KX would gain one. Its response (+6% late in CO2, 28% of capillaries dilating) sits between the two groups. |
-| 5 | In 0921M6 the gas started 46 s before the CO2 imaging run, during the break. The sensor already read 9.7% at the run's first stack. | **0921M6's onset times are left out.** Its peak and recovery are kept. Its baseline is unaffected: the gas came on 30 s after the baseline run ended. | The dilation started while nothing was imaged. | None for peak and recovery. |
-| 6 | 0921M8's depth-band folders are single numbers (45, 75, 105, 135, 151) instead of slice ranges (`1-30`, `31-60`, …). | **Each number is the middle slice of its band.** | 45, 75, 105, 135 are the middles of 31–60, 61–90, … | Its capillaries' times within the stack shift by ~2 s (15 slices of a ~21 s stack). |
+| 1 | In 0921M6 the gas started 46 s before the CO2 imaging run, during the break. The sensor already read 9.7% at the run's first stack. | **0921M6's onset times are left out.** Its peak and recovery are kept. Its baseline is unaffected: the gas came on 30 s after the baseline run ended. | The dilation started while nothing was imaged. | None for peak and recovery. |
+| 2 | 0921M8's depth-band folders are single numbers (45, 75, 105, 135, 151) instead of slice ranges (`1-30`, `31-60`, …). | **Each number is the middle slice of its band.** | 45, 75, 105, 135 are the middles of 31–60, 61–90, … | Its capillaries' times within the stack shift by ~2 s (15 slices of a ~21 s stack). |
 
 ### The response rules in this report
 

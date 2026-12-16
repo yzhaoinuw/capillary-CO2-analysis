@@ -75,22 +75,7 @@ def add_vessel_times(D, meta, cycles):
     return D
 
 
-def event_times(cycles, timing):
-    """CO2 rise start and ~10% period (on/off) per session: the sensor for CO2 sessions; run boundaries + the
-    CO2 sessions' median offsets for controls."""
-    tim = timing.set_index("mouse")[["co2_rise_s", "co2_on_s", "co2_off_s"]]
-    d_rise, d_on = timing.rise_after_ds2_start_s.median(), timing.on_after_ds2_start_s.median()
-    d_off = timing.off_after_ds2_end_s.median()
-    out = []
-    for m, c in cycles.groupby("mouse"):
-        ds2 = c[c.dataset == 2]
-        if m in tim.index:
-            rise, on, off, src = *tim.loc[m], "sensor"
-        else:
-            t0, t1 = ds2.t_start_s.min(), ds2.t_end_s.max()
-            rise, on, off, src = t0 + d_rise, t0 + d_on, t1 + d_off, "pseudo"
-        out.append(dict(mouse=m, rise_s=rise, on_s=on, off_s=off, source=src))
-    return pd.DataFrame(out)
+event_times = cc.event_times  # moved to capillary_co2 (its figures are aligned on the rise start)
 
 
 # ---------------------------------------------------------------- features

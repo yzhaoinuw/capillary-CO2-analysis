@@ -8,6 +8,19 @@ If today's date already has a `## YYYY-MM-DD` header at the top, add a new `###`
 
 Update this log at the end of any substantive work session unless the user explicitly asks not to document it. **The log records decisions about the project, not the content of the work produced** — the diff already says what changed. See [Work Log Discipline](treaty_conventions.md#work-log-discipline) for what counts as substantive and what to skip.
 
+## 2026-12-16
+
+### Qinwen's answers applied: 0920M4 is deep KX; traces aligned on the rise start (claude-opus-5-5, effort low)
+
+- Qinwen (via the user) confirmed the deep-KX roles assumed on 2026-12-11 (0921M7/M8 CO2, 0920M2 control) and answered the open one the other way: 0920M4 is a deep-KX CO2 session, so its "Light KX" metadata label is wrong and the file is right. `SESSION_ANES` is now empty; the mechanism stays for future exceptions. Groups: light KX 4 CO2 + 4 control, deep KX 6 CO2 + 3 control.
+- Checked before applying: the "trust the label" rule in `imagers.py` (assumption 4 of the imager report) changes no session of Stella's or Yingshan's, as every kept session's label agrees with its file name. So only the justification was reworded.
+- Qinwen suggested aligning the diameter-over-time figure on the CO2 rise start (orange dashed). Applied to both Figure 1 (traces) and Figure 2 (heatmaps) for consistency; controls are put at 0 at their pseudo rise start (grey dashed line). `co2_sensor` keeps the frame clock, since it shows the sensor against the runs. `event_times` moved from `features.py` into `capillary_co2.py` for this (alias kept).
+- Effects worth knowing: the deep-KX 6-8 min constriction bin now clears p < 0.05 (−4.5%, CI −8.4 to −0.5%, p = 0.03), one of five bins, uncorrected; the report says so and keeps "not established". Light vs. deep onset is now the same (25 s both), and the responding-share gap no longer disappears without 0921M8 (73% vs. 89%). In the imager comparison, the share-responding split is now Yingshan below both others (Yingshan − Qinwen p = 0.045), not "neither differs from Qinwen". M4 joins the within-animal light/deep table (peak about the same, fewer sustained).
+- The noise-adjusted Stella-Yingshan gap and the per-imager depth Spearman r in the imager report are not in `imagers_summary.txt`; recomputed in scratch the same way (27 points p = 0.02; 24 points p = 0.006; r = −0.01 for Qinwen).
+- Verification:
+  - `python capillary_co2.py`, `features.py`, `feature_definitions.py`, `imagers.py`, `correlations.py`; summaries diffed against the previous run, and every changed number in the four reports checked against them. PDFs whose PNG didn't change (creation date only) restored.
+  - `python -m pytest -q tests`: 18 passed; `black -l 110 --check *.py tests`; `~/.local/venvs/treaty/bin/treaty validate .`
+
 ## 2026-12-14
 
 ### Correlation report: bodyweight as its own result (claude-opus-5-5, effort low)

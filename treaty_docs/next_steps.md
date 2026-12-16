@@ -7,21 +7,22 @@ Use this checklist alongside `work_log.md`.
 Active threads — read these first to know what work is in flight:
 
 - [Other imagers' data](#other-imagers-data-claude-opus-5-5-effort-low): Stella's and Yingshan's files compared with Qinwen's on 2026-12-10. They have no timing or sensor data. Next: send the report's questions to Mike, starting with timing.
-- [Deep KX complete](#deep-kx-complete-claude-opus-5-5-effort-low): all 9 deep-KX sessions analysed on 2026-12-11 under working assumptions. Figures and report layout revised on 2026-12-12 (lines stop at run breaks, four CO2 times, appendices). Next: Monday meeting with Mike and Qinwen, then the report's questions.
-- [Data overview and questions for Mike](#data-overview-and-questions-for-mike-claude-opus-5-5-effort-low): Qinwen (imager) answered most questions on 2026-12-09, and the analysis now applies his answers. Next: send him the follow-up questions (deep-KX control mismatch first). Settle the anesthesia measure with Mike.
+- [Deep KX complete](#deep-kx-complete-claude-opus-5-5-effort-low): all 9 deep-KX sessions analysed on 2026-12-11. Qinwen confirmed the session roles on 2026-12-16 (0920M4 → deep KX, applied; traces now aligned on the rise start). Next: the report's remaining questions (0921M7 ROIs, projection, segment choice).
+- [Data overview and questions for Mike](#data-overview-and-questions-for-mike-claude-opus-5-5-effort-low): Qinwen (imager) answered most questions on 2026-12-09 and the deep-KX roles on 2026-12-16, and the analysis applies his answers. Next: the remaining follow-ups (redose animal IDs, projection). Settle the anesthesia measure with Mike.
 - [Imager comparison and feature correlations](#imager-comparison-and-feature-correlations-claude-opus-5-5-effort-low): Mike's request of 2026-12-13. Definitions fixed, imager comparison done, and the correlation slice that needs no times done. Next: show Mike the imager report and send its questions (the 6 sessions that never recover, and the stack interval). `reports/` now holds four living reports, updated in place.
 
 When an agent (or human) creates or significantly updates a thread/plan here, include model + version, effort/thinking mode, and token budget (if known) in parentheses after the thread name or at the end of the status line, using the same compact convention as `work_log.md`.
 
 ## Deep KX complete (claude-opus-5-5, effort low)
 
-Status: Qinwen measured the 7 missing deep-KX sessions (file updated 2026-12-11). Analysed the same day: `reports/capillary_diam_response.md`. The collaborators see it on Monday (2026-12-14). Redose and the other imagers are on hold.
+Status: Qinwen measured the 7 missing deep-KX sessions (file updated 2026-12-11). Analysed the same day: `reports/capillary_diam_response.md`. Qinwen answered the session-role questions on 2026-12-16 (applied; groups now 4 + 4 light, 6 + 3 deep). Redose and the other imagers are on hold.
 
 Remaining work:
 
-- [ ] Get answers to the report's [questions](../reports/capillary_diam_response.md#questions): the deep-KX control roles (0921M7/M8 CO2, 0920M2 control), whether 0920M4 is light KX, and the 0921M7 v2/v4 ROIs (1.75×, 3×). If an answer differs, change `SESSION_ANES` / the metadata override and rerun.
-- [ ] A within-animal light-vs-deep comparison (M1, M6 got CO2 in both), with animal rather than session as the random effect.
-- [ ] Trends against anesthesia depth and baseline diameter, now that both groups have 5 CO2 mice.
+- [x] Deep-KX roles and 0920M4 (Qinwen, 2026-12-16): 0921M7/M8 CO2, 0920M2 control as assumed; 0920M4 is deep KX (applied). Qinwen's figure suggestion applied too: Figures 1-2 aligned on the CO2 rise start.
+- [ ] Get answers to the report's remaining [questions](../reports/capillary_diam_response.md#questions), first the 0921M7 v2/v4 ROIs (1.75×, 3×). Qinwen left room for Mike to comment on the figures.
+- [ ] A within-animal light-vs-deep comparison (M1, M4, M6 got CO2 in both), with animal rather than session as the random effect.
+- [ ] Trends against anesthesia depth and baseline diameter (4 light-KX and 6 deep-KX CO2 mice).
 - [ ] Ask Mike whether the four CO2 times (rise start, 9% on/off, below 1%) match how he thinks of CO2 on/off. All of them are our choices so far.
 
 ## Other imagers' data (claude-opus-5-5, effort low)
@@ -43,7 +44,7 @@ Remaining work:
 - [ ] Send Mike the 4 [CO2-timing questions](../experiment_background.md#what-we-dont-know-yet) (onset reference, 0831M2's stepped CO2, 9% floor / 13.4% top, gas off at recovery start), with the updated [capillary diameter response report](../reports/archived/capillary_diam_response_2026-12-09.md) figures. The CO2 definitions are in [`experiment_background.md`](../experiment_background.md#the-gas-what-10-co2-means).
 - [ ] When Mike or Qinwen answer an item in [`experiment_background.md`](../experiment_background.md#what-we-dont-know-yet) (dye, gas delivery, window/dura, depth setting, redose, projection, how segments were chosen), update it there. The projection and segment-choice questions are Q7–8 of [`capillary_diam_response.md`](../reports/capillary_diam_response.md#questions).
 - [x] Qinwen answered Q1–3, 5–7 and part of 8. Applied: 0903M9 excluded, vessels > 8 µm out, light-KX controls confirmed, sensor timing kept (±3 s).
-- [ ] Send Qinwen the [follow-up questions](../reports/archived/capillary_diam_response_2026-12-09.md#follow-up-questions): the deep-KX control mismatch (M7/M8 got CO2, M2 "Only Baseline"), the redose animal IDs, diameter-group cut-offs, and the projection type.
+- [ ] Send Qinwen the remaining [follow-up questions](../reports/archived/capillary_diam_response_2026-12-09.md#follow-up-questions): the redose animal IDs, diameter-group cut-offs, and the projection type. (The deep-KX control mismatch was answered 2026-12-16.)
 - [x] Deep-KX vessel measurements arrived 2026-12-11.
 - [ ] Waiting on Qinwen: which stack is missing in 0901M4 v7–v12.
 - [ ] Zoom with Mike: question 4 (anesthesia measure) is still open. He answered 9 (feature definitions): see [Response features](#response-features-claude-opus-5-5-effort-low).

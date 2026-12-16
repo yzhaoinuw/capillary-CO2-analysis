@@ -10,6 +10,16 @@ Update this log at the end of any substantive work session unless the user expli
 
 ## 2026-12-16
 
+### Mike's comments: onset rule trade-off and TIFF timing (claude-opus-5-5, effort low)
+
+- Mike (email via the user) saw more undershoot in deep KX, found the 2-in-a-row ≥ 2 SD onset late on his example (0902M6 v12), proposed 1 SD and/or a moving average with an interpolated onset, and said Stella's and Yingshan's stack times can come from the ThorImage TIFF metadata (on BOX, ~50 GB). His attachments are renamed `mike_*` in the project root and git-ignored.
+- Compared onset rules in scratch (not in the repo; fixed definitions unchanged). False alarms = share of all control capillaries with an onset; onset = median of light-KX CO2 mouse medians. 2-in-a-row ≥ 2 SD: 4% / 14% (light / deep controls), 64 s. 1 stack ≥ 1 SD: 61% / 88%, 33 s. 2-in-a-row ≥ 1 SD: 19% / 45%, 41 s. 3-stack mean crossing 2 SD, interpolated: 4% / 18%, 44 s. The 1-stack ≥ 2 SD row reproduces the report (22% / 55%), so the ≥ 1 SD rates are new rules, not a conflict.
+- Reply sent to Mike suggests the 3-stack-mean interpolated rule (caveat: the centred mean uses the next stack, so it can lead the raw data by half a stack); his call. Switch `feature_definitions` only once he agrees.
+- TIFF timing works: each ThorImage TIFF holds its own plane's OME `DeltaT` after the pixel data (read the whole file), so Experiment.xml plus the first-plane TIFF per timepoint (`ChanB_001_001_001_*.tif`) gives the stack interval. On the only session in our folder (Stella's M5, 24 Apr 2026) stacks are 47.9 s apart, not 30 s. That session matches no `.mat` session and is incomplete, so it isn't used. The reply asks Mike to copy those files per session to Mike_G/ with a folder → `.mat` session mapping.
+- Verification:
+  - scratch onset-rule comparison only (reproduces the report's 1-stack and 2-in-a-row rates); no repo code or results changed
+  - `~/.local/venvs/treaty/bin/treaty validate .`
+
 ### Qinwen's answers applied: 0920M4 is deep KX; traces aligned on the rise start (claude-opus-5-5, effort low)
 
 - Qinwen (via the user) confirmed the deep-KX roles assumed on 2026-12-11 (0921M7/M8 CO2, 0920M2 control) and answered the open one the other way: 0920M4 is a deep-KX CO2 session, so its "Light KX" metadata label is wrong and the file is right. `SESSION_ANES` is now empty; the mechanism stays for future exceptions. Groups: light KX 4 CO2 + 4 control, deep KX 6 CO2 + 3 control.

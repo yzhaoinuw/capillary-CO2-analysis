@@ -5,6 +5,8 @@ data/
 *.pptx
 mike_*.png
 mike_*.pdf
+# Imagers' measurement spreadsheets (e.g. Yingshan's Results_ROI*.xlsx)
+*.xlsx
 
 __pycache__/
 .pytest_cache/

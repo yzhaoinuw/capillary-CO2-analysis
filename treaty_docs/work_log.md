@@ -8,6 +8,22 @@ If today's date already has a `## YYYY-MM-DD` header at the top, add a new `###`
 
 Update this log at the end of any substantive work session unless the user explicitly asks not to document it. **The log records decisions about the project, not the content of the work produced** — the diff already says what changed. See [Work Log Discipline](treaty_conventions.md#work-log-discipline) for what counts as substantive and what to skip.
 
+## 2026-12-17
+
+### Yingshan's timeline and example file; follow-up questions sent (claude-opus-5-5, effort low)
+
+- Yingshan (email via the user): each session is 5 min air / 5 min CO2 / 10 min recovery, with the phases fixed in time while the number of stacks per phase varies; example 12 / 12 / 24. Measurements were made per capillary in Excel files (Measurements / ROIs / Tiffs folders on BOX); the user can't open the BOX links.
+- Her attachment `Results_ROI4.xlsx` (project root, now git-ignored via `*.xlsx`) is Shallow kx #10 (F4, 27 Apr 2026) v4, cell-for-cell identical to our export. That session is labelled "No Anesthesia" in its metadata and is left out of the imager comparison.
+- Row counts per phase in her sessions fit the timeline: 10 / 10 / 20 in 11 sessions (30 s per stack if the phases are 5 min), and 12 / 12 / 26-27 in the three 25 Apr sessions (M4, M7, M8; 25 s per stack). Baseline and CO2 counts are equal in every session. Stella's counts don't fit like this (6-14 per phase, short recoveries). Not applied yet: we wait for her to confirm, ideally checked against the TIFF frame times.
+- Her 10-min recoveries mean the recordings were not stopped early. So for her three sessions still 8-14% above baseline at the end (M7, M8, F3), the open question is whether the gas was really off.
+- Also found: "F6 redose" (Deep KX #2) is recorded as male, while every other F6 is female.
+- Two assumptions behind the 30 s / 25 s, now made explicit: stacks are evenly spaced within a session, and each session is one continuous recording (Qinwen's are three runs with breaks). The diameters can't test the second: a break between phases looks the same as a gas delay or a different label moment, and no file holds a time. Only her answer or the TIFF time stamps settle it. `imagers.py` uses its 30 s only for window lengths, so no reported result depends on either.
+- The five "No Anesthesia" sessions in her KX files (Shallow F6 2 Jun, F5 14 Jun, F4 27 Apr; Deep M2, M4 20 Aug) each have a `TotalAnesthesia` dose, so the metadata contradict themselves. They stay left out (`imagers.py`, hence also `correlations.py`). If they did get KX, Yingshan gains one light-KX and two deep-KX animals (deep KX: 1 → 3). If they were awake, they stay out: Mike's request covers KX only.
+- Reply sent to Yingshan (by the user) with 8 questions: confirm 30 s / 25 s per stack, one z-stack per frame, continuous recording, and why 25 Apr was faster; when CO2_10 starts and the gas delay; whether the gas was off in M7, M8, F3; whether the five sessions got anesthesia and at what level; F6's sex; whether M4 (25 Apr) and M4 (20 Aug) are different mice; the 4 shifted-header tables (may be the import, as her example is laid out correctly); BOX access or `Experiment.xml` plus first-plane TIFFs per session, which also give the imaging settings.
+- Verification:
+  - scratch only: attachment vs. `data/export_others/Shallow_kx_summary__m10__v04.csv` (max difference 0); phase row counts per session. No repo code or results changed.
+  - `~/.local/venvs/treaty/bin/treaty validate .`
+
 ## 2026-12-16
 
 ### Mike's comments: onset rule trade-off and TIFF timing (claude-opus-5-5, effort low)

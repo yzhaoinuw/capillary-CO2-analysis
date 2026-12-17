@@ -6,7 +6,7 @@ Use this checklist alongside `work_log.md`.
 
 Active threads — read these first to know what work is in flight:
 
-- [Other imagers' data](#other-imagers-data-claude-opus-5-5-effort-low): Stella's and Yingshan's files compared with Qinwen's on 2026-12-10. They have no timing or sensor data. Next: send the report's questions to Mike, starting with timing.
+- [Other imagers' data](#other-imagers-data-claude-opus-5-5-effort-low): Stella's and Yingshan's files compared with Qinwen's on 2026-12-10. They have no timing or sensor data. Yingshan sent her protocol (5 / 5 / 10 min) on 2026-12-17, and our follow-up questions went out the same day. Next: her answers; Stella's questions are still open.
 - [Deep KX complete](#deep-kx-complete-claude-opus-5-5-effort-low): all 9 deep-KX sessions analysed on 2026-12-11. Qinwen confirmed the session roles on 2026-12-16 (0920M4 → deep KX, applied; traces now aligned on the rise start). Next: the report's remaining questions (0921M7 ROIs, projection, segment choice).
 - [Data overview and questions for Mike](#data-overview-and-questions-for-mike-claude-opus-5-5-effort-low): Qinwen (imager) answered most questions on 2026-12-09 and the deep-KX roles on 2026-12-16, and the analysis applies his answers. Next: the remaining follow-ups (redose animal IDs, projection). Settle the anesthesia measure with Mike.
 - [Imager comparison and feature correlations](#imager-comparison-and-feature-correlations-claude-opus-5-5-effort-low): Mike's request of 2026-12-13. Definitions fixed, imager comparison done, and the correlation slice that needs no times done. Mike replied 2026-12-16 (onset too late; TIFF metadata for timing); our reply asks for the minimal TIFFs and suggests a moving-average onset. Next: his answer and the TIFFs. `reports/` now holds four living reports, updated in place.
@@ -33,6 +33,7 @@ Remaining work:
 
 - [ ] Send Mike the report's [questions](../reports/archived/other_imagers_and_updates_2026-12-10.md#questions-for-mike-and-the-imagers). Timing comes first: the original microscope files or the time per row, and the CO2 sensor logs.
 - [x] 10% line and heatmap lines: settled by the user on 2026-12-11. CO2 on/off = first / last sensor reading ≥ 9%, with notes; run breaks drawn as grey columns.
+- [ ] Yingshan (2026-12-17) gave a 5 / 5 / 10-min timeline; her row counts imply 30 s per stack (25 s on 25 Apr), assuming even spacing and one continuous recording. Follow-ups sent the same day (see the work log). When she answers: set the per-session stack interval, regroup the five "No Anesthesia" sessions if they got KX, and update the imager report.
 - [ ] Once timing is settled: load the label-only format in `capillary_co2.py` (row labels instead of `_cycles.csv` datasets, per-vessel diameter column names), with unique animal IDs across imagers and imager as a factor.
 
 ## Data overview and questions for Mike (claude-opus-5-5, effort low)

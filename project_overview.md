@@ -54,7 +54,7 @@ Describe the path from "user invokes the app" to "result". List each layer brief
 [`imagers.py`](imagers.py), `main()`; `--export` and `--others`. Imports all three above. Qinwen vs. Stella vs. Yingshan ([report](reports/imager_comparison.md)).
 
 - `session_table`/`session_group`: Mike's four groups from each session's metadata, Dura On only, with the reason a session is left out. `animal`: imager + name + birth date; names are never matched across imagers.
-- `other_vessels`: the other imagers' rows, timed by `row_seconds` (window lengths only; Yingshan's 30 s / 25 s are hers, Stella's assumed). `fix_metadata` applies the imager's corrections (`OTHERS_FIX`); `woke_recording` marks capillaries from recordings in which the mouse woke up (`OTHERS_WOKE`), which `load_all` drops unless `keep_woke`. `mean_column` finds the mean diameter by content, because 4 of Yingshan's tables have shifted headers. `band_middle`: Stella's depth is the bottom of the session's band.
+- `other_vessels`: the other imagers' rows, timed by `row_seconds` (window lengths only; Yingshan's 30 s / 25 s are Yingshan's own, Stella's assumed). `fix_metadata` applies the imager's corrections (`OTHERS_FIX`); `woke_recording` marks capillaries from recordings in which the mouse woke up (`OTHERS_WOKE`), which `load_all` drops unless `keep_woke`. `mean_column` finds the mean diameter by content, because 4 of Yingshan's tables have shifted headers. `band_middle`: Stella's depth is the bottom of the session's band.
 
 [`correlations.py`](correlations.py), `main()`; same options. Imports `imagers.py`.
 

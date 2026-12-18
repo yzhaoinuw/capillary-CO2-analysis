@@ -6,7 +6,7 @@ Use this checklist alongside `work_log.md`.
 
 Active threads — read these first to know what work is in flight:
 
-- [Other imagers' data](#other-imagers-data-claude-opus-5-5-effort-low): Stella's and Yingshan's files compared with Qinwen's on 2026-12-10. Yingshan answered on 2026-12-18 (timing confirmed, five sessions regrouped, waking recordings dropped; applied). Next: her five time features in seconds; Stella's questions are still open.
+- [Other imagers' data](#other-imagers-data-claude-opus-5-5-effort-low): Stella's and Yingshan's files compared with Qinwen's on 2026-12-10. Yingshan answered on 2026-12-18 (timing confirmed, five sessions regrouped, waking recordings dropped; applied). Follow-ups to Yingshan and questions to Stella sent 2026-12-18 (see the work log). Next: their answers; Yingshan's five time features in seconds.
 - [Deep KX complete](#deep-kx-complete-claude-opus-5-5-effort-low): all 9 deep-KX sessions analysed on 2026-12-11. Qinwen confirmed the session roles on 2026-12-16 (0920M4 → deep KX, applied; traces now aligned on the rise start). Next: the report's remaining questions (0921M7 ROIs, projection, segment choice).
 - [Data overview and questions for Mike](#data-overview-and-questions-for-mike-claude-opus-5-5-effort-low): Qinwen (imager) answered most questions on 2026-12-09 and the deep-KX roles on 2026-12-16, and the analysis applies his answers. Next: the remaining follow-ups (redose animal IDs, projection). Settle the anesthesia measure with Mike.
 - [Imager comparison and feature correlations](#imager-comparison-and-feature-correlations-claude-opus-5-5-effort-low): Mike's request of 2026-12-13. Definitions fixed, imager comparison done, and the correlation slice that needs no times done. Mike replied 2026-12-16 (onset too late; TIFF metadata for timing); our reply asks for the minimal TIFFs and suggests a moving-average onset. Next: his answer and the TIFFs. `reports/` now holds four living reports, updated in place.
@@ -31,10 +31,11 @@ Status: compared 2026-12-10 (`reports/archived/other_imagers_and_updates_2026-12
 
 Remaining work:
 
-- [ ] Send Mike the report's [questions](../reports/archived/other_imagers_and_updates_2026-12-10.md#questions-for-mike-and-the-imagers). Timing comes first: the original microscope files or the time per row, and the CO2 sensor logs.
+- [x] Other imagers' questions sent: Yingshan's answered 2026-12-18; Stella's sent directly 2026-12-18 (above).
 - [x] 10% line and heatmap lines: settled by the user on 2026-12-11. CO2 on/off = first / last sensor reading ≥ 9%, with notes; run breaks drawn as grey columns.
 - [x] Yingshan's answers (2026-12-18): 30 s per stack (25 s on 25 Apr), continuous, CO2 at the first labelled row; five sessions regrouped, F6 redose female, waking recordings dropped (user's call). Imager and correlations reports updated.
-- [ ] Ask Yingshan when each mouse woke (imager report question 9; a late wake-up would let the peak back in) and which ages are right for M2/M4 (0820) and 131 (question 10).
+- [ ] Waiting on Yingshan (asked 2026-12-18): when each waking mouse woke (a late wake-up would let the peak back in), the right ages for M2/M4 (0820) and 131, whether planes are acquired evenly through a stack, and whether Stella used the same gas setup.
+- [ ] Waiting on Stella (asked 2026-12-18): stack interval and continuity per session, what the first CO2 row marks, the three non-recovering sessions, whether the 7 "dura on" sessions really are (5 "Unknown" taken as dura off), the two "No Anesthesia" sessions, 236 as a control. When answered: set Stella's per-session `row_seconds`, apply the Dura / anesthesia answers, rerun `imagers.py` and `correlations.py`, update the imager report's questions. If the intervals can't be given: ask Mike to put `Experiment.xml` + the last `ChanB_001_001_001_*.tif` of each of Stella's 12 session folders on BlueHive.
 - [ ] Compute Yingshan's five time features in seconds (`row_seconds`, CO2 on = first labelled row) and add them to the imager comparison and correlations next to Qinwen's.
 - [ ] Ask Qinwen about his five April light-KX CO2 sessions (0422-0429) in the roster: not in our data.
 - [ ] Once timing is settled: load the label-only format in `capillary_co2.py` (row labels instead of `_cycles.csv` datasets, per-vessel diameter column names), with unique animal IDs across imagers and imager as a factor.

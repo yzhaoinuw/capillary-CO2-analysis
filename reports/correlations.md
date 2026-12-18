@@ -2,7 +2,7 @@
 
 *Last revised 2026-12-18. Code: [`correlations.py`](../correlations.py). Numbers: [`results/correlations_summary.txt`](../results/correlations_summary.txt), per slope [`correlations_slopes.csv`](../results/correlations_slopes.csv). Features as defined in the [supplement](feature_definitions.md). Preliminary: this is the part of the correlation analysis that needs neither the missing stack times nor a decision about pooling; what blocks the rest is in the [imager report](imager_comparison.md#what-the-next-step-can-and-cant-do-yet).*
 
-Five of the seven response features are times (onset, time of the peak, time dilated, time to recover, time of the undershoot). They can't be correlated across imagers yet, because Stella's files don't hold the time between stacks (Yingshan has now given hers, not yet used here). That leaves the two sizes: peak and undershoot. Several vessel and mouse properties can't be tested yet either, for other reasons; what is left out, and why, is in the [appendix](#what-is-not-in-this-report-and-why).
+Five of the seven response features are times (onset, time of the peak, time dilated, time to recover, time of the undershoot). They can't be correlated across imagers yet, because Stella's files don't hold the time between stacks (Yingshan has now given the times for Yingshan's sessions, not yet used here). That leaves the two sizes: peak and undershoot. Several vessel and mouse properties can't be tested yet either, for other reasons; what is left out, and why, is in the [appendix](#what-is-not-in-this-report-and-why).
 
 This report answers, for light-KX CO2 capillaries and each imager on its own:
 
@@ -93,7 +93,7 @@ The second trap also explains the one disagreeing interaction test (undershoot v
 
 | Not here | Why |
 |---|---|
-| Onset, time of peak, time dilated, time to recover, time of undershoot | Need the stack interval. Yingshan has given hers (30 s, 25 s on 25 Apr), so her data can join Qinwen's in seconds; that is the next step. Stella's is still missing ([question 2](imager_comparison.md#questions)). |
+| Onset, time of peak, time dilated, time to recover, time of undershoot | Need the stack interval. Yingshan has given it (30 s, 25 s on 25 Apr), so Yingshan's data can join Qinwen's in seconds; that is the next step. Stella's is still missing ([question 2](imager_comparison.md#questions)). |
 | Age, sex, anesthesia | Barely vary inside one imager's animals, so they need pooled data: Qinwen's and Stella's animals are all female, Qinwen's span 74–99 days, Stella has only light KX. |
 | Artery/vein side, branch order | Exist only in Yingshan's data (Qinwen 4% of vessels, Stella 0%); branch order on about 44 vessels in total. |
 | Controls (no-CO2 sessions) | They have no response to correlate. They stay the yardstick for the undershoot, as in the [supplement](feature_definitions.md#undershoot-only-meaningful-against-controls). |

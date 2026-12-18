@@ -5,13 +5,13 @@ definitions fixed on 2026-12-13); nothing is redefined here.
 
 Sessions: Dura On only, sorted by the metadata's AnesthesiaClassification into Mike's four groups (his slide 6):
 Baseline (no CO2), Light KX, Deep KX, Deep KX redosed. "No Anesthesia" and Dura "Unknown" sessions are listed and
-left out. Where the imager has corrected the metadata, OTHERS_FIX applies her answer first. Qinwen's sessions keep
+left out. Where the imager has corrected the metadata, OTHERS_FIX applies the imager's answer first. Qinwen's sessions keep
 capillary_co2's exclusions and anesthesia groups. Recordings in which the mouse woke up are left out (OTHERS_WOKE),
 as Qinwen's waking mouse is; the summary repeats the light-KX comparison with them kept.
 
 Stella's and Yingshan's rows have no times, only an Air / CO2_10 label (the gas switch, noted by hand; Mike's
 ppt). So this compares what needs no seconds: peak size, the share of capillaries that respond, baseline noise.
-To run the same feature code, their rows are given an interval (row_seconds): Yingshan's are confirmed by her
+To run the same feature code, their rows are given an interval (row_seconds): Yingshan's are confirmed by Yingshan
 (2026-12-18: 30 s, 25 s on 25 Apr 2026), Stella's are assumed 30 s. It only sets the length of the peak window
 after CO2 off and of the undershoot window, and no time from it is reported.
 
@@ -36,7 +36,7 @@ import feature_definitions as fd
 import features as fx
 
 OTHERS_ROW_S = (
-    30.0  # s per row: Yingshan's 10 / 10 / 20 rows for 5 / 5 / 10 min (she confirmed); Stella assumed
+    30.0  # s per row: Yingshan's 10 / 10 / 20 rows for 5 / 5 / 10 min (Yingshan confirmed); Stella assumed
 )
 OTHERS_ROW_S_DATE = {
     ("Yingshan", "25-Apr-2026"): 25.0

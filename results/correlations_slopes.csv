@@ -1,19 +1,19 @@
 feature,covariate,imager,unit,capillaries,animals,animals_informing,slope,ci_lo,ci_hi,p,spearman_r
 peak dilation,baseline diameter (um),Qinwen,vessel,110,4,4,1.045,-1.388,3.478,0.4,
 peak dilation,baseline diameter (um),Stella,vessel,55,4,4,-0.249,-1.488,0.989,0.693,
-peak dilation,baseline diameter (um),Yingshan,vessel,55,6,6,-1.344,-2.727,0.039,0.057,
+peak dilation,baseline diameter (um),Yingshan,vessel,41,6,6,0.552,-0.516,1.619,0.311,
 peak dilation,depth from the surface (um),Qinwen,vessel,110,4,4,1.178,-2.732,5.089,0.555,
 peak dilation,depth from the surface (um),Stella,vessel,55,4,1,-2.736,-4.113,-1.36,0.0,
-peak dilation,depth from the surface (um),Yingshan,vessel,55,6,6,0.762,-1.463,2.988,0.502,
+peak dilation,depth from the surface (um),Yingshan,vessel,41,6,6,-3.069,-6.291,0.153,0.062,
 peak dilation,bodyweight (g),Qinwen,animal,110,4,4,,,,0.75,0.4
 peak dilation,bodyweight (g),Stella,animal,55,4,4,,,,1.0,0.258
-peak dilation,bodyweight (g),Yingshan,animal,55,6,6,,,,0.2,0.638
+peak dilation,bodyweight (g),Yingshan,animal,41,6,6,,,,0.103,0.771
 undershoot,baseline diameter (um),Qinwen,vessel,110,4,4,-0.839,-2.081,0.403,0.185,
 undershoot,baseline diameter (um),Stella,vessel,55,4,4,0.367,-1.202,1.936,0.647,
-undershoot,baseline diameter (um),Yingshan,vessel,55,6,6,0.102,-1.263,1.467,0.884,
+undershoot,baseline diameter (um),Yingshan,vessel,41,6,6,0.52,-1.062,2.103,0.519,
 undershoot,depth from the surface (um),Qinwen,vessel,110,4,4,1.693,-0.291,3.677,0.094,
 undershoot,depth from the surface (um),Stella,vessel,55,4,1,-2.771,-4.609,-0.932,0.003,
-undershoot,depth from the surface (um),Yingshan,vessel,55,6,6,0.458,-1.665,2.58,0.673,
+undershoot,depth from the surface (um),Yingshan,vessel,41,6,6,1.794,-3.141,6.728,0.476,
 undershoot,bodyweight (g),Qinwen,animal,110,4,4,,,,0.75,0.4
 undershoot,bodyweight (g),Stella,animal,55,4,4,,,,1.0,-0.258
-undershoot,bodyweight (g),Yingshan,animal,55,6,6,,,,0.3,0.522
+undershoot,bodyweight (g),Yingshan,animal,41,6,6,,,,0.242,0.6

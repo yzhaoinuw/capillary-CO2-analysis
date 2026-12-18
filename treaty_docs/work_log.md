@@ -8,7 +8,33 @@ If today's date already has a `## YYYY-MM-DD` header at the top, add a new `###`
 
 Update this log at the end of any substantive work session unless the user explicitly asks not to document it. **The log records decisions about the project, not the content of the work produced** — the diff already says what changed. See [Work Log Discipline](treaty_conventions.md#work-log-discipline) for what counts as substantive and what to skip.
 
+## 2026-12-18
+
+### Yingshan's answers applied: regrouped sessions, waking recordings dropped (claude-opus-5-5, effort low)
+
+- Yingshan (email via the user) answered the 2026-12-17 questions; attachments in `Yingshan_spreadsheets/` (git-ignored): 4 corrected vessel tables and `Animal info -from Yingshan.xlsx` (one row per session, with a wake-up note). Confirmed: one stack per row, 30 s (25 s on 25 Apr, fewer averages), one continuous recording, gas switched right after the last baseline stack with negligible delay (pre-mixed 10% on a three-way connector), gas fully off in recovery. She has seen incomplete recovery under light KX before, cause unknown.
+- Applied in `imagers.py`: the five "No Anesthesia" sessions got KX (F6 0602, F5 0614, F4 0427 light; M2, M4 0820 deep, not redosed) and "F6 redose" is female (`OTHERS_FIX`); stack interval per session (`row_seconds`, 25 s on 25 Apr; changes no feature value). Her two M4s were already separate animals by birth date.
+- Decision (the user, 2026-12-18): drop recordings in which the mouse woke up (`OTHERS_WOKE`, from her roster: all of M7 0425, F5 0602, F3 0601; the 100-200 µm band of M4 0425 and F3 0427; 33 of 74 light-KX capillaries; M7 leaves as an animal), for consistency with Qinwen's 0903M9. When they woke isn't known, so the summary and imager report (appendix B) keep a waking-kept check, and question 9 asks when they woke. I had first suggested keeping them; the user asked why, given 0903M9 is dropped, and chose consistency.
+- Effects: Yingshan light KX 6 animals / 41 capillaries, peak +7.8%. Qinwen vs. Yingshan peak now holds per animal (no overlap; Mann-Whitney p = 0.010, Holm 0.06; Kruskal-Wallis 0.025). With waking kept it would be 0.042 / 0.077. Deep KX Yingshan 1 → 3 animals. Of the six non-recovering sessions, two of Yingshan's are waking recordings (left out); M8 and Stella's three remain. Correlations: Yingshan's peak-vs-diameter hint (−1.3, p = 0.06) is gone (+0.6, p = 0.31); a peak-vs-depth hint appears (−3.1 per 100 µm, p = 0.06); not findings.
+- Her corrected tables equal what `mean_column` finds (max difference 0), so no number changed; `mean_column` stays because the `.mat` is still shifted.
+- New open points: ages of M2/M4 (0820; roster 9.4 months vs. 6.2 from the `.mat` birth date) and 131 (6.5 vs. 5.3); not applied. Her timing makes her five time features computable in seconds: not done yet.
+- Checks 3-5 added to `imagers_summary.txt` (capillary-level responding share and per-imager depth Spearman; noise/peak-adjusted Yingshan-Stella gap; waking kept), so the report no longer quotes scratch numbers.
+- Verification:
+  - `python imagers.py`, `python correlations.py`; summaries diffed against the previous run, every changed number in `imager_comparison.md` and `correlations.md` checked against them; corrected tables vs. export in scratch (max difference 0); naive Yingshan bodyweight p recomputed in scratch (0.003).
+  - `python -m pytest -q tests`: 18 passed; `black -l 110 --check *.py tests`; `~/.local/venvs/treaty/bin/treaty validate .`
+
 ## 2026-12-17
+
+### Yingshan's BOX spreadsheets: animal roster and light-KX vessel sheet (claude-opus-5-5, effort low)
+
+- Two `.xlsx` from Yingshan's BOX link (project root, git-ignored): `Animal info currently.xlsx` (Qinwen's roster, last edited by Yingshan: one row per session for Qinwen and Yingshan) and `Light KX Miceinformation - LA 7-9-2026.xlsx` (one row per vessel for her light-KX and baseline-only sessions, 104 rows = the `.mat` vessels). Read in scratch only; nothing applied. Treat both as pending her confirmation.
+- They answer several of the questions sent to her: the five "No Anesthesia" sessions all got KX (0427F4, 0602F6, 0614F5 light; 0820M2, 0820M4 deep, "toe pinch before imaging, no redose"); 0901F6 is female (the `.mat` says male); M4 of 25 Apr and M4 of 20 Aug are different mice (surgery 25 Mar vs 24 Jun).
+- New and important: by the vessel sheet, 39 of the 70 vessels in her included light-KX sessions come from a recording in which the mouse woke up (all of M7, F5 0602, F3 0601; the 100-200 µm recording of M4 and of F3 0427). `imagers.py` doesn't look at wake-up, while for Qinwen a waking mouse (0903M9) is dropped. When they woke isn't recorded. Two of the three sessions still dilated at the end (M7, F3) woke, a possible link, not shown.
+- Each depth band (0-100, 100-200 µm) is its own recording, and each vessel's diameter is a max projection over a named range of planes (2 µm steps, 0.26 µm pixels, 3-frame averaging). The sheet also gives the KX injection time of day but no recording start, so no time since anesthesia yet.
+- Qinwen's rows in the roster swap 0903 M8/M9 (CO2 vs. control) and some deep-KX dates against the `.mat`. The sensor confirms the `.mat` (0903M9 reaches 9.9% CO2, M8 has no sensor log), so nothing changes. The roster also lists five April light-KX CO2 sessions of Qinwen's (0422-0429) that are not in our data.
+- Verification:
+  - scratch only (stdlib xlsx parse; compared with `data/export_others/_mice.csv`, `_meta.csv`, `results/imagers_sessions.csv`, the 0903 sensor in `data/export/_cycles.csv`). No repo code or results changed.
+  - `~/.local/venvs/treaty/bin/treaty validate .`
 
 ### Yingshan's timeline and example file; follow-up questions sent (claude-opus-5-5, effort low)
 

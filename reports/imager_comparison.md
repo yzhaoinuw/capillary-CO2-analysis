@@ -17,31 +17,16 @@ This report answers, for Dura On mice sorted by anesthesia:
 - **(1) With the animal as the unit, the gap holds against Yingshan only.** Every one of Qinwen's 4 animals peaks above every one of Yingshan's 6 (+13 to +22% against +4 to +11%; p = 0.01). Against Stella's 4 it is p = 0.11, and 4 animals each can't do better than p = 0.03. The share of capillaries that respond splits differently: Yingshan is below both others (p = 0.003 against Stella, 0.019 against Qinwen), which crosses the microscope line. So this is not one clean imager effect.
 - **(2) Two explanations are ruled out; three are not.** Sampling rate is ruled out: Qinwen's capillaries scored at half his rate still peak at +15%. So is depth: adding it to the model changes nothing. The three that remain all go with the imager: the animals (Qinwen's are wild-type females, 74–82 days old; Yingshan's are wild-type, 115–164 days, 2 of 6 male), the microscope, and, for Stella only, when CO2 reached the mouse.
 - **(3) Four sessions, three of Stella's and one of Yingshan's, are still 8–17% above baseline at the end of the recording.** None of Qinwen's are (−3% to +4%). Yingshan confirmed the gas was off and the recordings ran the full 10 min, and has seen incomplete recovery under light KX before, without a known cause. Two more of Yingshan's sessions that didn't recover are recordings in which the mouse woke up, and they are left out.
-- **(4) So: keep the imagers separate for now.** Mainly because Qinwen's animals respond more than Yingshan's even when each animal counts once, and because Stella's files still have no stack times. The reasons, in order, are under [Suggestions](#suggestions).
+- **(4) So: keep the imagers separate for now.** Mainly because Qinwen's animals respond more than Yingshan's even when each animal counts once, and because Stella's files still have no stack times. The reasons, in order, are under [Pooling](#pooling).
 - **(5) Only Qinwen has enough deep-KX and baseline animals to compare.** Yingshan has 3 deep-KX animals, 2 redosed and 1 baseline; Stella has none of these. Yingshan's deep-KX animals peak at +4% to +10%, within Qinwen's range.
 
 ![Peak per animal](../figures/imagers_peak_per_animal.png)
 
 *Figure 1. Mike's slide 6, with our definition of the peak. Each dot is an animal (Dura On): the median over its capillaries of the highest 3-stack average, relative to its own baseline. Dot size: number of capillaries. Bar: the median over animals of each imager.*
 
-## How the data were sorted
-
-Mike's four groups, from each session's own metadata (`AnesthesiaClassification`, `CO2Determination`), Dura On only. For Yingshan's sessions we applied Yingshan's corrections first: five sessions labelled "No Anesthesia" got KX (F6 2 Jun, F5 14 Jun and F4 27 Apr light; M2 and M4 20 Aug deep, not redosed), and "F6 redose" is the same female F6.
-
-| Group | Qinwen | Stella | Yingshan | Capillaries |
-|---|---|---|---|---|
-| Baseline (no CO2) | 5 animals | – | 1 | 178 |
-| Light KX | 4 | 4 | 6 | 206 |
-| Deep KX | 6 | – | 3 | 171 |
-| Deep KX, redosed | – | – | 2 | 16 |
-
-Capillaries are vessels ≤ 6 µm at baseline. 10 sessions are left out, all listed in the [numbers file](../results/imagers_summary.txt). Seven are Stella's (5 with Dura "Unknown", 2 "No Anesthesia"). Three are Qinwen's (2 with no vessel data, 1 in which the mouse woke up).
-
-Recordings in which the mouse woke up are left out for Yingshan too: 33 of Yingshan's 74 light-KX capillaries. Yingshan's animal list flags five such recordings: all of M7 (25 Apr), F5 (2 Jun) and F3 (1 Jun), and the 100–200 µm recording of M4 (25 Apr) and of F3 (27 Apr). Leaving them out removes M7, which leaves Yingshan 6 light-KX animals, not 7. [Appendix B](#appendix-b-with-the-waking-recordings-kept) shows the comparison with them kept.
-
-An animal imaged in several sessions of the same group is one dot, with its capillaries pooled. Animals are never matched across imagers: Yingshan's "M4" and Qinwen's "M4" are different mice with different birth dates.
-
 ## Results
+
+How the sessions were sorted into groups, Yingshan's corrections and the sessions left out are in the [data overview](data_overview.md#stellas-and-yingshans-sessions). In short: Dura On only, capillaries ≤ 6 µm at baseline, and recordings in which the mouse woke up left out (33 of Yingshan's 74 light-KX capillaries; [appendix A](#appendix-a-with-the-waking-recordings-kept) keeps them). An animal imaged in several sessions of the same group is one dot, with its capillaries pooled. Animals are never matched across imagers.
 
 ### Light KX, the only group all three imagers have
 
@@ -77,25 +62,29 @@ Because the responding rule uses z, a quieter baseline makes a vessel easier to 
 | Qinwen vs. Yingshan | **0.010** | 0.13 |
 | Stella vs. Yingshan | 0.35 | 0.07 |
 
-Qinwen's and Yingshan's animals don't overlap at all: Qinwen's range from +13% to +22%, Yingshan's from +4% to +11%. Stella's (+7% to +14%) overlap both. Six pairs were compared, and corrected for that, Qinwen vs. Yingshan would be p = 0.06 ([Holm correction](#terms-explained)). The mixed model's smaller p-values come from the 206 capillaries, which are not independent replicates of an imager.
+Qinwen's and Yingshan's animals don't overlap at all: Qinwen's range from +13% to +22%, Yingshan's from +4% to +11%. Stella's (+7% to +14%) overlap both. Six pairs were compared, and corrected for that, Qinwen vs. Yingshan would be p = 0.06 (Holm correction<sup>[1](#1-holm-correction)</sup>). The mixed model's smaller p-values come from the 206 capillaries, which are not independent replicates of an imager.
 
-### Two explanations that don't hold
+### Sampling rate and depth
+
+Neither explains the gap.
 
 **Sampling rate.** Stella and Yingshan image more slowly (Yingshan: one stack per 25–30 s; Qinwen: ~22 s), so they could miss the peak. Scoring Qinwen's light-KX capillaries at every other stack (~44 s apart, slower than either of them) lowers the median animal's peak from +15.7% to +15.2% and the responding share from 89% to 84%. That is under a tenth of the peak gap.
 
 **Depth.** Stella images in 100 µm bands down to 300 µm; Qinwen images 30–160 µm, Yingshan 26–200 µm, both with a median of 90 µm. Adding depth to the model leaves both imager differences unchanged, and depth itself has no clear effect (−0.8% per 100 µm, CI −2.8 to +1.2). Within Qinwen's and Stella's data the peak doesn't track depth (Spearman r = −0.01 and 0.06). Within Yingshan's it weakly does (r = −0.38: deeper capillaries peak less; p = 0.06 in the [correlations report](correlations.md#baseline-diameter-and-depth)). Since Yingshan's capillaries sit at the same median depth as Qinwen's, that can't explain the gap between them.
 
-### Three that can't be ruled out
+### The animals, the microscope and CO2 timing
+
+These three can't be ruled out, because each goes with the imager.
 
 - **The animals.** Qinwen's light-KX mice are wild-type, 74–82 days old, all female. Stella's are Prox1 and THY1, 42–195 days. Yingshan's are wild-type, 115–164 days, 2 of 6 male. Imager, strain, age and sex vary together, so none of them can be separated from the others in this data.
 - **The microscope.** Different scope and settings. Yingshan's sessions differ from one another only in the number of averages per image, which sets the stack interval. Stella's and Yingshan's files hold no zoom, pixel size or z-step, so resolution can't be compared. Their baseline noise is as low as Qinwen's or lower, so the measurements aren't noisier.
 - **When CO2 reached the mouse, for Stella only.** Qinwen has a sensor, which shows the gas arriving ~17 s after the valve. Stella has a hand-written label that probably marks the gas switch. If it comes earlier than the real arrival, Stella's baseline includes some already-dilating stacks and the peak comes out smaller. For Yingshan this is ruled out: the 10% mix was set up on a three-way connector during baseline and switched in right after the last baseline stack, so Yingshan's first CO2 row is when the mouse starts breathing CO2.
 
+### Return to baseline after CO2
+
 ![Traces](../figures/imagers_traces.png)
 
 *Figure 2. Mike's slide 5, in stacks rather than seconds. Each line is an animal (the median of its capillaries per stack), thick while the rows are labelled CO2.*
-
-### Six sessions never come back to baseline
 
 Over the last 10 stacks of each recording, Qinwen's CO2 sessions sit within −3% to +4% of baseline. Six of the others don't (waking recordings included here, to show them):
 
@@ -110,23 +99,19 @@ Over the last 10 stacks of each recording, Qinwen's CO2 sessions sit within −3
 
 For Yingshan's three the usual explanations don't apply: Yingshan confirmed the gas was fully off, and each recording ran the full 10 min of recovery. In two of them the mouse woke up, and a waking mouse's vessels widen, as Qinwen's 0903M9 did. That may explain them; when they woke is not recorded. M8 didn't wake, and its +10% is unexplained. Yingshan reports seeing incomplete recovery under light KX in some experiments, without a known reason.
 
-For Stella's three, either CO2 was still flowing after the "Air" label returned, or the recording ended before recovery: their row counts are too short for 10 min ([appendix](#what-timing-information-exists)). Qinwen's recoveries take 30–70 s, so 19–38 stacks is plenty of time if the gas is really off. Until this is explained, the undershoot and recovery features can't be computed for Stella's three and Yingshan's M8.
+For Stella's three, either CO2 was still flowing after the "Air" label returned, or the recording ended before recovery: their row counts are too short for 10 min ([data overview](data_overview.md#what-timing-information-exists)). Qinwen's recoveries take 30–70 s, so 19–38 stacks is plenty of time if the gas is really off. Until this is explained, the undershoot and recovery features can't be computed for Stella's three and Yingshan's M8.
 
-### The other groups
-
-Only Qinwen has a real sample. Yingshan's 3 deep-KX animals peak at +10%, +9% and +4%, within the range of Qinwen's 6 (median +11%). The two redosed animals peak at −1% and +3%, with 0% and 25% of capillaries responding: the flat response Mike's slide 6 notes for "no toe pinch response". Qinwen's 5 no-CO2 animals peak at +0% to +7% (that is drift and noise, not a response: see the [supplement](feature_definitions.md#peak-size-3-stack-average-in-relative-diameter)), Yingshan's one at −1%.
-
-## Suggestions
+### Pooling
 
 1. **Keep the imagers separate for now.** The reasons, most important first:
    1. **The imager has not been shown not to matter.** Qinwen's light-KX capillaries peak 7–10 points above Stella's and Yingshan's, against responses of 8–16%. With capillaries nested in animals both gaps are significant (p = 0.007 and < 0.001). With the animal as the unit, the gap to Yingshan holds (p = 0.01: no overlap between the animals). The gap to Stella does not (p = 0.11), but with 4 animals per imager a rank test reaches p < 0.05 only if every one of Qinwen's animals lies above every one of Stella's. The share responding also differs, along a different line (Yingshan below the other two).
    2. **Stella's times can't be put on a clock yet.** Onset, time of the peak, time dilated, time to recover and time of the undershoot need the stack interval. Yingshan's is now known (30 s per stack, 25 s on 25 Apr, one continuous recording), so Yingshan's five time features can be computed in seconds, at a coarser resolution than Qinwen's ~22 s. Stella's can't, so only Stella's peak size and undershoot size can be pooled.
-   3. **Open data questions could change the comparison itself.** Three of Stella's sessions and Yingshan's M8 never return to baseline. Stella's CO2 label may mark the valve rather than the gas reaching the mouse, which would shift Stella's baseline and peak ([Questions](#questions) 1 and 3).
+   3. **Open data questions could change the comparison itself.** Three of Stella's sessions and Yingshan's M8 never return to baseline. Stella's CO2 label may mark the valve rather than the gas reaching the mouse, which would shift Stella's baseline and peak ([data overview, questions 12 and 14](data_overview.md#questions)).
    4. **The mouse properties go with the imager.** Only Yingshan has male mice, only Stella has Prox1/THY1 mice (and only in light KX), and Qinwen's animals span just 74–99 days. In a pooled model, an effect of sex, strain or age is partly an imager effect. This doesn't rule out pooling, but it decides how to pool (next point).
 2. **Once the answers come back clean, pool with the imager in the model** as a random effect, rather than assuming it has no effect. That uses all 14 light-KX animals while letting the data say how much the imager matters.
 3. **Pool light KX first.** Deep KX is mostly Qinwen's (6 animals against Yingshan's 3), and the baselines nearly all his.
 
-## What the next step can and can't do yet
+### What limits the correlations
 
 The next step is to correlate the seven response features with seven properties of the vessel and the mouse. Three separate things limit that, and only the first is about pooling.
 
@@ -144,7 +129,7 @@ The next step is to correlate the seven response features with seven properties 
 | Sex | **all female** | **all female** | 4 M / 5 F | **Yingshan only** |
 | Artery / vein side | see below | see below | see below | **Yingshan only** |
 
-Sex is the clearest case: every one of Qinwen's and Stella's animals is female, so the only male/female contrast in the whole dataset is inside Yingshan's 9 animals. Pooling is what makes that covariate testable, but pooled, sex is also partly a stand-in for the imager. Age has one open point: the birth date of Yingshan's 131, a mouse that came from Stella ([question 8](#questions)).
+Sex is the clearest case: every one of Qinwen's and Stella's animals is female, so the only male/female contrast in the whole dataset is inside Yingshan's 9 animals. Pooling is what makes that covariate testable, but pooled, sex is also partly a stand-in for the imager. Age has one open point: the birth date of Yingshan's 131, a mouse that came from Stella ([data overview, question 18](data_overview.md#questions)).
 
 **3. The artery/vein annotation is almost absent outside Yingshan's data.** Of all the vessels in the files:
 
@@ -158,57 +143,48 @@ A branch order above 0 is recorded for 23 of Qinwen's and 21 of Yingshan's vesse
 
 **What can be done right now, with no new information:** peak size and undershoot size against baseline diameter, depth and bodyweight, run separately for each imager ([correlations report](correlations.md)). All three covariates vary within every imager, so no pooling is needed. Whether the three imagers give the *same relationship* is also a sharper test of whether the imager matters than comparing group averages: if a 1 µm larger capillary responds the same way in all three datasets, that is real evidence they can be pooled.
 
+### The other groups
+
+Only Qinwen has a real sample. Yingshan's 3 deep-KX animals peak at +10%, +9% and +4%, within the range of Qinwen's 6 (median +11%). The two redosed animals peak at −1% and +3%, with 0% and 25% of capillaries responding: the flat response Mike's slide 6 notes for "no toe pinch response". Qinwen's 5 no-CO2 animals peak at +0% to +7% (that is drift and noise, not a response: see the [supplement](feature_definitions.md#peak-size-3-stack-average-in-relative-diameter)), Yingshan's one at −1%.
+
+## Caveats
+
+- **Few animals:** 4, 4 and 6 in light KX. The mixed model's p-values count capillaries, which are not independent replicates of an imager; the animal-level tests are the honest unit, and with 4 animals a rank test can't go below p = 0.03.
+- **The imager goes with the animals and the microscope.** Strain, age, sex and microscope all differ between imagers, so none of them can be separated from the imager in this data ([The animals, the microscope and CO2 timing](#the-animals-the-microscope-and-co2-timing)).
+- **Stella's timing is assumed:** rows 30 s apart and the CO2 label as CO2 on ([assumptions](#assumptions-made-to-run-the-analysis) 2–3). They set only the length of the peak and undershoot windows here.
+- **Waking recordings are left out on our call** ([assumption](#assumptions-made-to-run-the-analysis) 7). With them kept the conclusions hold, but the animal-level evidence weakens ([appendix A](#appendix-a-with-the-waking-recordings-kept)).
+
 ## Questions
 
-1. **Stella's three sessions that don't recover** (736 at 0–100 and 200–300 µm, 738 at 100–200 µm): was CO2 still on, or did the recording stop early? This decides whether their recovery and undershoot can be used at all.
-2. **Stack interval for Stella's sessions,** per session if it varies. Without it, none of Stella's time features (onset, time to peak, recovery) can be compared with the others. Stella's `.mat` files hold no timestamp of any kind (see [What timing information exists](#what-timing-information-exists)), so this has to come from Stella or from the original microscope files.
-3. **What does Stella's CO2 label mark**: when the valve was opened, or when CO2 reached the mouse? Qinwen's sensor shows the gas arriving ~17 s after the valve, and vessels start widening ~30 s after that.
-4. **Dura status** of Stella's 5 "Unknown" sessions, and whether Stella's 2 "No Anesthesia" sessions are mislabelled (Yingshan's five were). Together that is 7 of the 28 sessions of the other two imagers.
-5. **Imaging settings** (objective, zoom, pixel size, z-step) for each imager, to tell resolution apart from a real difference.
-6. **Is a gap of this size expected?** All of Qinwen's light-KX animals peak above all of Yingshan's (+13 to +22% against +4 to +11%). If the two set-ups are expected to agree within a few percent, something in the microscope, the animals or the protocol differs.
-7. **Stella's 236 (100–200 µm)** is marked "Only Baseline" in its metadata, but 11 of its rows are labelled CO2_10. Is it a control? (It is left out here for a different reason: Dura "Unknown".)
-8. **Is Yingshan's 131 Stella's 131, and when was it born?** Yingshan got mouse 131 (deep KX, redosed, 7 Sep) from Stella. Stella's light-KX 131 (Jun–Jul) is probably the same mouse. The birth dates disagree: 9 Feb 2026 in Stella's file, 28 Mar in Yingshan's, and about 8 Mar from the cage card (6 weeks old on arrival, 19 Apr). Yingshan defers to Stella's records. The two sessions are in different groups, so no comparison here counts the mouse twice. The birth date matters once age is a covariate.
+1. **Is a gap of this size expected?** All of Qinwen's light-KX animals peak above all of Yingshan's (+13 to +22% against +4 to +11%). If the two set-ups are expected to agree within a few percent, something in the microscope, the animals or the protocol differs.
+
+The questions about Stella's and Yingshan's data (the sessions that don't recover, Stella's stack interval and CO2 label, Dura status, imaging settings, Stella's 236, mouse 131) are [questions 12–18 of the data overview](data_overview.md#questions).
 
 ## Appendix
 
-### What timing information exists
-
-We checked every field of the `.mat` files, not only what our export reads. For Stella's and Yingshan's sessions there is **no timestamp anywhere**:
-
-- `ReadTables`, which holds Qinwen's frame clock, CO2 sensor log and HR/RESP, is the string `"NA"` in all 18 of their sessions.
-- Their per-vessel tables have no time column: an Air / CO2_10 label, a row index, the mean diameter, its SD, and the individual line measurements.
-- The metadata gives the date (`DateOfImaging`) and the hour (`RecordingTime`, e.g. "3 PM"), nothing finer.
-
-**Yingshan has filled the gap for Yingshan's sessions** (2026-12-18). Each row is one complete z-stack, with the same image size and z-stack settings in every session. Each session is one continuous recording from baseline through CO2 to recovery. Stacks are 30 s apart (10 / 10 / 20 rows for the 5 / 5 / 10-min protocol), and 25 s on 25 Apr (12 / 12 / 26–27 rows), where fewer averages were used per image. Within a stack the planes are taken one after another at a constant rate, with no pause between stacks, so a capillary's time within its stack follows from its planes, as for Qinwen's.
-
-For Stella's sessions only indirect clues exist:
-
-- **Stella's folder names state the protocol**, e.g. `20260612_M738THY1_5minsair_5minsco2_10minsreco_100-200`. One session fits it exactly: 738 has 10 air / 10 CO2 / 20 recovery rows for 5 / 5 / 10 min, which is **30 s per row**. The others don't: 736 (100-200 µm) has 6 / 7 / 11 rows, 236 has 11 / 11 / 8, 130 has 11 / 8 / 11. In those the recovery is far too short for 10 min at any interval that fits the CO2 period, which fits the finding that [three of Stella's sessions never return to baseline](#six-sessions-never-come-back-to-baseline): the recording appears to have been stopped early.
-- The original microscope files would carry frame times. Mike offered in his slides to track down the ECG/RESP originals; the same may be possible for the imaging metadata.
-
-### Assumptions made to run this
+### Assumptions made to run the analysis
 
 | # | Assumption | Why |
 |---|---|---|
 | 1 | Each row of Stella's and Yingshan's tables is one z-stack, like Qinwen's. | Mike's slide 9; confirmed by Yingshan for Yingshan's data. |
 | 2 | Rows are 30 s apart (Yingshan's 25 Apr sessions: 25 s). | Yingshan's are Yingshan's own figures. Stella's 30 s is assumed from the one session of Stella's that fits its protocol. Only used to set the length of the window after CO2 (about 2 min for the peak, 10 min for the undershoot); no time computed from it is reported here. |
-| 3 | The CO2 label's first and last row are CO2 on and off. | The only marker in their files. Yingshan confirmed it for Yingshan's sessions, with a negligible gas delay. For Stella see question 3. |
+| 3 | The CO2 label's first and last row are CO2 on and off. | The only marker in their files. Yingshan confirmed it for Yingshan's sessions, with a negligible gas delay. For Stella see [data overview, question 14](data_overview.md#questions). |
 | 4 | The metadata's `AnesthesiaClassification` decides the group, except where the imager corrected it. | Yingshan corrected five sessions (2026-12-18). In every other session kept, the label agrees with the file name. In Qinwen's data, the one session where the two disagreed (0920M4) followed the file, per Qinwen. |
-| 5 | Same imager + same name + same birth date = one animal; different imagers are never the same animal. | Mouse names collide between imagers with different birth dates. Yingshan confirmed that the two M4s are different mice and that the F6 sessions are one mouse. One likely exception: Yingshan's 131 came from Stella (question 8). |
+| 5 | Same imager + same name + same birth date = one animal; different imagers are never the same animal. | Mouse names collide between imagers with different birth dates. Yingshan confirmed that the two M4s are different mice and that the F6 sessions are one mouse. One likely exception: Yingshan's 131 came from Stella ([data overview, question 18](data_overview.md#questions)). |
 | 6 | Yingshan's one "Baseline only" session has CO2 at the same rows as Yingshan's other sessions (10–19). | It has no CO2 label; this gives it a matched window, as Qinwen's controls get. |
-| 7 | Recordings in which the mouse woke up are left out. | Our call, to treat Yingshan's data as Qinwen's 0903M9 (left out on Qinwen's advice). Yingshan's animal list flags the recordings. When each mouse woke wasn't recorded; in two of them (M7 25 Apr, F3 1 Jun) the images stayed stable throughout, so those mice may only have started to wake near the end. All five stay out. See [appendix B](#appendix-b-with-the-waking-recordings-kept). |
+| 7 | Recordings in which the mouse woke up are left out. | Our call, to treat Yingshan's data as Qinwen's 0903M9 (left out on Qinwen's advice). Yingshan's animal list flags the recordings. When each mouse woke wasn't recorded; in two of them (M7 25 Apr, F3 1 Jun) the images stayed stable throughout, so those mice may only have started to wake near the end. All five stay out. See [appendix A](#appendix-a-with-the-waking-recordings-kept). |
 
-### Data problem found
+### Data problem that would change this report's numbers
 
-In 4 of Yingshan's 263 vessel tables in the `.mat` files, the column headers don't line up with the data: Shallow kx #1 v4 and #2 v5 and Deep KX #4 v1 have one index column too many, and Shallow kx #8 v16 is missing one. Left alone, Shallow kx #2 v5 would have scored as a 4.4× dilation, because its "baseline" was the frame numbers 1, 2, 3, …. The script finds the mean diameter by content instead: it is the column equal to the average of that row's individual line measurements (to within 0.0006 µm; in the other columns the mismatch is thousands of times larger). It lists the four tables in the [numbers file](../results/imagers_summary.txt).
-
-Yingshan has since sent corrected spreadsheets for all four. Their mean diameters equal the ones the script found, row for row, so no number here changes.
+In 4 of Yingshan's vessel tables the column headers are shifted against the data, so the `Mean` column is not the mean. The script finds the mean diameter by content, so no number here is affected; Yingshan's corrected spreadsheets agree. Details: [data overview](data_overview.md#data-problems).
 
 ### Terms explained
 
-**Holm correction.** When several comparisons are made, some come out small by chance. Holm's method multiplies the smallest p by the number of comparisons, the next by one fewer, and so on; a p that stays below 0.05 survives.
+#### 1. Holm correction
 
-### Appendix B: with the waking recordings kept
+When several comparisons are made, some come out small by chance. Holm's method multiplies the smallest p by the number of comparisons, the next by one fewer, and so on; a p that stays below 0.05 survives.
+
+### Appendix A: with the waking recordings kept
 
 *What it is:* the light-KX comparison rerun with Yingshan's five waking recordings back in (7 animals, 74 capillaries). *Why:* leaving them out is our call, not Yingshan's, and when the mice woke isn't known. *How to read it:* if the conclusions hold either way, the exclusion doesn't matter for them.
 

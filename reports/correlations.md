@@ -1,6 +1,6 @@
 # What the CO2 response depends on: the part we can answer today
 
-*Last revised 2026-12-18. Code: [`correlations.py`](../correlations.py). Numbers: [`results/correlations_summary.txt`](../results/correlations_summary.txt), per slope [`correlations_slopes.csv`](../results/correlations_slopes.csv). Features as defined in the [supplement](feature_definitions.md). Preliminary: this is the part of the correlation analysis that needs neither the missing stack times nor a decision about pooling; what blocks the rest is in the [imager report](imager_comparison.md#what-the-next-step-can-and-cant-do-yet).*
+*Last revised 2026-12-21. Code: [`correlations.py`](../correlations.py). Numbers: [`results/correlations_summary.txt`](../results/correlations_summary.txt), per slope [`correlations_slopes.csv`](../results/correlations_slopes.csv). Features as defined in the [supplement](feature_definitions.md). Preliminary: this is the part of the correlation analysis that needs neither the missing stack times nor a decision about pooling; what blocks the rest is in the [imager report](imager_comparison.md#what-limits-the-correlations).*
 
 Five of the seven response features are times (onset, time of the peak, time dilated, time to recover, time of the undershoot). They can't be correlated across imagers yet, because Stella's files don't hold the time between stacks (Yingshan has now given the times for Yingshan's sessions, not yet used here). That leaves the two sizes: peak and undershoot. Several vessel and mouse properties can't be tested yet either, for other reasons; what is left out, and why, is in the [appendix](#what-is-not-in-this-report-and-why).
 
@@ -24,13 +24,13 @@ This report answers, for light-KX CO2 capillaries and each imager on its own:
 
 ## Results
 
-Light KX, CO2 capillaries: Qinwen 110 capillaries in 4 animals, Stella 55 in 4, Yingshan 41 in 6. Recordings in which the mouse woke up are left out, as in the [imager report](imager_comparison.md#how-the-data-were-sorted).
+Light KX, CO2 capillaries: Qinwen 110 capillaries in 4 animals, Stella 55 in 4, Yingshan 41 in 6. Recordings in which the mouse woke up are left out, as in the imager report ([data overview](data_overview.md#stellas-and-yingshans-sessions)).
 
 ### Baseline diameter and depth
 
 These vary from capillary to capillary, so each is a slope within the animals (mixed model, [Methodology](#methodology)), in percentage points of the feature.
 
-| Feature | Covariate | Qinwen | Stella | Yingshan | Same slope?[^same-slope] |
+| Feature | Covariate | Qinwen | Stella | Yingshan | Same slope?<sup>[1](#1-same-slope-test)</sup> |
 |---|---|---|---|---|---|
 | Peak | per 1 µm baseline diameter | +1.0 (p = 0.40) | −0.2 (p = 0.69) | +0.6 (p = 0.31) | p = 0.75 |
 | Peak | per 100 µm depth | +1.2 (p = 0.56) | −2.7 (*see [Methodology](#methodology)*) | −3.1 (p = 0.06) | p = 0.19 |
@@ -80,12 +80,18 @@ Fitted the naive way, with every capillary as an independent point, two results 
 
 The second trap also explains the one disagreeing interaction test (undershoot vs. depth, p = 0.004): it is Stella's single animal against the other two imagers, not three imagers disagreeing.
 
+## Caveats
+
+- **4–6 animals per imager.** A real effect of the size expected would not be detectable, so the nulls here are untested relationships, not evidence of none.
+- **Fitted naively, two results look significant.** Both are artefacts of counting capillaries as independent, or of Stella's depth resting on one animal ([Methodology](#methodology)).
+- **No correction for multiplicity** over the 22 tests ([model formulas](#model-formulas)). The only small p-values are those artefacts, so correcting would not change the conclusion.
+
 ## Questions
 
-1. **Yingshan's artery/vein flags are almost all "vein"** (127 venous, 17 arterial, 3 unknown). Is that a real classification, or a default that was never changed? It matters because this is the only dataset where the artery/vein covariate exists at all.
-2. **Would Qinwen and Stella classify their vessels?** Qinwen has 24 of 537 vessels classified and Stella none. Without that, the artery/vein question can only ever be answered in Yingshan's animals.
-3. **Is depth measured the same way by all three?** Stella records one band per session (we use the band's middle, 50/150/250 µm), Qinwen and Yingshan record a depth per vessel. If Stella could give per-vessel depths, Stella's data would contribute to the depth question instead of being confounded with the session.
-4. **Can more animals be added?** The honest limit here is 4–6 per imager. Everything in this report would change character with 10–15.
+1. **Would Qinwen and Stella classify their vessels?** Qinwen has 24 of 537 vessels classified and Stella none. Without that, the artery/vein question can only ever be answered in Yingshan's animals.
+2. **Can more animals be added?** The honest limit here is 4–6 per imager. Everything in this report would change character with 10–15.
+
+Questions about the data behind this report (Yingshan's artery/vein flags, how depth is measured) are [questions 19–20 of the data overview](data_overview.md#questions).
 
 ## Appendix
 
@@ -93,7 +99,7 @@ The second trap also explains the one disagreeing interaction test (undershoot v
 
 | Not here | Why |
 |---|---|
-| Onset, time of peak, time dilated, time to recover, time of undershoot | Need the stack interval. Yingshan has given it (30 s, 25 s on 25 Apr), so Yingshan's data can join Qinwen's in seconds; that is the next step. Stella's is still missing ([question 2](imager_comparison.md#questions)). |
+| Onset, time of peak, time dilated, time to recover, time of undershoot | Need the stack interval. Yingshan has given it (30 s, 25 s on 25 Apr), so Yingshan's data can join Qinwen's in seconds; that is the next step. Stella's is still missing ([data overview, question 13](data_overview.md#questions)). |
 | Age, sex, anesthesia | Barely vary inside one imager's animals, so they need pooled data: Qinwen's and Stella's animals are all female, Qinwen's span 74–99 days, Stella has only light KX. |
 | Artery/vein side, branch order | Exist only in Yingshan's data (Qinwen 4% of vessels, Stella 0%); branch order on about 44 vessels in total. |
 | Controls (no-CO2 sessions) | They have no response to correlate. They stay the yardstick for the undershoot, as in the [supplement](feature_definitions.md#undershoot-only-meaningful-against-controls). |
@@ -102,4 +108,8 @@ The second trap also explains the one disagreeing interaction test (undershoot v
 
 Per imager, `feature ~ covariate + (1 | animal)` with the covariate centred within the animal (vessel-level covariates), or Spearman over per-animal medians with an exact permutation p-value (bodyweight). Shared-slope test: likelihood ratio between models with and without a covariate × imager interaction. Features in relative diameter, never z, as the [supplement](feature_definitions.md) sets out. The 18 per-imager tests and 4 shared-slope tests are reported without correction for multiplicity. The only small p-values are the artefacts explained under [Methodology](#methodology), so correcting would not change the conclusion.
 
-[^same-slope]: One test per row, over all three imagers. The null hypothesis is that they **share one slope**; the alternative is that each has its own (likelihood-ratio test between the two fits). A small p means at least one imager's slope differs, without saying which. A large p means no evidence that they differ, which with 4–6 animals per imager is not proof that they agree. The p next to each imager's slope tests something else: whether that slope is zero.
+### Terms explained
+
+#### 1. Same-slope test
+
+One test per row, over all three imagers. The null hypothesis is that they **share one slope**; the alternative is that each has its own (likelihood-ratio test between the two fits). A small p means at least one imager's slope differs, without saying which. A large p means no evidence that they differ, which with 4–6 animals per imager is not proof that they agree. The p next to each imager's slope tests something else: whether that slope is zero.

@@ -11,11 +11,12 @@ The goal is per-vessel response measures relative to baseline: diameter over tim
 - CO2 times come from the sensor log: the rise start (when it leaves room air) and the ~10% period, from the first to the last reading ≥ 9%. Dilation onsets are timed from the rise start.
 - CO2 dilates capillaries under both light and deep KX: the median responding capillary peaks at +19% (light) and +17% (deep), and no control capillary shows sustained dilation. A small dip below baseline after CO2 is not yet distinguishable from the drift in controls.
 
-**Write-ups for Mike** live in [`reports/`](reports/) — four living reports, one per purpose, updated in place ([index](reports/README.md)):
+**Write-ups for Mike** live in [`reports/`](reports/) — five living reports, one per purpose, updated in place ([index](reports/README.md)):
 
 | Report | What it answers | Numbers |
 |---|---|---|
-| [`capillary_diam_response.md`](reports/capillary_diam_response.md) | the measurements: diameter over time and the CO2 sensor, by anesthesia group | [`summary.txt`](results/summary.txt), [`features_summary.txt`](results/features_summary.txt) |
+| [`data_overview.md`](reports/data_overview.md) | the data: what each imager's files hold, the raw traces per mouse and the CO2 sensor, data problems, open questions about the data | [`summary.txt`](results/summary.txt), [`co2_timing.csv`](results/co2_timing.csv) |
+| [`capillary_diam_response.md`](reports/capillary_diam_response.md) | light vs. deep KX, and constriction after CO2, with the first-pass rules | [`summary.txt`](results/summary.txt), [`features_summary.txt`](results/features_summary.txt) |
 | [`feature_definitions.md`](reports/feature_definitions.md) | how each response feature is measured, and why where it differs from Mike's proposal | [`feature_definitions.txt`](results/feature_definitions.txt) |
 | [`imager_comparison.md`](reports/imager_comparison.md) | whether Qinwen, Stella and Yingshan get the same answer | [`imagers_summary.txt`](results/imagers_summary.txt) |
 | [`correlations.md`](reports/correlations.md) | what the response depends on: features vs. vessel and mouse properties | [`correlations_summary.txt`](results/correlations_summary.txt) |
@@ -60,6 +61,6 @@ python -m pytest -q tests
 ## Method in brief
 
 - Relative diameter = each stack's `Mean_microns_` ÷ that vessel's mean over the baseline run.
-- CO2 rise start = the first reading of the sensor's unbroken climb from room air (≥ 0.1%); dilation onsets are timed from it. CO2 on/off = the first and last reading ≥ 9% (the ~10% CO2 period); peak and recovery are timed from the end. The gas valve times are not recorded. Sessions that peak under 10%, plateau outside 9–11% or rise slowly get a note. The imaging runs are recording starts and stops, not gas events: see [`experiment_background.md`](experiment_background.md). Definitions: [`experiment_background.md`](experiment_background.md#the-gas-what-10-co2-means); per-session times: `results/co2_timing.csv`.
+- CO2 rise start = the first reading of the sensor's unbroken climb from room air (≥ 0.1%); dilation onsets are timed from it. CO2 on/off = the first and last reading ≥ 9% (the ~10% CO2 period); peak and recovery are timed from the end. The gas valve times are not recorded. Sessions that peak under 10%, plateau outside 9–11% or rise slowly get a note. The imaging runs are recording starts and stops, not gas events: see [`background.md`](background.md). Definitions: [`reports/feature_definitions.md`](reports/feature_definitions.md#the-four-co2-times); per-session times: `results/co2_timing.csv`.
 - "Dilates" = above baseline + 3 SD (the vessel's own baseline SD) for 3 stacks in a row during the CO2 run. "Undershoot" = below baseline − 3 SD for 3 stacks in a row, from the 5th recovery stack on.
 - Exclusions: 6 vessels in 20260901M4 have one row fewer than there are stacks, so they can't be timed. 20260903M9 woke up at ~17.5 min and is left out.

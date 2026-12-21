@@ -10,6 +10,19 @@ Update this log at the end of any substantive work session unless the user expli
 
 ## 2026-12-21
 
+### Reports restructured under the updated analysis-reports skill, branch `restructure` (claude-opus-5-5, effort low)
+
+- The user asked to apply the updated `analysis-reports` skill (`minimalistic-writing-skills`) to the existing docs, restructuring only, nothing deleted. Three choices put to the user, all taken as recommended (2026-12-21):
+  - **New `reports/data_overview.md`, built by moving:** Qinwen's session counts and group confirmations, the per-mouse traces and heatmaps (they answered the capillary report's old question 1), the sensor as recorded, the other imagers' sorting and timing information, the data problems, and every open question about the data set (20, one list, only copy). Reports keep only interpretation questions and link to the overview's numbers.
+  - **`experiment_background.md` → `background.md`,** with its data numbers (counts, heart rate, sensor readings) moved to the overview, the detrending check to the supplement, and its open-question list to the overview. AGENTS.md's rule that the background holds the open questions changed to match the skill.
+  - **The four CO2 times are defined once, in `feature_definitions.md`** (summary table, appendix with the merged reasoning from the capillary report and the background, Mike's CO2-timing questions under its Questions).
+- Per report: Caveats added where missing (imager, correlations, supplement); content headings instead of slanted ones ("Two explanations that don't hold" → "Sampling rate and depth", etc.); the imager report's Suggestions and "What the next step can and can't do yet" became Results subsections under question 4; Appendix B → A (the only side check); the Holm note and the correlations same-slope footnote became numbered "Terms explained" entries (no Markdown footnotes). The capillary report is now "light vs. deep KX" with two questions.
+- Corrected in passing: the background's stale "11 of 20 sessions have measured vessels" (now 18 of 20, from `summary.txt`) and its description of the fitted onset as current; `project_overview.md` pointed to the archived 2026-12-09 report as current.
+- Not changed, flagged to the user: the sensor bullet "fitted onset ~33 s, first clear crossing ~53 s" (moved as is; not in a results file, and differs from the capillary report's 25 s median of mouse medians); imager question "imaging settings" and "files hold no pixel size" although the 2026-12-18 session found 0.26 µm for both; `next_steps.md`'s broken `#response-features…` anchor (predates this branch).
+- Verification:
+  - Scratch link checker over all live Markdown: every link and anchor resolves (except the pre-existing one above). Scratch sentence check: every sentence of the old five docs is present in the new set or was reworded, renumbered or corrected as above.
+  - `~/.local/venvs/treaty/bin/treaty validate .` (no code changed, so no tests or rerun).
+
 ### Yingshan's follow-up answers: waking recordings stay out; 131 likely shared with Stella (claude-opus-5-5, effort low)
 
 - Yingshan (email via the user) answered the 2026-12-18 follow-ups. Wake times were not recorded (continuous imaging); M7 (25 Apr) and F3 (1 Jun) looked stable throughout, perhaps waking only near the end. M2/M4 (0820): the `.mat` birth date is right (6.2 months), the roster wrong, so nothing changes. Planes are acquired at a constant rate with no pause between stacks, so capillaries can be timed within their stack. The gas-setup question for Stella's data went unanswered.

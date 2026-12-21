@@ -6,6 +6,8 @@ Use this checklist alongside `work_log.md`.
 
 Active threads — read these first to know what work is in flight:
 
+- Reports restructure (claude-opus-5-5, effort low): on branch `restructure` (2026-12-21), the docs follow the updated `analysis-reports` skill: new `reports/data_overview.md`, `background.md`, CO2 times in the supplement. Next: the user's review, then merge into `main`; settle the flagged points in the 2026-12-21 work log entry.
+
 - [Other imagers' data](#other-imagers-data-claude-opus-5-5-effort-low): Stella's and Yingshan's files compared with Qinwen's on 2026-12-10. Yingshan answered on 2026-12-18 (timing confirmed, five sessions regrouped, waking recordings dropped; applied). Yingshan answered the follow-ups on 2026-12-21 (plane pacing even; wake times not recorded, all five waking recordings stay out). Next: Stella's answers (sent 2026-12-18, plus 131's identity and birth date), then the five time features in seconds for both in one pass.
 - [Deep KX complete](#deep-kx-complete-claude-opus-5-5-effort-low): all 9 deep-KX sessions analysed on 2026-12-11. Qinwen confirmed the session roles on 2026-12-16 (0920M4 → deep KX, applied; traces now aligned on the rise start). Next: the report's remaining questions (0921M7 ROIs, projection, segment choice).
 - [Data overview and questions for Mike](#data-overview-and-questions-for-mike-claude-opus-5-5-effort-low): Qinwen (imager) answered most questions on 2026-12-09 and the deep-KX roles on 2026-12-16, and the analysis applies his answers. Next: the remaining follow-ups (redose animal IDs, projection). Settle the anesthesia measure with Mike.
@@ -20,7 +22,7 @@ Status: Qinwen measured the 7 missing deep-KX sessions (file updated 2026-12-11)
 Remaining work:
 
 - [x] Deep-KX roles and 0920M4 (Qinwen, 2026-12-16): 0921M7/M8 CO2, 0920M2 control as assumed; 0920M4 is deep KX (applied). Qinwen's figure suggestion applied too: Figures 1-2 aligned on the CO2 rise start.
-- [ ] Get answers to the report's remaining [questions](../reports/capillary_diam_response.md#questions), first the 0921M7 v2/v4 ROIs (1.75×, 3×). Qinwen left room for Mike to comment on the figures.
+- [ ] Get answers to the remaining [data questions](../reports/data_overview.md#questions) on Qinwen's sessions (1–6), first the 0921M7 v2/v4 ROIs (1.75×, 3×), and the capillary report's [control-drift question](../reports/capillary_diam_response.md#questions). Qinwen left room for Mike to comment on the figures.
 - [ ] A within-animal light-vs-deep comparison (M1, M4, M6 got CO2 in both), with animal rather than session as the random effect.
 - [ ] Trends against anesthesia depth and baseline diameter (4 light-KX and 6 deep-KX CO2 mice).
 - [ ] Ask Mike whether the four CO2 times (rise start, 9% on/off, below 1%) match how he thinks of CO2 on/off. All of them are our choices so far.
@@ -46,8 +48,8 @@ Status: first pass done 2026-12-09. Qinwen's answers applied the same day. Repor
 
 Remaining work:
 
-- [ ] Send Mike the 4 [CO2-timing questions](../experiment_background.md#what-we-dont-know-yet) (onset reference, 0831M2's stepped CO2, 9% floor / 13.4% top, gas off at recovery start), with the updated [capillary diameter response report](../reports/archived/capillary_diam_response_2026-12-09.md) figures. The CO2 definitions are in [`experiment_background.md`](../experiment_background.md#the-gas-what-10-co2-means).
-- [ ] When Mike or Qinwen answer an item in [`experiment_background.md`](../experiment_background.md#what-we-dont-know-yet) (dye, gas delivery, window/dura, depth setting, redose, projection, how segments were chosen), update it there. The projection and segment-choice questions are Q7–8 of [`capillary_diam_response.md`](../reports/capillary_diam_response.md#questions).
+- [ ] Send Mike the 4 [CO2-timing questions](../reports/feature_definitions.md#questions) (onset reference, 0831M2's stepped CO2, 9% floor / 13.4% top, gas off at recovery start), with the [data overview](../reports/data_overview.md) figures. The CO2 definitions are in the [supplement](../reports/feature_definitions.md#the-four-co2-times).
+- [ ] When Mike or Qinwen answer an item in the [data overview's questions](../reports/data_overview.md#questions) (dye, gas delivery, window/dura, depth setting, redose, projection, how segments were chosen), update it there, and [`background.md`](../background.md) if it changes the description.
 - [x] Qinwen answered Q1–3, 5–7 and part of 8. Applied: 0903M9 excluded, vessels > 8 µm out, light-KX controls confirmed, sensor timing kept (±3 s).
 - [ ] Send Qinwen the remaining [follow-up questions](../reports/archived/capillary_diam_response_2026-12-09.md#follow-up-questions): the redose animal IDs, diameter-group cut-offs, and the projection type. (The deep-KX control mismatch was answered 2026-12-16.)
 - [x] Deep-KX vessel measurements arrived 2026-12-11.
@@ -61,13 +63,13 @@ Status: Mike's request of 2026-12-13 (via the user). Done the same day: the 7 fe
 
 Remaining work:
 
-- [ ] Send the imager report's [questions](../reports/imager_comparison.md#questions). The two that block the rest: the 6 sessions still 8-17% above baseline at the end, and the stack interval per session. Also tell Yingshan about the 4 vessel tables with shifted headers.
+- [ ] Send the imager report's [question](../reports/imager_comparison.md#questions) and the data overview's [questions 12–20](../reports/data_overview.md#questions). The two that block the rest: the 6 sessions still 8-17% above baseline at the end, and the stack interval per session. Also tell Yingshan about the 4 vessel tables with shifted headers.
 - [ ] Decide with Mike whether to pool. Recommendation in the report: not yet; when pooling, imager as a random effect. Light KX is the only group with all three imagers.
 - [ ] Mike's reply on the onset rule (sent 2026-12-16; suggested a 3-stack mean crossing 2 SD, interpolated). If he agrees: change `feature_definitions.vessel_features`, update its report's onset section and rerun everything.
 - [ ] Waiting on Mike: Experiment.xml + first-plane TIFFs per session (Stella, Yingshan) under Mike_G/, with a folder → `.mat` session mapping. Then read each TIFF's OME `DeltaT` for the stack interval.
 - [ ] Once the stack interval is known: time features for Stella's and Yingshan's sessions, then redo the imager comparison with onset, time to peak and recovery.
 - [x] First correlation slice done 2026-12-13 (`correlations.py`, `reports/correlations.md`): nothing established, imagers do not disagree.
-- [ ] The remaining correlations, in the order feasibility allows ([what blocks what](../reports/imager_comparison.md#what-the-next-step-can-and-cant-do-yet)): first peak size and undershoot size against baseline diameter, depth and bodyweight, per imager — no pooling and no times needed, and agreement between imagers is itself evidence they can be pooled. Then, once the stack interval arrives, the five timing features. Sex, age and anesthesia need pooling to be testable at all (Qinwen's and Stella's animals are all female; Qinwen's span 74-99 days; Stella has only light KX). Artery/vein side exists only in Yingshan's data (Qinwen 4% of vessels, Stella 0%), and branch order in ~44 vessels overall.
+- [ ] The remaining correlations, in the order feasibility allows ([what blocks what](../reports/imager_comparison.md#what-limits-the-correlations)): first peak size and undershoot size against baseline diameter, depth and bodyweight, per imager — no pooling and no times needed, and agreement between imagers is itself evidence they can be pooled. Then, once the stack interval arrives, the five timing features. Sex, age and anesthesia need pooling to be testable at all (Qinwen's and Stella's animals are all female; Qinwen's span 74-99 days; Stella has only light KX). Artery/vein side exists only in Yingshan's data (Qinwen 4% of vessels, Stella 0%), and branch order in ~44 vessels overall.
 - [ ] Rewrite `features.py` on `feature_definitions.vessel_features` once the 2026-12-11 report is superseded; drop the model fit.
 - [ ] Not done yet: the median over `Line` columns instead of `Mean_microns_` (robust to bad lines). A continuous anesthesia covariate from HR/RESP, if Mike agrees.
 

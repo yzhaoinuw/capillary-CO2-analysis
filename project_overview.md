@@ -10,11 +10,11 @@ Two steps: [`export_mat.m`](export_mat.m) (MATLAB) flattens the `.mat` files int
 
 ## Data Conventions
 
-The experiment itself (what 10% CO2 means, the runs and breaks, z-stacks, depth bands, Vasometrics, the biology) is explained in [`experiment_background.md`](experiment_background.md). What the code assumes:
+The experiment itself (what 10% CO2 means, the runs and breaks, z-stacks, depth bands, Vasometrics, the biology) is explained in [`background.md`](background.md). What the code assumes:
 
 - **Run = `dataset`** 1 / 2 / 3 = baseline / CO2 (a 2nd baseline in controls) / recovery. The breaks between runs are not imaged; the figures show them as grey columns.
 - **Row = stack = time point.** `VasometricExcel` row i is the i-th stack of the session across all runs, timed from `_cycles.csv`. Times are s from the first baseline frame. `capillary_co2.py` uses the stack midpoint (`t`); `features.py` uses the middle of the vessel's depth band within the stack (`t_v`, from the ROI path), assuming plane 1 is imaged first.
-- **CO2 times come from the sensor log** (2 readings per s, sharing 1-s time stamps: keep both). There are no valve times. `co2_rise_s` = first reading of the unbroken climb ≥ `CO2_RISE_PCT` (0.1%); `co2_on_s` / `co2_off_s` = first / last reading ≥ `CO2_LO_PCT` (9%). Onsets are timed from the rise start; peak and recovery from `co2_off_s`. Controls get pseudo times from the CO2 sessions' median offsets to the run boundaries. Definitions: [`experiment_background.md`](experiment_background.md#the-gas-what-10-co2-means); per-session times: `results/co2_timing.csv`.
+- **CO2 times come from the sensor log** (2 readings per s, sharing 1-s time stamps: keep both). There are no valve times. `co2_rise_s` = first reading of the unbroken climb ≥ `CO2_RISE_PCT` (0.1%); `co2_on_s` / `co2_off_s` = first / last reading ≥ `CO2_LO_PCT` (9%). Onsets are timed from the rise start; peak and recovery from `co2_off_s`. Controls get pseudo times from the CO2 sessions' median offsets to the run boundaries. Definitions: [`reports/feature_definitions.md`](reports/feature_definitions.md#the-four-co2-times); per-session times: `results/co2_timing.csv`.
 - **Relative diameter** = `Mean_microns_` ÷ the vessel's dataset-1 mean; capillary = baseline ≤ `MAX_CAPILLARY_UM` (6 µm).
 
 ## Active Runtime Path
@@ -67,7 +67,7 @@ Describe the path from "user invokes the app" to "result". List each layer brief
 
 - `results/summary.txt`: every number in one text file. `vessel_summary.csv`, `mouse_summary.csv`, `co2_timing.csv` and `response_latencies.csv` hold the tables. From `features.py`: `features_summary.txt`, `vessel_features.csv`, `constriction_matched.csv`. From `feature_definitions.py`: `feature_definitions.txt`. From `imagers.py`: `imagers_summary.txt`, `imagers_animals.csv`, `imagers_sessions.csv`. From `correlations.py`: `correlations_summary.txt`, `correlations_slopes.csv`.
 - `figures/heatmaps_relative_diameter`, `traces_relative_diameter`, `co2_sensor`; from `features.py`: `features_group_traces`, `features_example_fits`, `features_normalization`, `features_constriction`; from `feature_definitions.py`: `feature_definitions_example`; from `imagers.py`: `imagers_peak_per_animal`, `imagers_traces`; from `correlations.py`: `correlations_slopes` (`.png`, `.pdf`).
-- `reports/`: dated write-ups, written by hand from `results/` and `figures/`.
+- `reports/`: living write-ups, written by hand from `results/` and `figures/`.
 
 ## Repo Structure Map
 
@@ -76,7 +76,7 @@ capillary-CO2-analysis/
 |- AGENTS.md
 |- CLAUDE.md                 # pointer to AGENTS.md
 |- project_overview.md
-|- experiment_background.md  # the experiment and the biology, plain terms (authored)
+|- background.md             # the experiment and the biology, plain terms (authored)
 |- README.md
 |- export_mat.m              # .mat -> CSV (MATLAB)
 |- capillary_co2.py          # the analysis: loading, overview tables and figures
@@ -88,7 +88,7 @@ capillary-CO2-analysis/
 |- data/export/              # CSV export (git-ignored, regenerate)
 |- results/                  # tables + summary.txt (tracked)
 |- figures/                  # PNG/PDF (tracked)
-|- reports/                  # dated write-ups (Markdown)
+|- reports/                  # living write-ups (Markdown)
 |- treaty_docs/
 |  |- treaty_conventions.md
 |  |- next_steps.md
@@ -127,8 +127,8 @@ Applies to any repo with codegen, migrations, lockfiles, compiled assets, extrac
 
 - [`export_mat.m`](export_mat.m): generates `data/export/`.
 - [`capillary_co2.py`](capillary_co2.py), [`features.py`](features.py), [`feature_definitions.py`](feature_definitions.py) and [`imagers.py`](imagers.py): generate `results/` and `figures/`.
-- [`reports/`](reports/): hand-written; quote numbers from `results/`. Four living reports, one per purpose, updated in place; superseded ones go to `reports/archived/`. Conventions: `AGENTS.md` (Project-Specific Reminders, Reports).
-- [`experiment_background.md`](experiment_background.md): hand-written; update it when Mike or Qinwen answer one of its open questions.
+- [`reports/`](reports/): hand-written; quote numbers from `results/`. Five living reports, one per purpose (the data overview first), updated in place; superseded ones go to `reports/archived/`. Conventions: `AGENTS.md` (Project-Specific Reminders, Reports).
+- [`background.md`](background.md): hand-written, no results; open questions live in the [data overview](reports/data_overview.md#questions).
 
 ### Derived — never hand-edit; regenerate instead
 
@@ -160,8 +160,8 @@ Exported CSV columns are documented at the top of [`export_mat.m`](export_mat.m)
 If you only want to understand the current product, read files in this order:
 
 1. [`README.md`](README.md)
-2. [`experiment_background.md`](experiment_background.md): the experiment and the biology in plain terms
-3. [`reports/archived/capillary_diam_response_2026-12-09.md`](reports/archived/capillary_diam_response_2026-12-09.md): what the data look like and the open questions
+2. [`background.md`](background.md): the experiment and the biology in plain terms
+3. [`reports/data_overview.md`](reports/data_overview.md): what the data look like and the open questions
 4. [`results/summary.txt`](results/summary.txt): the current numbers
 5. [`capillary_co2.py`](capillary_co2.py): top docstring, then `main`
 6. [`treaty_docs/next_steps.md`](treaty_docs/next_steps.md)
@@ -170,7 +170,7 @@ If you only want to understand the current product, read files in this order:
 
 Not blockers, just places where intent would help future agents:
 
-- The full list for Mike is in the [report](reports/archived/capillary_diam_response_2026-12-09.md#questions-for-mike). Those that change the code:
+- The full list of open questions about the data is in the [data overview](reports/data_overview.md#questions). Those that change the code:
 - Which mice are the same animal across light/deep/redose sessions (repeated-measures design?).
 - Whether the "Only Baseline" sessions 0831M3 and 0902M7 really had no CO2.
 - Frame clock vs. `TiffDataset.startTime` (~20 s apart) as the true run start.

@@ -1,6 +1,6 @@
 # Does the imager change the CO2 response? Qinwen vs. Stella vs. Yingshan
 
-*Last revised 2026-12-18. Code: [`imagers.py`](../imagers.py). Numbers: [`results/imagers_summary.txt`](../results/imagers_summary.txt), per animal [`imagers_animals.csv`](../results/imagers_animals.csv), per session [`imagers_sessions.csv`](../results/imagers_sessions.csv). Features as defined in the [supplement](feature_definitions.md). The data organization follows Mike's slides; Yingshan's sessions follow Yingshan's corrections of 2026-12-18.*
+*Last revised 2026-12-21. Code: [`imagers.py`](../imagers.py). Numbers: [`results/imagers_summary.txt`](../results/imagers_summary.txt), per animal [`imagers_animals.csv`](../results/imagers_animals.csv), per session [`imagers_sessions.csv`](../results/imagers_sessions.csv). Features as defined in the [supplement](feature_definitions.md). The data organization follows Mike's slides; Yingshan's sessions follow Yingshan's corrections of 2026-12-18.*
 
 This report answers, for Dura On mice sorted by anesthesia:
 
@@ -144,7 +144,7 @@ The next step is to correlate the seven response features with seven properties 
 | Sex | **all female** | **all female** | 4 M / 5 F | **Yingshan only** |
 | Artery / vein side | see below | see below | see below | **Yingshan only** |
 
-Sex is the clearest case: every one of Qinwen's and Stella's animals is female, so the only male/female contrast in the whole dataset is inside Yingshan's 9 animals. Pooling is what makes that covariate testable, but pooled, sex is also partly a stand-in for the imager. Age has its own problem in Yingshan's data: for three animals the birth date in the file and the age in Yingshan's animal list disagree ([question 10](#questions)).
+Sex is the clearest case: every one of Qinwen's and Stella's animals is female, so the only male/female contrast in the whole dataset is inside Yingshan's 9 animals. Pooling is what makes that covariate testable, but pooled, sex is also partly a stand-in for the imager. Age has one open point: the birth date of Yingshan's 131, a mouse that came from Stella ([question 8](#questions)).
 
 **3. The artery/vein annotation is almost absent outside Yingshan's data.** Of all the vessels in the files:
 
@@ -167,9 +167,7 @@ A branch order above 0 is recorded for 23 of Qinwen's and 21 of Yingshan's vesse
 5. **Imaging settings** (objective, zoom, pixel size, z-step) for each imager, to tell resolution apart from a real difference.
 6. **Is a gap of this size expected?** All of Qinwen's light-KX animals peak above all of Yingshan's (+13 to +22% against +4 to +11%). If the two set-ups are expected to agree within a few percent, something in the microscope, the animals or the protocol differs.
 7. **Stella's 236 (100–200 µm)** is marked "Only Baseline" in its metadata, but 11 of its rows are labelled CO2_10. Is it a control? (It is left out here for a different reason: Dura "Unknown".)
-8. **Animal identity across imagers.** Mouse 131 appears for both Stella and Yingshan with different birth dates, and several of Yingshan's names (M2, M4, M7, M8) are also Qinwen's. We treat imager + name + birth date as the animal and never match across imagers; please confirm. Sessions from one animal must not be counted as independent.
-9. **When did Yingshan's mice wake up** in the five flagged recordings? If it was after the peak window (about 2 min after CO2 off), their peak and share responding could be used, and only their recovery would be lost.
-10. **Ages of three of Yingshan's mice.** Yingshan's animal list gives M2 and M4 (20 Aug) as 9.4 months old, but the file's birth date (12 Feb 2026) makes them 6.2. For 131 (7 Sep) it is 6.5 against 5.3 months. The other animals agree. Which is right? This matters once age is a covariate.
+8. **Is Yingshan's 131 Stella's 131, and when was it born?** Yingshan got mouse 131 (deep KX, redosed, 7 Sep) from Stella. Stella's light-KX 131 (Jun–Jul) is probably the same mouse. The birth dates disagree: 9 Feb 2026 in Stella's file, 28 Mar in Yingshan's, and about 8 Mar from the cage card (6 weeks old on arrival, 19 Apr). Yingshan defers to Stella's records. The two sessions are in different groups, so no comparison here counts the mouse twice. The birth date matters once age is a covariate.
 
 ## Appendix
 
@@ -181,7 +179,7 @@ We checked every field of the `.mat` files, not only what our export reads. For 
 - Their per-vessel tables have no time column: an Air / CO2_10 label, a row index, the mean diameter, its SD, and the individual line measurements.
 - The metadata gives the date (`DateOfImaging`) and the hour (`RecordingTime`, e.g. "3 PM"), nothing finer.
 
-**Yingshan has filled the gap for Yingshan's sessions** (2026-12-18). Each row is one complete z-stack, with the same image size and z-stack settings in every session. Each session is one continuous recording from baseline through CO2 to recovery. Stacks are 30 s apart (10 / 10 / 20 rows for the 5 / 5 / 10-min protocol), and 25 s on 25 Apr (12 / 12 / 26–27 rows), where fewer averages were used per image.
+**Yingshan has filled the gap for Yingshan's sessions** (2026-12-18). Each row is one complete z-stack, with the same image size and z-stack settings in every session. Each session is one continuous recording from baseline through CO2 to recovery. Stacks are 30 s apart (10 / 10 / 20 rows for the 5 / 5 / 10-min protocol), and 25 s on 25 Apr (12 / 12 / 26–27 rows), where fewer averages were used per image. Within a stack the planes are taken one after another at a constant rate, with no pause between stacks, so a capillary's time within its stack follows from its planes, as for Qinwen's.
 
 For Stella's sessions only indirect clues exist:
 
@@ -196,9 +194,9 @@ For Stella's sessions only indirect clues exist:
 | 2 | Rows are 30 s apart (Yingshan's 25 Apr sessions: 25 s). | Yingshan's are Yingshan's own figures. Stella's 30 s is assumed from the one session of Stella's that fits its protocol. Only used to set the length of the window after CO2 (about 2 min for the peak, 10 min for the undershoot); no time computed from it is reported here. |
 | 3 | The CO2 label's first and last row are CO2 on and off. | The only marker in their files. Yingshan confirmed it for Yingshan's sessions, with a negligible gas delay. For Stella see question 3. |
 | 4 | The metadata's `AnesthesiaClassification` decides the group, except where the imager corrected it. | Yingshan corrected five sessions (2026-12-18). In every other session kept, the label agrees with the file name. In Qinwen's data, the one session where the two disagreed (0920M4) followed the file, per Qinwen. |
-| 5 | Same imager + same name + same birth date = one animal; different imagers are never the same animal. | Mouse names collide between imagers with different birth dates. Yingshan confirmed that the two M4s are different mice and that the F6 sessions are one mouse. |
+| 5 | Same imager + same name + same birth date = one animal; different imagers are never the same animal. | Mouse names collide between imagers with different birth dates. Yingshan confirmed that the two M4s are different mice and that the F6 sessions are one mouse. One likely exception: Yingshan's 131 came from Stella (question 8). |
 | 6 | Yingshan's one "Baseline only" session has CO2 at the same rows as Yingshan's other sessions (10–19). | It has no CO2 label; this gives it a matched window, as Qinwen's controls get. |
-| 7 | Recordings in which the mouse woke up are left out. | Our call (2026-12-18), to treat Yingshan's data as Qinwen's 0903M9 (left out on Qinwen's advice). Yingshan's animal list flags the recordings but not when the mouse woke; see question 9 and [appendix B](#appendix-b-with-the-waking-recordings-kept). |
+| 7 | Recordings in which the mouse woke up are left out. | Our call, to treat Yingshan's data as Qinwen's 0903M9 (left out on Qinwen's advice). Yingshan's animal list flags the recordings. When each mouse woke wasn't recorded; in two of them (M7 25 Apr, F3 1 Jun) the images stayed stable throughout, so those mice may only have started to wake near the end. All five stay out. See [appendix B](#appendix-b-with-the-waking-recordings-kept). |
 
 ### Data problem found
 

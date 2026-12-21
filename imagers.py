@@ -52,7 +52,8 @@ OTHERS_FIX = {
     ("Deep KX summary.mat", 2): {"Sex": "Female"},  # F6 redose, 1 Sep 2026
 }
 # Recordings in which the mouse woke up (Yingshan's animal roster, 2026-12-18), keyed by (file, mouse_idx): the
-# whole session, or only the recording of one depth band (named in the vessel's folder). When they woke isn't known.
+# whole session, or only the recording of one depth band (named in the vessel's folder). When they woke wasn't
+# recorded; M7 25 Apr and F3 1 Jun stayed stable throughout (Yingshan, 2026-12-21) but stay out too (the user's call).
 OTHERS_WOKE = {
     ("Shallow kx summary.mat", 3): "100-200",  # M4, 25 Apr 2026
     ("Shallow kx summary.mat", 4): None,  # M7, 25 Apr 2026

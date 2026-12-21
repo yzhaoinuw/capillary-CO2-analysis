@@ -8,6 +8,18 @@ If today's date already has a `## YYYY-MM-DD` header at the top, add a new `###`
 
 Update this log at the end of any substantive work session unless the user explicitly asks not to document it. **The log records decisions about the project, not the content of the work produced** — the diff already says what changed. See [Work Log Discipline](treaty_conventions.md#work-log-discipline) for what counts as substantive and what to skip.
 
+## 2026-12-21
+
+### Yingshan's follow-up answers: waking recordings stay out; 131 likely shared with Stella (claude-opus-5-5, effort low)
+
+- Yingshan (email via the user) answered the 2026-12-18 follow-ups. Wake times were not recorded (continuous imaging); M7 (25 Apr) and F3 (1 Jun) looked stable throughout, perhaps waking only near the end. M2/M4 (0820): the `.mat` birth date is right (6.2 months), the roster wrong, so nothing changes. Planes are acquired at a constant rate with no pause between stacks, so capillaries can be timed within their stack. The gas-setup question for Stella's data went unanswered.
+- Decision (the user, 2026-12-21): keep all five waking recordings out, including M7 0425 and F3 0601. Offered: restoring the two (fully, or for CO2-phase features only). Restoring them would add M7 (7 animals) and move the per-animal Qinwen vs. Yingshan peak test from p = 0.010 to 0.047 (Kruskal-Wallis 0.025 → 0.081); the capillary mixed model holds (p < 0.001). No result changes.
+- Found: Yingshan's 131 (deep KX redosed, 7 Sep) came from Stella and is probably Stella's 131 (light KX, Jun–Jul). Birth dates: 9 Feb (Stella's file), 28 Mar (Yingshan's), ~8 Mar (cage card: 6 weeks on arrival 19 Apr). Different groups, so no comparison double-counts it; matters for age and any pooled model. Added to the questions for Stella. The imager report's questions 8-10 became one (131).
+- Yingshan's time features are now unblocked on Yingshan's side; still held for Stella's answers, per the 2026-12-18 plan.
+- Verification:
+  - scratch: `imagers.load_all` with M7 0425 / F3 0601 removed from `OTHERS_WOKE` (numbers above). No code behaviour, results or figures changed (a comment in `imagers.py` only).
+  - `python -m pytest -q tests`; `black -l 110 --check *.py tests`; `~/.local/venvs/treaty/bin/treaty validate .`
+
 ## 2026-12-18
 
 ### Stella's timing can't be inferred; emails sent to Yingshan and Stella (claude-opus-5-5, effort low)

@@ -103,17 +103,17 @@ light  True 20260908M1 1.083 0.993 1.003 1.026 1.049
 
 ## After CO2 off: CO2 mice against the control mice's range (Mann-Whitney over mice; lowest possible p 0.029 for 4 vs. 4, 0.024 for 6 vs. 3)
 
- anes      bin  ctrl_mice  ctrl_min  ctrl_max  co2_mice  co2_median  co2_below_ctrl_min  co2_above_ctrl_max  mann_whitney_p
- deep  0-2 min          3     1.003     1.007         6       1.018                   1                   5           0.167
- deep  2-4 min          3     0.992     1.051         6       0.989                   4                   0           0.262
- deep  4-6 min          3     1.011     1.022         6       0.978                   5                   0           0.095
- deep  6-8 min          3     1.012     1.073         6       0.979                   4                   0           0.262
- deep 8-10 min          3     1.016     1.037         6       0.991                   5                   1           0.167
-light  0-2 min          4     0.979     0.991         4       1.072                   0                   4           0.029
-light  2-4 min          4     0.976     1.006         4       0.993                   1                   1           0.686
-light  4-6 min          4     0.978     1.015         4       1.005                   1                   0           0.886
-light  6-8 min          4     0.949     1.039         4       0.997                   0                   0           0.686
-light 8-10 min          4     0.968     1.039         4       0.999                   0                   1           0.343
+ anes      bin  ctrl_mice  ctrl_min  ctrl_max  co2_mice  co2_median  co2_below_ctrl_min  co2_above_ctrl_max  ctrl_pi95_lo  ctrl_pi95_hi  co2_below_pi  co2_above_pi  mann_whitney_p
+ deep  0-2 min          3     1.003     1.007         6       1.018                   1                   5         0.994         1.016             0             3           0.167
+ deep  2-4 min          3     0.992     1.051         6       0.989                   4                   0         0.872         1.167             0             0           0.262
+ deep  4-6 min          3     1.011     1.022         6       0.978                   5                   0         0.985         1.045             4             0           0.095
+ deep  6-8 min          3     1.012     1.073         6       0.979                   4                   0         0.864         1.204             0             0           0.262
+ deep 8-10 min          3     1.016     1.037         6       0.991                   5                   1         0.975         1.082             0             0           0.167
+light  0-2 min          4     0.979     0.991         4       1.072                   0                   4         0.968         1.002             0             4           0.029
+light  2-4 min          4     0.976     1.006         4       0.993                   1                   1         0.938         1.037             0             0           0.686
+light  4-6 min          4     0.978     1.015         4       1.005                   1                   0         0.925         1.052             0             0           0.886
+light  6-8 min          4     0.949     1.039         4       0.997                   0                   0         0.850         1.122             0             0           0.686
+light 8-10 min          4     0.968     1.039         4       0.999                   0                   1         0.878         1.106             0             0           0.343
 
 
 ## Check: CO2 - control per bin, mixed model with a mouse intercept (first-pass method)

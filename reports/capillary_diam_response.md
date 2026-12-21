@@ -64,19 +64,19 @@ Per CO2 mouse (responding = has an onset; onset and recovery are medians over it
 
 ![Constriction](../figures/light_deep_constriction.png)
 
-*Figure 2. Each mouse after CO2 off: the median over its capillaries in each 2-min bin, relative to its own baseline. Blue: CO2 mice; grey lines and band: control mice and their range at the same times. Dotted: baseline.*
+*Figure 2. Each mouse after CO2 off: the median over its capillaries in each 2-min bin, relative to its own baseline. Blue: CO2 mice; grey lines and band: control mice and their range at the same times; dashed: 95% prediction interval, where a new control mouse would land ([why](#why-constriction-is-judged-against-the-controls-range)). Dotted: baseline.*
 
-| After CO2 off | Deep KX: control range | Deep KX: CO2 mice below it | p | Light KX: control range | Light KX: CO2 mice below it | p |
-|---|---|---|---|---|---|---|
-| 0–2 min | 1.003–1.007 | 1 of 6 (5 above) | 0.17 | 0.979–0.991 | 0 of 4 (4 above) | 0.03 |
-| 2–4 min | 0.992–1.051 | 4 of 6 | 0.26 | 0.976–1.006 | 1 of 4 | 0.69 |
-| 4–6 min | 1.011–1.022 | 5 of 6 | 0.10 | 0.978–1.015 | 1 of 4 | 0.89 |
-| 6–8 min | 1.012–1.073 | 4 of 6 | 0.26 | 0.949–1.039 | 0 of 4 | 0.69 |
-| 8–10 min | 1.016–1.037 | 5 of 6 | 0.17 | 0.968–1.039 | 0 of 4 | 0.34 |
+| After CO2 off | Deep KX: control range | Deep KX: CO2 mice below the range | below the prediction interval | p | Light KX: control range | Light KX: CO2 mice below the range | below the prediction interval | p |
+|---|---|---|---|---|---|---|---|---|
+| 0–2 min | 1.003–1.007 | 1 of 6 (5 above) | 0 | 0.17 | 0.979–0.991 | 0 of 4 (4 above) | 0 | 0.03 |
+| 2–4 min | 0.992–1.051 | 4 of 6 | 0 | 0.26 | 0.976–1.006 | 1 of 4 | 0 | 0.69 |
+| 4–6 min | 1.011–1.022 | 5 of 6 | 4 | 0.10 | 0.978–1.015 | 1 of 4 | 0 | 0.89 |
+| 6–8 min | 1.012–1.073 | 4 of 6 | 0 | 0.26 | 0.949–1.039 | 0 of 4 | 0 | 0.69 |
+| 8–10 min | 1.016–1.037 | 5 of 6 | 0 | 0.17 | 0.968–1.039 | 0 of 4 | 0 | 0.34 |
 
 p: Mann-Whitney<sup>[1](#1-mann-whitney-test)</sup> over mice, CO2 against controls. Its lowest possible value is 0.024 for 6 against 3 mice and 0.029 for 4 against 4.
 
-- **Deep KX:** 0920M1, 0920M4, 0921M8 and 0921M9 sit up to 4% below their baseline from 2 to 10 min after CO2 off, below every deep-KX control. 0921M6 and 0921M7, the two strongest responders, stay above baseline, inside the controls' range. From 4 min on, the 3 deep-KX controls all sit 1–7% *above* their baseline, so their range sits above 1.00, and falling below it takes little. Light-KX controls reach 0.95 over the same minutes.
+- **Deep KX:** 0920M1, 0920M4, 0921M8 and 0921M9 sit up to 4% below their baseline from 2 to 10 min after CO2 off, below every deep-KX control. 0921M6 and 0921M7, the two strongest responders, stay above baseline, inside the controls' range. From 4 min on, the 3 deep-KX controls all sit 1–7% *above* their baseline, so their range sits above 1.00, and falling below it takes little. Light-KX controls reach 0.95 over the same minutes. Only in one bin (4–6 min) do 4 CO2 mice fall below the prediction interval, and only because the 3 controls happen to agree there: two minutes later the interval spans 0.86–1.20.
 - **Light KX:** in the first 2 min all 4 CO2 mice are still above the controls (some of the gas is still in the line). From 2 min on they are mostly inside the controls' range, except 0831M2, which dips 3–5% below baseline at 2–6 min, just under the lowest control.
 - **The per-capillary undershoot** (lowest 3-stack average after CO2 off) is −5.2% in light and −5.4% in deep KX, about as deep as in controls. That is why it too is read against the controls ([supplement](feature_definitions.md#undershoot-only-meaningful-against-controls)).
 
@@ -114,6 +114,8 @@ Questions about the data behind this report (0921M7's two ROIs, 0921M8's band fo
 **Control mice imaged at the same times show how far drift alone goes.** A constriction has to take the CO2 mice below that range. This is the comparison with controls at matched times that Mike proposed.
 
 **One mouse outside the range is not enough.** With only 3 controls, a mouse that behaves exactly like them still falls outside their range half the time (below it a quarter of the time), just because 3 mice don't span all of the drift. So what counts is how many CO2 mice fall outside, and by how much. The Mann-Whitney test turns that into a p. In deep KX, 4 or 5 of 6 below the lowest of 3 controls gives p = 0.10–0.26. All 6 below all 3 would give 0.024.
+
+**The dashed band in Figure 2 is a 95% prediction interval, not a confidence interval.** A confidence interval says where the *average* of the controls probably lies. It narrows as controls are added, so with enough controls almost any single mouse would fall outside it, drift or not. A prediction interval says where a *new* control mouse would land, which is the question here: how far drift alone can take a mouse. It is the controls' mean ± a multiple of their SD, widened for how few they are. With 3 or 4 controls it is wide, and it swings from bin to bin with how closely those few mice happen to agree (deep KX: ±3% at 4–6 min, ±17% at 6–8 min). That swing is itself the point: 3 control mice pin down the drift only loosely.
 
 **The first version of this report** averaged the CO2 capillaries and the control capillaries in each 2-min bin and tested the difference between the two averages (a mixed model with a level per mouse). It found deep-KX CO2 capillaries 2–5% narrower than the controls, with one bin of five at p = 0.03. Mouse by mouse, that gap is the 4 low CO2 mice set against 3 controls that drifted up, which Figure 2 shows directly. The difference test is kept in the [numbers file](../results/light_deep_summary.txt) as a check.
 

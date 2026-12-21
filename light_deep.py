@@ -119,11 +119,19 @@ def after_off_by_mouse(V):
     return B.groupby(["anes", "co2", "mouse", "bin"]).rel.median().reset_index()
 
 
+def prediction_interval(x, level=0.95):
+    """Where a new mouse like these would land: mean +- t * SD * sqrt(1 + 1/n), over mice."""
+    n, m, s = len(x), x.mean(), x.std(ddof=1)
+    h = stats.t.ppf(0.5 + level / 2, n - 1) * s * np.sqrt(1 + 1 / n)
+    return m - h, m + h
+
+
 def control_range(B):
     """Per anesthesia group and bin: the control mice's range, and how many CO2 mice fall outside it."""
     out = []
     for (anes, b), g in B.groupby(["anes", "bin"], sort=False):
         c, k = g[g.co2].rel, g[~g.co2].rel
+        lo, hi = prediction_interval(k)
         out.append(
             dict(
                 anes=anes,
@@ -135,6 +143,10 @@ def control_range(B):
                 co2_median=c.median(),
                 co2_below_ctrl_min=int((c < k.min()).sum()),
                 co2_above_ctrl_max=int((c > k.max()).sum()),
+                ctrl_pi95_lo=lo,
+                ctrl_pi95_hi=hi,
+                co2_below_pi=int((c < lo).sum()),
+                co2_above_pi=int((c > hi).sum()),
                 mann_whitney_p=stats.mannwhitneyu(c, k).pvalue,
             )
         )
@@ -149,6 +161,11 @@ def plot_after_off(B, fig_dir, fig_name="light_deep_constriction"):
         x = lambda d: (d.bin + 0.5) * fx.BIN_S / 60  # noqa: E731
         rng = g[~g.co2].groupby("bin").rel.agg(["min", "max"]).reset_index()
         ax.fill_between(x(rng), rng["min"], rng["max"], color="#e3e3e3", lw=0, zorder=0)
+        pi = pd.DataFrame(
+            [prediction_interval(m.rel) for _, m in g[~g.co2].groupby("bin")], columns=["lo", "hi"]
+        )
+        for edge in ("lo", "hi"):
+            ax.plot(x(rng), pi[edge], color=cc.TEXT2, lw=0.9, ls="--", zorder=1)
         for (co2, _), m in g.groupby(["co2", "mouse"]):
             ax.plot(x(m), m.rel, "-o", ms=3, lw=1.2 if co2 else 0.8, color=fx.CO2_C if co2 else "#9c9c9c")
         ax.axhline(1, color=cc.TEXT2, lw=0.8, ls=":")
@@ -159,7 +176,7 @@ def plot_after_off(B, fig_dir, fig_name="light_deep_constriction"):
         ax.set_xticks(range(0, 11, 2))
     axs[0].set_ylabel("diameter / baseline mean")
     fig.text(0.01, -0.04, "Each line is one mouse: the median over its capillaries in each 2-min bin. Blue: CO2 mice; "
-             "grey lines and band: control mice and their range. Dotted: baseline.", fontsize=8, color=cc.TEXT2)  # fmt: skip
+             "grey lines and band: control mice and their range;\ndashed: 95% prediction interval for a new control mouse. Dotted: baseline.", fontsize=8, color=cc.TEXT2)  # fmt: skip
     fig.tight_layout()
     cc._save(fig, fig_dir, fig_name)
 

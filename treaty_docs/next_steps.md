@@ -63,7 +63,7 @@ Status: Mike's request of 2026-12-13 (via the user). Done the same day: the 7 fe
 
 Remaining work:
 
-- [ ] Send the imager report's [question](../reports/imager_comparison.md#questions) and the data overview's [questions 12–20](../reports/data_overview.md#questions). The two that block the rest: the 6 sessions still 8-17% above baseline at the end, and the stack interval per session. Also tell Yingshan about the 4 vessel tables with shifted headers.
+- [ ] Send the imager report's [question](../reports/imager_comparison.md#questions) and the data overview's [questions 12–19](../reports/data_overview.md#questions). The two that block the rest: the 6 sessions still 8-17% above baseline at the end, and the stack interval per session. Also tell Yingshan about the 4 vessel tables with shifted headers.
 - [ ] Decide with Mike whether to pool. Recommendation in the report: not yet; when pooling, imager as a random effect. Light KX is the only group with all three imagers.
 - [ ] Mike's reply on the onset rule (sent 2026-12-16; suggested a 3-stack mean crossing 2 SD, interpolated). If he agrees: change `feature_definitions.vessel_features`, update its report's onset section and rerun everything.
 - [ ] Waiting on Mike: Experiment.xml + first-plane TIFFs per session (Stella, Yingshan) under Mike_G/, with a folder → `.mat` session mapping. Then read each TIFF's OME `DeltaT` for the stack interval.

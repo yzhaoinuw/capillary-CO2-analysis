@@ -91,7 +91,7 @@ The second trap also explains the one disagreeing interaction test (undershoot v
 1. **Would Qinwen and Stella classify their vessels?** Qinwen has 24 of 537 vessels classified and Stella none. Without that, the artery/vein question can only ever be answered in Yingshan's animals.
 2. **Can more animals be added?** The honest limit here is 4–6 per imager. Everything in this report would change character with 10–15.
 
-Questions about the data behind this report (Yingshan's artery/vein flags, how depth is measured) are [questions 19–20 of the data overview](data_overview.md#questions).
+Questions about the data behind this report (Yingshan's artery/vein flags, how depth is measured) are [questions 18–19 of the data overview](data_overview.md#questions).
 
 ## Appendix
 

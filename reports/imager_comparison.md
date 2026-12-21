@@ -77,8 +77,8 @@ Neither explains the gap.
 These three can't be ruled out, because each goes with the imager.
 
 - **The animals.** Qinwen's light-KX mice are wild-type, 74–82 days old, all female. Stella's are Prox1 and THY1, 42–195 days. Yingshan's are wild-type, 115–164 days, 2 of 6 male. Imager, strain, age and sex vary together, so none of them can be separated from the others in this data.
-- **The microscope.** Different scope and settings. Yingshan's sessions differ from one another only in the number of averages per image, which sets the stack interval. Stella's and Yingshan's files hold no zoom, pixel size or z-step, so resolution can't be compared. Their baseline noise is as low as Qinwen's or lower, so the measurements aren't noisier.
-- **When CO2 reached the mouse, for Stella only.** Qinwen has a sensor, which shows the gas arriving ~17 s after the valve. Stella has a hand-written label that probably marks the gas switch. If it comes earlier than the real arrival, Stella's baseline includes some already-dilating stacks and the peak comes out smaller. For Yingshan this is ruled out: the 10% mix was set up on a three-way connector during baseline and switched in right after the last baseline stack, so Yingshan's first CO2 row is when the mouse starts breathing CO2.
+- **The microscope.** Different scope and settings. Yingshan's sessions differ from one another only in the number of averages per image, which sets the stack interval. Where known, their pixel size is finer than Qinwen's (0.26 against 0.35 µm for Yingshan and one session of Stella's; [data overview](data_overview.md#stellas-and-yingshans-sessions)), so lower resolution can't explain a smaller peak. Their baseline noise is as low as Qinwen's or lower, so the measurements aren't noisier.
+- **When CO2 reached the mouse, for Stella only.** Qinwen has a sensor, which shows when the gas arrives: it leaves room air within seconds of the CO2 run starting and takes 23–43 s to reach 9%. Stella has a hand-written label that probably marks the gas switch. If it comes earlier than the real arrival, Stella's baseline includes some already-dilating stacks and the peak comes out smaller. For Yingshan this is ruled out: the 10% mix was set up on a three-way connector during baseline and switched in right after the last baseline stack, so Yingshan's first CO2 row is when the mouse starts breathing CO2.
 
 ### Return to baseline after CO2
 
@@ -129,7 +129,7 @@ The next step is to correlate the seven response features with seven properties 
 | Sex | **all female** | **all female** | 4 M / 5 F | **Yingshan only** |
 | Artery / vein side | see below | see below | see below | **Yingshan only** |
 
-Sex is the clearest case: every one of Qinwen's and Stella's animals is female, so the only male/female contrast in the whole dataset is inside Yingshan's 9 animals. Pooling is what makes that covariate testable, but pooled, sex is also partly a stand-in for the imager. Age has one open point: the birth date of Yingshan's 131, a mouse that came from Stella ([data overview, question 18](data_overview.md#questions)).
+Sex is the clearest case: every one of Qinwen's and Stella's animals is female, so the only male/female contrast in the whole dataset is inside Yingshan's 9 animals. Pooling is what makes that covariate testable, but pooled, sex is also partly a stand-in for the imager. Age has one open point: the birth date of Yingshan's 131, a mouse that came from Stella ([data overview, question 17](data_overview.md#questions)).
 
 **3. The artery/vein annotation is almost absent outside Yingshan's data.** Of all the vessels in the files:
 
@@ -158,7 +158,7 @@ Only Qinwen has a real sample. Yingshan's 3 deep-KX animals peak at +10%, +9% an
 
 1. **Is a gap of this size expected?** All of Qinwen's light-KX animals peak above all of Yingshan's (+13 to +22% against +4 to +11%). If the two set-ups are expected to agree within a few percent, something in the microscope, the animals or the protocol differs.
 
-The questions about Stella's and Yingshan's data (the sessions that don't recover, Stella's stack interval and CO2 label, Dura status, imaging settings, Stella's 236, mouse 131) are [questions 12–18 of the data overview](data_overview.md#questions).
+The questions about Stella's and Yingshan's data (the sessions that don't recover, Stella's stack interval and CO2 label, Dura status, Stella's 236, mouse 131) are [questions 12–17 of the data overview](data_overview.md#questions).
 
 ## Appendix
 
@@ -170,7 +170,7 @@ The questions about Stella's and Yingshan's data (the sessions that don't recove
 | 2 | Rows are 30 s apart (Yingshan's 25 Apr sessions: 25 s). | Yingshan's are Yingshan's own figures. Stella's 30 s is assumed from the one session of Stella's that fits its protocol. Only used to set the length of the window after CO2 (about 2 min for the peak, 10 min for the undershoot); no time computed from it is reported here. |
 | 3 | The CO2 label's first and last row are CO2 on and off. | The only marker in their files. Yingshan confirmed it for Yingshan's sessions, with a negligible gas delay. For Stella see [data overview, question 14](data_overview.md#questions). |
 | 4 | The metadata's `AnesthesiaClassification` decides the group, except where the imager corrected it. | Yingshan corrected five sessions (2026-12-18). In every other session kept, the label agrees with the file name. In Qinwen's data, the one session where the two disagreed (0920M4) followed the file, per Qinwen. |
-| 5 | Same imager + same name + same birth date = one animal; different imagers are never the same animal. | Mouse names collide between imagers with different birth dates. Yingshan confirmed that the two M4s are different mice and that the F6 sessions are one mouse. One likely exception: Yingshan's 131 came from Stella ([data overview, question 18](data_overview.md#questions)). |
+| 5 | Same imager + same name + same birth date = one animal; different imagers are never the same animal. | Mouse names collide between imagers with different birth dates. Yingshan confirmed that the two M4s are different mice and that the F6 sessions are one mouse. One likely exception: Yingshan's 131 came from Stella ([data overview, question 17](data_overview.md#questions)). |
 | 6 | Yingshan's one "Baseline only" session has CO2 at the same rows as Yingshan's other sessions (10–19). | It has no CO2 label; this gives it a matched window, as Qinwen's controls get. |
 | 7 | Recordings in which the mouse woke up are left out. | Our call, to treat Yingshan's data as Qinwen's 0903M9 (left out on Qinwen's advice). Yingshan's animal list flags the recordings. When each mouse woke wasn't recorded; in two of them (M7 25 Apr, F3 1 Jun) the images stayed stable throughout, so those mice may only have started to wake near the end. All five stay out. See [appendix A](#appendix-a-with-the-waking-recordings-kept). |
 

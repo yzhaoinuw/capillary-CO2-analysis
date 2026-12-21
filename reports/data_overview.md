@@ -20,7 +20,7 @@ This report describes the data before the other reports use it: what each imager
   Qinwen confirmed the groups: M7 and M8 were controls under light KX but got CO2 under deep KX, M2 is a deep-KX control, and 0920M4 is a deep-KX CO2 session (its metadata says "Light KX", but the file it sits in is right). The redose sessions are not analysed yet.
 - **(1) Stella and Yingshan: sorted from each session's own metadata,** after Yingshan's corrections. Seven of Stella's sessions are left out until Stella answers on Dura status and anesthesia ([Stella's and Yingshan's sessions](#stellas-and-yingshans-sessions)).
 - **(1) Only Qinwen's sessions carry a clock.** Qinwen's files hold a frame clock and the CO2 sensor log; Stella's and Yingshan's hold no timestamp at all. Yingshan has given the timing of Yingshan's sessions (30 s per stack, 25 s on 25 Apr); Stella's is still unknown ([What timing information exists](#what-timing-information-exists)).
-- **(2) In every CO2 mouse, capillaries widen while the gas is on and come back after it goes off** (Figures 1–2). Per mouse, the median capillary sits 2% to 16% above baseline at the end of CO2; 0921M8 responds only weakly (+2%). No control capillary shows sustained dilation.
+- **(2) In every CO2 mouse, capillaries widen while the gas is on and come back after it goes off** (Figures 1–2). Per mouse, the median capillary sits 2% to 16% above baseline at the end of CO2; in 0921M8 it is only +2%. Control capillaries drift by a few percent but show no such rise. How large the response is, how many capillaries respond and when, by group: [capillary report](capillary_diam_response.md).
 - **(3) Six problems, each handled:** shifted headers in 4 of Yingshan's vessel tables, 0921M6's gas coming on during a break, 0921M8's band folders, 6 vessels of 0901M4 one stack short, two suspicious ROIs in 0921M7, and mice that woke up (Qinwen's 0903M9, five of Yingshan's recordings). See [Data problems](#data-problems).
 
 ![Relative diameter traces](../figures/traces_relative_diameter.png)
@@ -78,7 +78,9 @@ Capillaries are vessels ≤ 6 µm at baseline. 10 sessions are left out, all lis
 
 Recordings in which the mouse woke up are left out for Yingshan too: 33 of Yingshan's 74 light-KX capillaries. Yingshan's animal list flags five such recordings: all of M7 (25 Apr), F5 (2 Jun) and F3 (1 Jun), and the 100–200 µm recording of M4 (25 Apr) and of F3 (27 Apr). Leaving them out removes M7, which leaves Yingshan 6 light-KX animals, not 7. The [imager report](imager_comparison.md#appendix-a-with-the-waking-recordings-kept) shows its comparison with them kept.
 
-An animal imaged in several sessions of the same group is one animal, with its capillaries pooled. Animals are never matched across imagers: Yingshan's "M4" and Qinwen's "M4" are different mice with different birth dates. One likely exception is Yingshan's 131, which came from Stella ([question 18](#questions)).
+**Imaging settings.** The `.mat` files hold none, but Yingshan's vessel sheet gives 0.26 µm per pixel, 2 µm z-steps and 3-frame averaging, and the one microscope file of Stella's we have (M5) gives 0.26 µm per pixel and 1 µm z-steps. Qinwen's are 0.35 µm per pixel and 1 µm z-steps ([background](../background.md#the-microscope)), so the other two image at a finer pixel size.
+
+An animal imaged in several sessions of the same group is one animal, with its capillaries pooled. Animals are never matched across imagers: Yingshan's "M4" and Qinwen's "M4" are different mice with different birth dates. One likely exception is Yingshan's 131, which came from Stella ([question 17](#questions)).
 
 ### What timing information exists
 
@@ -121,7 +123,7 @@ Open facts about the data set. Each is listed only here; the reports link to the
 
 7. **The gas:** how is it delivered, and what makes up the other 90% of the mix?
 8. **The dye:** which dye is used?
-9. **The preparation:** is the surgery a cranial window, and what does the `Dura` field mean?
+9. **The preparation:** is the surgery a cranial window, and what does the `Dura` field mean in Qinwen's and Stella's files? In Yingshan's, `Dura: Yes` means dura on (Yingshan's animal list).
 10. **Anesthesia depth:** how was it set and checked?
 11. **Scan direction:** is a stack scanned top to bottom? The analysis assumes plane 1 comes first.
 
@@ -129,10 +131,9 @@ Open facts about the data set. Each is listed only here; the reports link to the
 
 12. **Stella's three sessions that don't recover** (736 at 0–100 and 200–300 µm, 738 at 100–200 µm): was CO2 still on, or did the recording stop early? This decides whether their recovery and undershoot can be used at all.
 13. **Stack interval for Stella's sessions,** per session if it varies. Without it, none of Stella's time features (onset, time to peak, recovery) can be compared with the others. Stella's `.mat` files hold no timestamp of any kind (see [What timing information exists](#what-timing-information-exists)), so this has to come from Stella or from the original microscope files.
-14. **What does Stella's CO2 label mark**: when the valve was opened, or when CO2 reached the mouse? Qinwen's sensor shows the gas arriving ~17 s after the valve, and vessels start widening ~30 s after that.
+14. **What does Stella's CO2 label mark**: when the valve was opened, or when CO2 reached the mouse? In Qinwen's sessions the sensor takes 23–43 s to climb from room air to 9%, and capillaries start widening a median of 25 s after the rise start ([capillary report](capillary_diam_response.md#summary)). A label at the switch and one at arrival could differ by that much.
 15. **Dura status** of Stella's 5 "Unknown" sessions, and whether Stella's 2 "No Anesthesia" sessions are mislabelled (Yingshan's five were). Together that is 7 of the 28 sessions of the other two imagers.
-16. **Imaging settings** (objective, zoom, pixel size, z-step) for each imager, to tell resolution apart from a real difference.
-17. **Stella's 236 (100–200 µm)** is marked "Only Baseline" in its metadata, but 11 of its rows are labelled CO2_10. Is it a control? (It is left out for a different reason: Dura "Unknown".)
-18. **Is Yingshan's 131 Stella's 131, and when was it born?** Yingshan got mouse 131 (deep KX, redosed, 7 Sep) from Stella. Stella's light-KX 131 (Jun–Jul) is probably the same mouse. The birth dates disagree: 9 Feb 2026 in Stella's file, 28 Mar in Yingshan's, and about 8 Mar from the cage card (6 weeks old on arrival, 19 Apr). Yingshan defers to Stella's records. The two sessions are in different groups, so no comparison counts the mouse twice. The birth date matters once age is a covariate.
-19. **Yingshan's artery/vein flags are almost all "vein"** (127 venous, 17 arterial, 3 unknown). Is that a real classification, or a default that was never changed? It matters because this is the only dataset where the artery/vein covariate exists at all.
-20. **Is depth measured the same way by all three?** Stella records one band per session (we use the band's middle, 50/150/250 µm), Qinwen and Yingshan record a depth per vessel. If Stella could give per-vessel depths, Stella's data would contribute to the depth question instead of being confounded with the session.
+16. **Stella's 236 (100–200 µm)** is marked "Only Baseline" in its metadata, but 11 of its rows are labelled CO2_10. Is it a control? (It is left out for a different reason: Dura "Unknown".)
+17. **Is Yingshan's 131 Stella's 131, and when was it born?** Yingshan got mouse 131 (deep KX, redosed, 7 Sep) from Stella. Stella's light-KX 131 (Jun–Jul) is probably the same mouse. The birth dates disagree: 9 Feb 2026 in Stella's file, 28 Mar in Yingshan's, and about 8 Mar from the cage card (6 weeks old on arrival, 19 Apr). Yingshan defers to Stella's records. The two sessions are in different groups, so no comparison counts the mouse twice. The birth date matters once age is a covariate.
+18. **Yingshan's artery/vein flags are almost all "vein"** (127 venous, 17 arterial, 3 unknown). Is that a real classification, or a default that was never changed? It matters because this is the only dataset where the artery/vein covariate exists at all.
+19. **Is depth measured the same way by all three?** Stella records one band per session (we use the band's middle, 50/150/250 µm), Qinwen and Yingshan record a depth per vessel. If Stella could give per-vessel depths, Stella's data would contribute to the depth question instead of being confounded with the session.

@@ -61,6 +61,9 @@ OTHERS_WOKE = {
     ("Shallow kx summary.mat", 8): "100-200",  # F3, 27 Apr 2026
     ("Shallow kx summary.mat", 9): None,  # F3, 1 Jun 2026
 }
+SUSPECT_ROI_MOUSE = (
+    "20260921M7"  # v2 and v4 widen ~1.9x and ~2.9x under CO2: ROIs asked about (data overview)
+)
 OTHERS_PSEUDO_CO2_ROWS = (10, 19)  # "Only Baseline" sessions: rows treated as CO2 (Yingshan's usual protocol)
 GROUPS = ["Baseline (no CO2)", "Light KX", "Deep KX", "Deep KX, redosed"]
 IMAGERS = ["Qinwen", "Stella", "Yingshan"]
@@ -400,14 +403,15 @@ def imager_model(F, group="Light KX"):
 
 def animal_level_tests(A, group="Light KX"):
     """The same question with the animal as the unit, which is the real replication: Kruskal-Wallis over the
-    imagers, then each pair (Mann-Whitney), for both measures. Few animals, so this is the conservative read.
+    imagers (when there are three), then each pair (Mann-Whitney), for both measures. Few animals, so this is the conservative read.
     """
     L = A[A.group == group]
     rows = []
     for col, label in (("peak_median", "peak"), ("responding", "share responding")):
         g = {k: v[col].to_numpy() for k, v in L.groupby("imager")}
-        rows.append(dict(measure=label, comparison="all three (Kruskal-Wallis)",
-                         n="/".join(str(len(v)) for v in g.values()), p=stats.kruskal(*g.values()).pvalue))  # fmt: skip
+        if len(g) > 2:
+            rows.append(dict(measure=label, comparison="all three (Kruskal-Wallis)",
+                             n="/".join(str(len(v)) for v in g.values()), p=stats.kruskal(*g.values()).pvalue))  # fmt: skip
         names = list(g)
         for i, a in enumerate(names):
             for b in names[i + 1 :]:
@@ -489,6 +493,8 @@ def main():
     M = imager_summary(F, A)
     K = imager_model(F)
     P = animal_level_tests(A)
+    K_deep, P_deep = imager_model(F, "Deep KX"), animal_level_tests(A, "Deep KX")
+    K_deep_m7 = imager_model(F[~F.mouse.str.contains(SUSPECT_ROI_MOUSE)], "Deep KX")
     W = who_table(A)
     C1, C2 = checks(F)
     C3, C4 = responding_checks(F)
@@ -516,6 +522,15 @@ def main():
         block("Per group and imager (medians over animals; peak, responding share and baseline SD)", M),
         block("Light KX, every imager pair: capillaries nested in animals (mixed model)", K),
         block("Light KX, the same with the animal as the unit (per-animal medians)", P),
+        block(
+            "Deep KX, Qinwen vs. Yingshan (Stella has none): capillaries nested in animals (mixed model)",
+            K_deep,
+        ),
+        block("Deep KX, the same with the animal as the unit (per-animal medians)", P_deep),
+        block(
+            f"Check 6, deep KX without {SUSPECT_ROI_MOUSE} (v2, v4 widen 1.9x and 2.9x; ROIs under question)",
+            K_deep_m7,
+        ),
         block("Who the animals are (age at imaging in days)", W),
         block("Check 1, sampling: Qinwen's light-KX CO2 capillaries at his rate and at half of it", C1),
         block("Check 2, depth: light-KX peak model with depth (per 100 um) added", C2),

@@ -72,6 +72,31 @@ share responding Qinwen vs Yingshan (Mann-Whitney)   4/6 0.134
 share responding Stella vs Yingshan (Mann-Whitney)   4/6 0.067
 
 
+## Deep KX, Qinwen vs. Yingshan (Stella has none): capillaries nested in animals (mixed model)
+
+         measure                          pair   diff  ci_lo  ci_hi     p
+ peak (relative)             Yingshan - Qinwen -0.103 -0.303  0.098 0.315
+ peak (relative) overall (imager in the model)    NaN    NaN    NaN 0.274
+share responding             Yingshan - Qinwen  0.049 -0.324  0.423 0.795
+share responding overall (imager in the model)    NaN    NaN    NaN 0.769
+
+
+## Deep KX, the same with the animal as the unit (per-animal medians)
+
+         measure                        comparison   n     p
+            peak Qinwen vs Yingshan (Mann-Whitney) 6/3 0.167
+share responding Qinwen vs Yingshan (Mann-Whitney) 6/3 0.897
+
+
+## Check 6, deep KX without 20260921M7 (v2, v4 widen 1.9x and 2.9x; ROIs under question)
+
+         measure                          pair   diff  ci_lo  ci_hi     p
+ peak (relative)             Yingshan - Qinwen -0.042 -0.125  0.041 0.321
+ peak (relative) overall (imager in the model)    NaN    NaN    NaN 0.278
+share responding             Yingshan - Qinwen  0.101 -0.270  0.472 0.594
+share responding overall (imager in the model)    NaN    NaN    NaN 0.559
+
+
 ## Who the animals are (age at imaging in days)
 
             group   imager  animals  female            genotypes  age_min  age_median  age_max

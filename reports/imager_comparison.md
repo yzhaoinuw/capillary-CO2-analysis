@@ -8,7 +8,7 @@ This report answers, for Dura On mice sorted by anesthesia:
 2. If they differ, what could explain it: sampling rate, depth, the animals, the microscope, or when CO2 reached the mouse?
 3. Do the other imagers' recordings return to baseline after CO2, as Qinwen's do?
 4. Can the imagers be pooled, and what limits the correlations that come next?
-5. What do the groups that only some imagers have (deep KX, redosed, no CO2) show?
+5. Do Qinwen and Yingshan get the same response under deep KX? Stella has no deep-KX sessions.
 
 ## Summary
 
@@ -18,7 +18,7 @@ This report answers, for Dura On mice sorted by anesthesia:
 - **(2) Two explanations are ruled out; three are not.** Sampling rate is ruled out: Qinwen's capillaries scored at half his rate still peak at +15%. So is depth: adding it to the model changes nothing. The three that remain all go with the imager: the animals (Qinwen's are wild-type females, 74–82 days old; Yingshan's are wild-type, 115–164 days, 2 of 6 male), the microscope, and, for Stella only, when CO2 reached the mouse.
 - **(3) Four sessions, three of Stella's and one of Yingshan's, are still 8–17% above baseline at the end of the recording.** None of Qinwen's are (−3% to +4%). Yingshan confirmed the gas was off and the recordings ran the full 10 min, and has seen incomplete recovery under light KX before, without a known cause. Two more of Yingshan's sessions that didn't recover are recordings in which the mouse woke up, and they are left out.
 - **(4) So: keep the imagers separate for now.** Mainly because Qinwen's animals respond more than Yingshan's even when each animal counts once, and because Stella's files still have no stack times. The reasons, in order, are under [Pooling](#pooling).
-- **(5) Only Qinwen has enough deep-KX and baseline animals to compare.** Yingshan has 3 deep-KX animals, 2 redosed and 1 baseline; Stella has none of these. Yingshan's deep-KX animals peak at +4% to +10%, within Qinwen's range.
+- **(5) Under deep KX, Qinwen and Yingshan are not clearly apart, but 6 against 3 animals can't show much.** The median animal peaks at +11% (Qinwen) and +9% (Yingshan), and 71% of capillaries respond for both. With the animal as the unit, p = 0.17 for the peak; with 6 and 3 animals, p can't go below 0.024.
 
 ![Peak per animal](../figures/imagers_peak_per_animal.png)
 
@@ -143,13 +143,27 @@ A branch order above 0 is recorded for 23 of Qinwen's and 21 of Yingshan's vesse
 
 **What can be done right now, with no new information:** peak size and undershoot size against baseline diameter, depth and bodyweight, run separately for each imager ([correlations report](correlations.md)). All three covariates vary within every imager, so no pooling is needed. Whether the three imagers give the *same relationship* is also a sharper test of whether the imager matters than comparing group averages: if a 1 µm larger capillary responds the same way in all three datasets, that is real evidence they can be pooled.
 
-### The other groups
+### Deep KX
 
-Only Qinwen has a real sample. Yingshan's 3 deep-KX animals peak at +10%, +9% and +4%, within the range of Qinwen's 6 (median +11%). The two redosed animals peak at −1% and +3%, with 0% and 25% of capillaries responding: the flat response Mike's slide 6 notes for "no toe pinch response". Qinwen's 5 no-CO2 animals peak at +0% to +7% (that is drift and noise, not a response: see the [supplement](feature_definitions.md#peak-size-3-stack-average-in-relative-diameter)), Yingshan's one at −1%.
+Under deep KX the two imagers look alike, but the comparison is weak: 6 against 3 animals, and only 19 of Yingshan's capillaries.
+
+| Imager | Animals | Capillaries | Peak, median animal | Range over animals | Responding | Depth, median |
+|---|---|---|---|---|---|---|
+| Qinwen | 6 | 152 | **+10.6%** | +4 to +25% | 71% | 90 µm |
+| Yingshan | 3 | 19 | **+8.8%** | +4 to +10% | 71% | 52 µm |
+
+| Measure | Capillaries nested in animals (Yingshan − Qinwen) | Animals as the unit (Mann-Whitney, 6/3) |
+|---|---|---|
+| Peak | −10.3 points, 95% CI −30.3 to +9.8, p = 0.32 | p = 0.17 |
+| Responding | +5 points, 95% CI −32 to +42, p = 0.80 | p = 0.90 |
+
+**The model's 10-point gap comes mostly from one mouse.** The model compares capillary means, and Qinwen's mean is pulled up by 0921M7, whose v4 and v2 peak at 2.9× and 1.9× their baseline diameter (3-stack average). Those two ROIs are under question ([data overview, question 1](data_overview.md#questions)). Without 0921M7 the gap is 4.2 points (CI −12.5 to +4.1, p = 0.32). Compared by medians, which such outliers don't move, the two imagers are 2 points apart.
+
+**Small samples cap what this can show.** With 6 and 3 animals, a rank test reaches p = 0.024 only if every one of Yingshan's animals lies below every one of Qinwen's. Yingshan's 3 fall inside Qinwen's range. Yingshan's deep-KX capillaries also sit shallower (median 52 against 90 µm), though depth made no difference in light KX ([Sampling rate and depth](#sampling-rate-and-depth)).
 
 ## Caveats
 
-- **Few animals:** 4, 4 and 6 in light KX. The mixed model's p-values count capillaries, which are not independent replicates of an imager; the animal-level tests are the honest unit, and with 4 animals a rank test can't go below p = 0.03.
+- **Few animals:** 4, 4 and 6 in light KX; 6 and 3 in deep KX. The mixed model's p-values count capillaries, which are not independent replicates of an imager; the animal-level tests are the honest unit, and with 4 animals a rank test can't go below p = 0.03.
 - **The imager goes with the animals and the microscope.** Strain, age, sex and microscope all differ between imagers, so none of them can be separated from the imager in this data ([The animals, the microscope and CO2 timing](#the-animals-the-microscope-and-co2-timing)).
 - **Stella's timing is assumed:** rows 30 s apart and the CO2 label as CO2 on ([assumptions](#assumptions-made-to-run-the-analysis) 2–3). They set only the length of the peak and undershoot windows here.
 - **Waking recordings are left out on our call** ([assumption](#assumptions-made-to-run-the-analysis) 7). With them kept the conclusions hold, but the animal-level evidence weakens ([appendix A](#appendix-a-with-the-waking-recordings-kept)).
@@ -200,3 +214,9 @@ When several comparisons are made, some come out small by chance. Holm's method 
 | Peak, all three, animals as the unit | p = 0.025 | p = 0.08 |
 
 The conclusions hold either way: Qinwen's capillaries dilate more than both others', Stella and Yingshan are not clearly apart on the peak, and Yingshan has fewer responders. What weakens with the waking recordings kept is the animal-level evidence. The extra animal, M7, peaks at +20% from 2 capillaries, which narrows the gap.
+
+### Appendix B: the groups only some imagers have
+
+*What it is:* the redosed and no-CO2 groups, shown in Mike's slide 6 but not part of the imager comparison. *Why:* they show what a missing response and plain drift look like next to the CO2 groups. *How to read it:* as context only; one imager each, or nearly.
+
+The two redosed animals (Yingshan's only) peak at −1% and +3%, with 0% and 25% of capillaries responding: the flat response Mike's slide 6 notes for "no toe pinch response". Qinwen's 5 no-CO2 animals peak at +0% to +7% (that is drift and noise, not a response: see the [supplement](feature_definitions.md#peak-size-3-stack-average-in-relative-diameter)), Yingshan's one at −1%.

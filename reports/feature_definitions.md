@@ -121,12 +121,13 @@ So in Qinwen's data, the undershoot features mostly measure slow drift and noise
 
 ## Questions
 
-The CO2 times are our choices. To confirm with Mike:
+To confirm with Mike: the CO2 times, which are our choices (1–4), and the onset rule (5).
 
 1. **Onset reference:** should dilation onset be measured from the rise start (CO2 starts to arrive), or from when CO2 reaches its target level?
 2. **0831M2** got CO2 in two steps (~7%, then 10–13%). Keep it in the onset comparisons, or flag it?
 3. **The 9% floor:** is 9% an acceptable floor for "10% CO2"? Four sessions plateau at 9.5–9.9%. Redose 0930M6 sits at 13.4%: same question at the top.
 4. **Gas off at recovery start:** the gas goes off around when recovery imaging starts, not when the CO2 run ends, so the first recovery stack is usually still under CO2. Is that the intended protocol?
+5. **Onset rule:** Mike found the onset (first of 2 stacks in a row at ≥ 2 SD) late on his example capillary (0902M6 v12) and suggested a 1-SD threshold and/or a moving average with an interpolated onset. Our reply suggests the time the 3-stack average crosses 2 SD, interpolated between stacks, which fires earlier without the many false alarms of a 1-SD threshold. Which should it be? A switch would move every report's onsets earlier.
 
 ## Appendix
 
@@ -149,7 +150,7 @@ Capillaries drift slowly on their own: control capillaries end a session about �
 - **Removing each capillary's own trend makes things worse.** The only trend we can estimate without touching the CO2 period comes from the 13 baseline stacks, and it has to be extended over the full 20 minutes. Errors in that slope grow as it is extended. In controls, false "responses" rose from 4% to 24% (light KX), and the spread of the post-CO2 dip more than doubled.
 - **Part of the drift is shared by all capillaries in a mouse.** This points to focus drift or the anesthesia changing.
 
-So drift is handled with controls, not by detrending. CO2 capillaries are compared with control capillaries at the same time points, and the mixed model gives each mouse its own offset.
+So drift is handled with controls, not by detrending: a CO2 mouse counts as constricted only if it leaves the range the control mice drift over at the same times after CO2 off ([capillary report](capillary_diam_response.md#constriction-after-co2)).
 
 ### Data
 
@@ -157,6 +158,36 @@ Qinwen's 17 sessions with diameter data (10 CO2, 7 controls), 430 capillaries �
 
 ### Dropped from the first-pass rules
 
-- **The model fit** (onset at 10% of a fitted curve, after the Nature Comms 2024 paper Mike cited). It isn't one of the seven features, and the 2-in-a-row rule has a similar false-alarm rate (4–14% vs. 4–9% in controls) with much less machinery. The [capillary response report](capillary_diam_response.md) still quotes fitted onsets; later reports do not.
-- **The comparison figures** (example fits, peak vs. noise). Their conclusions are summarized above.
-- **The matched-time constriction comparison.** It is an analysis rather than a definition, and is still in the [capillary response report](capillary_diam_response.md). It will come back in the main analysis, with the undershoot features.
+- **The fitted onset** ([below](#the-fitted-onset)). No live report uses it; the archived first version of the capillary response report quotes fitted onsets.
+- **The peak-vs.-noise figure.** Its conclusion is summarized under [Peak size](#peak-size-3-stack-average-in-relative-diameter).
+- **The matched-time constriction comparison.** It is an analysis rather than a definition, and is in the [capillary response report](capillary_diam_response.md#constriction-after-co2), next to the undershoot features.
+
+#### The fitted onset
+
+Not used in any live report. The first look at the data (2026-12-09 to 12-11) timed onsets by fitting a curve, following the Nature Communications 2024 paper Mike cited ([doi 10.1038/s41467-024-49698-9](https://doi.org/10.1038/s41467-024-49698-9)). The code is `response_model` and `fit_onset` in [`features.py`](../features.py); the per-mouse fitted onsets are in [`features_summary.txt`](../results/features_summary.txt) (`onset_fit_s`).
+
+**What it is for.** A threshold onset is decided by single noisy stacks. The first stack above 2 SD comes late in a noisy capillary, which needs a big rise to clear 2 SD, and early by chance in some. A fitted curve uses the whole trace instead: it fits an idealized response to every stack and reads the onset off the smooth curve, at the point where the rise begins. The same fit also gives the response's size, its delay, and how fast it rises and falls.
+
+**The curve.** It is fitted to the capillary's relative diameter minus 1 (0 = baseline), over the whole recording, with time counted from the CO2 rise start:
+
+- flat at baseline until a delay *d*;
+- then rising toward a plateau *A*, exponentially: it covers 63% of the remaining way every *τ*<sub>on</sub> seconds;
+- the rise stops at CO2 off (shifted by the same delay *d*), and the curve then decays back to baseline, exponentially with time constant *τ*<sub>off</sub>.
+
+CO2 off comes from the sensor; the four other numbers (*A*, *d*, *τ*<sub>on</sub>, *τ*<sub>off</sub>) are fitted by least squares. A fit can get stuck depending on where it starts, so it is started from three delays (0, 60 and 150 s) and the closest fit is kept.
+
+**The onset** is the time the fitted curve reaches 10% of its fitted peak (its height at CO2 off); 10% follows the paper. A fit counts only if its fitted peak is at least 2 baseline SDs; otherwise the capillary has no fitted onset.
+
+![Example fits](../figures/features_example_fits.png)
+
+*Figure 2. Six CO2 capillaries spanning the range of fitted peak size. Dots: relative diameter per stack; blue: the fitted curve; dashed: baseline + 2 SD; dotted vertical line: the first single stack at ≥ 2 SD (Mike's original rule, not the 2-in-a-row onset); solid vertical line: the fitted onset; grey: CO2 sensor ≥ 9%. The two "rejected" fits peak below 2 SD: a capillary that narrows (top left) and a weak response (top middle).*
+
+**Why fitted onsets come earlier.** 10% of the rise is reached before the trace clearly clears 2 SD. Per mouse, fitted onsets came 16 s to 2.5 min before the 2-in-a-row onsets.
+
+**Why it was dropped:**
+
+- It isn't one of the seven features, and the 2-in-a-row rule has a similar false-alarm rate in controls (4–14% against 4–9%) with much less machinery.
+- It assumes one shape: a rise toward a plateau and a smooth return to baseline. Capillaries that keep rising, narrow, or drop below baseline after CO2 are fitted poorly. In Figure 2, 0920M1 v15 falls to ~0.8 after CO2 off while the curve returns to 1.0.
+- Each fit needs a check of its own (the 2-SD peak test above), and a fit can settle on a poor solution.
+
+The alternative now open with Mike ([question 5](#questions)), the time the 3-stack average crosses 2 SD interpolated between stacks, keeps part of the fit's advantage: the onset can fall between stacks and doesn't hang on one noisy stack. It does so without assuming a shape.

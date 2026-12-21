@@ -16,7 +16,7 @@ The goal is per-vessel response measures relative to baseline: diameter over tim
 | Report | What it answers | Numbers |
 |---|---|---|
 | [`data_overview.md`](reports/data_overview.md) | the data: what each imager's files hold, the raw traces per mouse and the CO2 sensor, data problems, open questions about the data | [`summary.txt`](results/summary.txt), [`co2_timing.csv`](results/co2_timing.csv) |
-| [`capillary_diam_response.md`](reports/capillary_diam_response.md) | light vs. deep KX, and constriction after CO2, with the first-pass rules | [`summary.txt`](results/summary.txt), [`features_summary.txt`](results/features_summary.txt) |
+| [`capillary_diam_response.md`](reports/capillary_diam_response.md) | light vs. deep KX, and constriction after CO2 | [`light_deep_summary.txt`](results/light_deep_summary.txt) |
 | [`feature_definitions.md`](reports/feature_definitions.md) | how each response feature is measured, and why where it differs from Mike's proposal | [`feature_definitions.txt`](results/feature_definitions.txt) |
 | [`imager_comparison.md`](reports/imager_comparison.md) | whether Qinwen, Stella and Yingshan get the same answer | [`imagers_summary.txt`](results/imagers_summary.txt) |
 | [`correlations.md`](reports/correlations.md) | what the response depends on: features vs. vessel and mouse properties | [`correlations_summary.txt`](results/correlations_summary.txt) |
@@ -47,6 +47,7 @@ module load miniforge3/25.11.0-1 && conda activate glucose_ne_spectra
 python capillary_co2.py                                      # -> results/ + figures/
 python features.py                                           # first-pass features (2026-12-11 report) -> results/ + figures/
 python feature_definitions.py                                # the chosen feature definitions and their checks
+python light_deep.py                                         # light vs. deep KX with the chosen definitions
 python imagers.py                                            # imager comparison (needs data/export_others/)
 python correlations.py                                       # features vs. vessel and mouse properties
 python -m pytest -q tests

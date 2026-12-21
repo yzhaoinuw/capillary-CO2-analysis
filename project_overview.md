@@ -44,12 +44,14 @@ Describe the path from "user invokes the app" to "result". List each layer brief
 - `add_vessel_times`: times each vessel at its depth band within the stack. `event_times` is `capillary_co2.event_times`. Onsets and fits are timed from the rise start.
 - `vessel_features`: threshold onsets (z ≥ 2, one stack or two in a row), fitted onset (`response_model`/`fit_onset`), peak, recovery, time dilated.
 - `detection_rates` (controls = false positives), `mouse_medians`, `normalization_table`, `matched_bins`/`constriction_table` (mixed model per 2-min bin, light KX).
-- First pass (2026-12-09); it backs the 2026-12-11 report. Later analyses use `feature_definitions.py` instead.
+- First pass (2026-12-09); it backs the archived capillary reports. Later analyses use `feature_definitions.py` instead. `plot_group_traces`, `plot_constriction` take a `fig_name` so `light_deep.py` can reuse them.
 
 [`feature_definitions.py`](feature_definitions.py), `main()`; `--export`, and `--others` for the other imagers' export. Imports `capillary_co2.py` and `features.py`.
 
 - `vessel_features(t, rel, sd, rise, off)`: **the chosen definitions** (2026-12-13, [report](reports/feature_definitions.md)): onset = first of 2 rows at z ≥ 2; peak and undershoot = extremes of a 3-row running mean of relative diameter; recovery = first of 2 rows back below 2 SD; time dilated. Works on any imager's rows once they have times.
 - `literal_features`: Mike's proposals as written, for comparison only. The `*_check` functions produce the report's tables; `plot_examples` its figure.
+
+[`light_deep.py`](light_deep.py), `main()`; `--export`. Light vs. deep KX in Qinwen's sessions with the chosen definitions ([report](reports/capillary_diam_response.md)): per-mouse features (`feature_definitions.mouse_medians`), group medians and Mann-Whitney over mice, the animals in both groups, `features.py`'s group traces, and constriction as each mouse after CO2 off against the control mice's range (`after_off_by_mouse`, `control_range`, `plot_after_off`; `features.constriction_table` kept as a check).
 
 [`imagers.py`](imagers.py), `main()`; `--export` and `--others`. Imports all three above. Qinwen vs. Stella vs. Yingshan ([report](reports/imager_comparison.md)).
 
@@ -65,8 +67,8 @@ Describe the path from "user invokes the app" to "result". List each layer brief
 
 ### 3. Outputs
 
-- `results/summary.txt`: every number in one text file. `vessel_summary.csv`, `mouse_summary.csv`, `co2_timing.csv` and `response_latencies.csv` hold the tables. From `features.py`: `features_summary.txt`, `vessel_features.csv`, `constriction_matched.csv`. From `feature_definitions.py`: `feature_definitions.txt`. From `imagers.py`: `imagers_summary.txt`, `imagers_animals.csv`, `imagers_sessions.csv`. From `correlations.py`: `correlations_summary.txt`, `correlations_slopes.csv`.
-- `figures/heatmaps_relative_diameter`, `traces_relative_diameter`, `co2_sensor`; from `features.py`: `features_group_traces`, `features_example_fits`, `features_normalization`, `features_constriction`; from `feature_definitions.py`: `feature_definitions_example`; from `imagers.py`: `imagers_peak_per_animal`, `imagers_traces`; from `correlations.py`: `correlations_slopes` (`.png`, `.pdf`).
+- `results/summary.txt`: every number in one text file. `vessel_summary.csv`, `mouse_summary.csv`, `co2_timing.csv` and `response_latencies.csv` hold the tables. From `features.py`: `features_summary.txt`, `vessel_features.csv`, `constriction_matched.csv`. From `feature_definitions.py`: `feature_definitions.txt`. From `light_deep.py`: `light_deep_summary.txt`. From `imagers.py`: `imagers_summary.txt`, `imagers_animals.csv`, `imagers_sessions.csv`. From `correlations.py`: `correlations_summary.txt`, `correlations_slopes.csv`.
+- `figures/heatmaps_relative_diameter`, `traces_relative_diameter`, `co2_sensor`; from `features.py`: `features_group_traces`, `features_example_fits`, `features_normalization`, `features_constriction`; from `feature_definitions.py`: `feature_definitions_example`; from `light_deep.py`: `light_deep_group_traces`, `light_deep_constriction`; from `imagers.py`: `imagers_peak_per_animal`, `imagers_traces`; from `correlations.py`: `correlations_slopes` (`.png`, `.pdf`).
 - `reports/`: living write-ups, written by hand from `results/` and `figures/`.
 
 ## Repo Structure Map
@@ -82,6 +84,7 @@ capillary-CO2-analysis/
 |- capillary_co2.py          # the analysis: loading, overview tables and figures
 |- features.py               # per-vessel response features, first pass (imports capillary_co2)
 |- feature_definitions.py    # the chosen feature definitions and the checks behind them
+|- light_deep.py             # light vs. deep KX with the chosen definitions
 |- imagers.py                # Qinwen vs. Stella vs. Yingshan
 |- correlations.py           # response features vs. vessel and mouse properties
 |- tests/test_capillary_co2.py
@@ -109,6 +112,7 @@ Many repos accumulate parallel implementations during refactors; without an expl
 - [`capillary_co2.py`](capillary_co2.py)
 - [`features.py`](features.py)
 - [`feature_definitions.py`](feature_definitions.py)
+- [`light_deep.py`](light_deep.py)
 - [`imagers.py`](imagers.py)
 - [`correlations.py`](correlations.py)
 - [`tests/test_capillary_co2.py`](tests/test_capillary_co2.py)
@@ -126,14 +130,14 @@ Applies to any repo with codegen, migrations, lockfiles, compiled assets, extrac
 ### Authored — hand-edit these
 
 - [`export_mat.m`](export_mat.m): generates `data/export/`.
-- [`capillary_co2.py`](capillary_co2.py), [`features.py`](features.py), [`feature_definitions.py`](feature_definitions.py) and [`imagers.py`](imagers.py): generate `results/` and `figures/`.
+- [`capillary_co2.py`](capillary_co2.py), [`features.py`](features.py), [`feature_definitions.py`](feature_definitions.py), [`light_deep.py`](light_deep.py) and [`imagers.py`](imagers.py): generate `results/` and `figures/`.
 - [`reports/`](reports/): hand-written; quote numbers from `results/`. Five living reports, one per purpose (the data overview first), updated in place; superseded ones go to `reports/archived/`. Conventions: `AGENTS.md` (Project-Specific Reminders, Reports).
 - [`background.md`](background.md): hand-written, no results; open questions live in the [data overview](reports/data_overview.md#questions).
 
 ### Derived — never hand-edit; regenerate instead
 
 - `data/export/`: regenerate with `matlab -batch "export_mat"`. The source of truth is Mike's `.mat` files.
-- [`results/`](results/) and [`figures/`](figures/): regenerate with `python capillary_co2.py && python features.py && python feature_definitions.py && python imagers.py && python correlations.py`.
+- [`results/`](results/) and [`figures/`](figures/): regenerate with `python capillary_co2.py && python features.py && python feature_definitions.py && python light_deep.py && python imagers.py && python correlations.py`.
 - [`.copier-answers.yml`](.copier-answers.yml): written by `treaty init` / `treaty update`.
 
 ## Tests And Fixtures

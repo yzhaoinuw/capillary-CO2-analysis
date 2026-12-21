@@ -214,3 +214,26 @@ def test_within_animal_centring_removes_between_animal_differences():
     D = co.prepare(F)
     assert list(D.x_baseline_diameter_within) == [-1.0, 0.0, 1.0, -1.0, 0.0, 1.0]  # animal b's offset is gone
     assert abs(D.peak.iloc[0] - 10.0) < 1e-9 and abs(D.undershoot.iloc[0] + 5.0) < 1e-9
+
+
+def test_light_deep_pairs_animals_and_reports_sizes_as_percent():
+    import light_deep as ld
+
+    M = pd.DataFrame(
+        dict(
+            group=["light/CO2", "deep/CO2", "deep/CO2"],
+            mouse=["20260908M1", "20260920M1", "20260921M9"],
+            peak_rel=[1.20, 1.10, 1.05],
+            responding_share=[0.9, 0.7, 0.5],
+            onset_s=[40.0, 90.0, np.nan],
+        )
+    )
+    M["animal"] = M.mouse.str[-2:]
+    S = ld.same_animals(M)
+    assert list(S.animal) == ["M1"]  # M9 has only one group
+    assert S.peak_rel_light.iloc[0] == 1.20 and S.peak_rel_deep.iloc[0] == 1.10
+    for col in ["recovery_s", "dilated_s", "undershoot_rel", "peak_t_s"]:
+        M[col] = 1.0
+    G = ld.group_summary(M).set_index(["group", "feature"])
+    assert G.loc[("light/CO2", "peak (% above baseline)"), "median"] == 20.0
+    assert G.loc[("deep/CO2", "onset (s from rise start)"), "mice"] == 1  # NaN onset left out

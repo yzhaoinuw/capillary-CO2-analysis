@@ -267,7 +267,7 @@ def constriction_table(V):
 # ---------------------------------------------------------------- figures
 
 
-def plot_group_traces(D, events, fig_dir):
+def plot_group_traces(D, events, fig_dir, fig_name="features_group_traces"):
     """Mean over mice (each mouse = median over its capillaries) on both scales, aligned to the CO2 rise start."""
     ev = events.set_index("mouse")
     d = D.assign(t_on=D.t_v - D.mouse.map(ev.rise_s), z=(D.rel - 1) / D.base_sd_rel)
@@ -300,7 +300,7 @@ def plot_group_traces(D, events, fig_dir):
     fig.text(0.01, -0.04, "Line: mean over mice of each mouse's median capillary; band: ± SEM over mice. Dotted: CO2 rise start "
              "(sensor leaves room air); grey: CO2 sensor ≥ 9% (median times over CO2 sessions).",
              fontsize=8, color=cc.TEXT2)  # fmt: skip
-    cc._save(fig, fig_dir, "features_group_traces")
+    cc._save(fig, fig_dir, fig_name)
 
 
 def plot_normalization(F, fig_dir):
@@ -359,7 +359,7 @@ def plot_example_fits(D, F, events, fig_dir):
     cc._save(fig, fig_dir, "features_example_fits")
 
 
-def plot_constriction(K, fig_dir):
+def plot_constriction(K, fig_dir, fig_name="features_constriction"):
     groups = list(dict.fromkeys(K.anes))
     fig, axs = plt.subplots(len(groups), 2, figsize=(9, 2.8 * len(groups)), squeeze=False, sharey="col")
     for row, anes in zip(axs, groups):
@@ -381,7 +381,7 @@ def plot_constriction(K, fig_dir):
     fig.text(0.01, -0.03, "Mixed model with a random intercept per mouse; bars = 95% CI. Below 0 = narrower than controls.",
              fontsize=8, color=cc.TEXT2)  # fmt: skip
     fig.tight_layout()
-    cc._save(fig, fig_dir, "features_constriction")
+    cc._save(fig, fig_dir, fig_name)
 
 
 # ---------------------------------------------------------------- main

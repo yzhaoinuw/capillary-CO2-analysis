@@ -4,8 +4,8 @@ Write-up: reports/imager_comparison.md. Features come from feature_definitions.v
 definitions fixed on 2026-12-13); nothing is redefined here.
 
 Sessions: Dura On only, sorted by the metadata's AnesthesiaClassification into Mike's four groups (his slide 6):
-Baseline (no CO2), Light KX, Deep KX, Deep KX redosed. "No Anesthesia" and Dura "Unknown" sessions are listed and
-left out. Where the imager has corrected the metadata, OTHERS_FIX applies the imager's answer first. Qinwen's sessions keep
+Baseline (no CO2), Light KX, Deep KX, Deep KX redosed. Sessions still labelled "No Anesthesia" or Dura "Unknown" are
+listed and left out. Where the imager has corrected the metadata, OTHERS_FIX applies the imager's answer first. Qinwen's sessions keep
 capillary_co2's exclusions and anesthesia groups. Recordings in which the mouse woke up are left out (OTHERS_WOKE),
 as Qinwen's waking mouse is; the summary repeats the light-KX comparison with them kept.
 
@@ -16,7 +16,7 @@ To run the same feature code, their rows are given an interval (row_seconds): Yi
 after CO2 off and of the undershoot window, and no time from it is reported.
 
 An animal can have several sessions in a group (same name and birth date, same imager); its vessels are pooled.
-Names are never matched across imagers.
+Names are not matched across imagers, except where the imagers confirmed one mouse (SAME_ANIMAL).
 
 Usage: python imagers.py [--export DIR] [--others DIR]
 """
@@ -41,8 +41,12 @@ OTHERS_ROW_S = (
 OTHERS_ROW_S_DATE = {
     ("Yingshan", "25-Apr-2026"): 25.0
 }  # 12 / 12 / 26-27 rows; more averaging elsewhere (Yingshan)
-# Metadata corrections from the imager (Yingshan's email, 2026-12-18), keyed by (file, mouse_idx): the five sessions
-# labelled "No Anesthesia" got KX, and "F6 redose" is the same female F6.
+STELLA_0_100, STELLA_100_200, STELLA_200_300 = (
+    f"Capillary Imaging in Depth {band}um.mat" for band in ("0-100", "100-200", "200-300")
+)
+# Metadata corrections from the imagers, keyed by (file, mouse_idx). Yingshan (2026-12-18): the five sessions labelled
+# "No Anesthesia" got KX, and "F6 redose" is the same female F6. Stella (2026-12-22): every session was Dura On and
+# light KX, and 236 got CO2.
 OTHERS_FIX = {
     ("Shallow kx summary.mat", 1): {"AnesthesiaClassification": "Light KX"},  # F6, 2 Jun 2026
     ("Shallow kx summary.mat", 7): {"AnesthesiaClassification": "Light KX"},  # F5, 14 Jun 2026
@@ -50,7 +54,16 @@ OTHERS_FIX = {
     ("Deep KX summary.mat", 4): {"AnesthesiaClassification": "Deep KX"},  # M2, 20 Aug 2026, not redosed
     ("Deep KX summary.mat", 5): {"AnesthesiaClassification": "Deep KX"},  # M4, 20 Aug 2026, not redosed
     ("Deep KX summary.mat", 2): {"Sex": "Female"},  # F6 redose, 1 Sep 2026
+    (STELLA_0_100, 4): {"Dura": "Yes"},  # 742, 19 Jul 2026
+    (STELLA_100_200, 2): {"AnesthesiaClassification": "Light KX"},  # 736, 12 Jun 2026
+    (STELLA_100_200, 3): {"Dura": "Yes", "CO2Determination": "Written CO2 in Vasometric Files"},  # 236
+    (STELLA_100_200, 4): {"Dura": "Yes"},  # 130, 10 Jun 2026
+    (STELLA_100_200, 5): {"Dura": "Yes"},  # 131, 10 Jun 2026
+    (STELLA_200_300, 1): {"Dura": "Yes"},  # 131, 22 Jun 2026
+    (STELLA_200_300, 2): {"AnesthesiaClassification": "Light KX"},  # 131, 23 Jul 2026
 }
+# One mouse imaged by two imagers: Yingshan's 131 is Stella's (Stella, 2026-12-22). The files' birth dates disagree.
+SAME_ANIMAL = {"Yingshan 131 (born 28-Mar-2026)": "Stella 131 (born 09-Feb-2026)"}
 # Recordings in which the mouse woke up (Yingshan's animal roster, 2026-12-18), keyed by (file, mouse_idx): the
 # whole session, or only the recording of one depth band (named in the vessel's folder). When they woke wasn't
 # recorded; M7 25 Apr and F3 1 Jun stayed stable throughout (Yingshan, 2026-12-21) but stay out too (the user's call).
@@ -60,6 +73,18 @@ OTHERS_WOKE = {
     ("Shallow kx summary.mat", 6): None,  # F5, 2 Jun 2026
     ("Shallow kx summary.mat", 8): "100-200",  # F3, 27 Apr 2026
     ("Shallow kx summary.mat", 9): None,  # F3, 1 Jun 2026
+}
+# Sessions that end 8% or more above baseline though the gas was off and the mouse isn't known to have woken: peak and
+# responding only, their undershoot is left empty (the user's calls, 2026-12-22). In Stella's five the capillaries
+# narrow after CO2, then widen again (mice perhaps close to waking, Stella says of the first three); Yingshan's M8
+# never comes below +6%. This selects sessions by how they end, so what is left leans towards those that came back.
+PEAK_ONLY = {
+    (STELLA_0_100, 3),  # 736, 19 Jul 2026
+    (STELLA_100_200, 1),  # 738, 12 Jun 2026
+    (STELLA_200_300, 3),  # 736, 23 Jul 2026
+    (STELLA_100_200, 2),  # 736, 12 Jun 2026
+    (STELLA_100_200, 4),  # 130, 10 Jun 2026
+    ("Shallow kx summary.mat", 5),  # Yingshan's M8, 25 Apr 2026
 }
 SUSPECT_ROI_MOUSE = (
     "20260921M7"  # v2 and v4 widen ~1.9x and ~2.9x under CO2: ROIs asked about (data overview)
@@ -88,6 +113,7 @@ def session_table(mice, imager_of):
     s["co2"] = ~s.CO2Determination.eq("Only Baseline")
     s["redose"] = s.mouse.str.contains("redose") | s.file.str.contains("redose")
     s["animal"] = s.imager + " " + s.mouse.str.split().str[0] + " (born " + s.DateOfBirth + ")"
+    s["animal"] = s.animal.replace(SAME_ANIMAL)
     s["group"] = [session_group(c, a, r) for c, a, r in zip(s.co2, s.AnesthesiaClassification, s.redose)]
     why = np.select(
         [s.nvessels == 0, s.Dura != "Yes", ~s.AnesthesiaClassification.isin(["Light KX", "Deep KX"])],
@@ -141,6 +167,7 @@ def qinwen_vessels(export):
     F = F[["id", "base_cv", "responds", "peak_rel", "undershoot_rel"]].merge(
         info, left_on="id", right_index=True
     )
+    F["undershoot_any"] = F.undershoot_rel  # before PEAK_ONLY, which holds none of Qinwen's
     F = F.merge(half_rate(D, events), on="id")
     first_co2 = D[D.dataset == 2].groupby("mouse").row.min()
     T = D.assign(row_from_on=D.row - D.mouse.map(first_co2), in_co2=D.dataset == 2)[
@@ -221,7 +248,8 @@ def other_vessels(others):
         woke = woke_recording(v.file, v.mouse_idx, v.path)
         feats.append(dict(id=vid, mouse=sess.mouse, base_um=base.mean(), depth=band_middle(v.file, v.depth), base_cv=sd,
                           responds=f["responds"], peak_rel=f["peak_rel"],
-                          undershoot_rel=f["undershoot_rel"], woke=woke))  # fmt: skip
+                          undershoot_rel=np.nan if (v.file, v.mouse_idx) in PEAK_ONLY else f["undershoot_rel"],
+                          undershoot_any=f["undershoot_rel"], woke=woke))  # fmt: skip
         traces.append(pd.DataFrame(dict(id=vid, mouse=sess.mouse, row_from_on=rows - k0,
                                         in_co2=(rows >= k0) & (rows <= k1), rel=rel, woke=woke)))  # fmt: skip
     S.attrs["shifted"] = shifted
@@ -355,7 +383,8 @@ def responding_checks(F, group="Light KX"):
 
 
 def end_level(T, S):
-    """CO2 sessions: how far the median capillary is from baseline over the session's last 10 stacks."""
+    """CO2 sessions: how far the median capillary is from baseline over the session's last 10 stacks, over its last
+    3, and at its lowest after CO2 (a session can come back and then widen again)."""
     T = T[T.group != "Baseline (no CO2)"]
     co2_end = T[T.in_co2].groupby("mouse").row_from_on.max()
     last = T.groupby("mouse").row_from_on.max()
@@ -365,6 +394,9 @@ def end_level(T, S):
     out["co2_stacks"] = (co2_end + 1).reindex(lvl.index)
     out["stacks_after_co2"] = (last - co2_end).reindex(lvl.index)
     out["end_level"] = lvl.round(3)
+    after = T[T.row_from_on > T.mouse.map(co2_end)].groupby(["mouse", "row_from_on"]).rel.median()
+    out["last_3"] = after.groupby("mouse").apply(lambda x: x.iloc[-3:].median()).round(3)
+    out["lowest_after_co2"] = after.groupby("mouse").min().round(3)
     return out.reset_index().sort_values("end_level", ascending=False)
 
 
@@ -495,6 +527,11 @@ def main():
     P = animal_level_tests(A)
     K_deep, P_deep = imager_model(F, "Deep KX"), animal_level_tests(A, "Deep KX")
     K_deep_m7 = imager_model(F[~F.mouse.str.contains(SUSPECT_ROI_MOUSE)], "Deep KX")
+    rising = S[
+        [(f, i) in PEAK_ONLY and im == "Stella" for f, i, im in zip(S.file, S.mouse_idx, S.imager)]
+    ].mouse
+    F_flat = F[~F.mouse.isin(rising)]
+    K_flat, P_flat = imager_model(F_flat), animal_level_tests(animal_table(F_flat))
     W = who_table(A)
     C1, C2 = checks(F)
     C3, C4 = responding_checks(F)
@@ -515,6 +552,8 @@ def main():
         "# imagers.py summary (capillaries <= 6 um, Dura On; definitions: feature_definitions.py)\n",
         f"Rows {OTHERS_ROW_S:.0f} s apart (Yingshan's confirmed, Stella's assumed; 25 Apr 2026: 25 s). "
         "Window lengths only.",
+        "\nPeak only, undershoot left out (end 8-17% above baseline): "
+        + "; ".join(f"{f.replace('.mat', '')} #{i}" for f, i in sorted(PEAK_ONLY)),
         "\nVessel tables with shifted headers (mean diameter located by content):\n  "
         + "\n  ".join(S.attrs["shifted"]),
         block("Sessions left out", S[S.left_out != ""][["imager", "file", "mouse", "left_out"]]),
@@ -543,9 +582,11 @@ def main():
         block("Check 5, waking recordings kept: light KX per imager", M_all),
         block("Check 5, waking recordings kept: light KX, every imager pair (mixed model)", K_all),
         block("Check 5, waking recordings kept: light KX, animal as the unit", P_all),
+        block("Check 7, Stella's five late-rising sessions left out: light KX, every imager pair", K_flat),
+        block("Check 7, Stella's five late-rising sessions left out: light KX, animal as the unit", P_flat),
         block(
-            "CO2 sessions, waking recordings included: median capillary over the last 10 stacks (relative to "
-            "baseline); woke = share of its capillaries from a waking recording",
+            "CO2 sessions, waking recordings included: median capillary over the last 10 stacks, over the "
+            "last 3, and at its lowest after CO2 (relative to baseline); woke = share of its capillaries from a waking recording",
             E,
         ),
         block("Per animal", A),

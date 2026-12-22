@@ -6,13 +6,13 @@ Slopes are % points of the feature per 1 um of baseline diameter, per 100 um of 
 
                   covariate varies_at   imager  n_values    lo  median     hi  values_in_one_session  values_in_one_animal
      baseline diameter (um)    vessel   Qinwen       109  2.80    4.22   5.93                     46                    46
-     baseline diameter (um)    vessel   Stella        55  2.22    3.53   5.28                     13                    20
+     baseline diameter (um)    vessel   Stella       111  2.22    3.62   5.85                     13                    37
      baseline diameter (um)    vessel Yingshan        41  2.42    4.09   5.61                      7                    11
 depth from the surface (um)    vessel   Qinwen        10 30.00   90.00 161.00                      7                     7
-depth from the surface (um)    vessel   Stella         3 50.00   50.00 250.00                      1                     2
+depth from the surface (um)    vessel   Stella         3 50.00  150.00 250.00                      1                     3
 depth from the surface (um)    vessel Yingshan        32 26.00   90.00 200.00                      7                    10
              bodyweight (g)    animal   Qinwen         4 21.00   22.00  25.00                      1                     1
-             bodyweight (g)    animal   Stella         2 24.00   25.00  25.00                      1                     1
+             bodyweight (g)    animal   Stella         4 21.00   25.00  26.00                      1                     2
              bodyweight (g)    animal Yingshan         6 20.00   26.00  30.00                      1                     2
 
 
@@ -20,32 +20,43 @@ depth from the surface (um)    vessel Yingshan        32 26.00   90.00 200.00   
 
       feature                   covariate   imager   unit  capillaries  animals  animals_informing  slope  ci_lo  ci_hi     p  spearman_r
 peak dilation      baseline diameter (um)   Qinwen vessel          110        4                  4  1.045 -1.388  3.478 0.400         NaN
-peak dilation      baseline diameter (um)   Stella vessel           55        4                  4 -0.249 -1.488  0.989 0.693         NaN
+peak dilation      baseline diameter (um)   Stella vessel          111        6                  6  0.186 -0.766  1.138 0.702         NaN
 peak dilation      baseline diameter (um) Yingshan vessel           41        6                  6  0.552 -0.516  1.619 0.311         NaN
 peak dilation depth from the surface (um)   Qinwen vessel          110        4                  4  1.178 -2.732  5.089 0.555         NaN
-peak dilation depth from the surface (um)   Stella vessel           55        4                  1 -2.736 -4.113 -1.360 0.000         NaN
+peak dilation depth from the surface (um)   Stella vessel          111        6                  3  0.097 -1.016  1.209 0.865         NaN
 peak dilation depth from the surface (um) Yingshan vessel           41        6                  6 -3.069 -6.291  0.153 0.062         NaN
 peak dilation              bodyweight (g)   Qinwen animal          110        4                  4    NaN    NaN    NaN 0.750       0.400
-peak dilation              bodyweight (g)   Stella animal           55        4                  4    NaN    NaN    NaN 1.000       0.258
+peak dilation              bodyweight (g)   Stella animal          111        6                  6    NaN    NaN    NaN 0.350      -0.516
 peak dilation              bodyweight (g) Yingshan animal           41        6                  6    NaN    NaN    NaN 0.103       0.771
    undershoot      baseline diameter (um)   Qinwen vessel          110        4                  4 -0.839 -2.081  0.403 0.185         NaN
-   undershoot      baseline diameter (um)   Stella vessel           55        4                  4  0.367 -1.202  1.936 0.647         NaN
-   undershoot      baseline diameter (um) Yingshan vessel           41        6                  6  0.520 -1.062  2.103 0.519         NaN
+   undershoot      baseline diameter (um)   Stella vessel           66        4                  4 -0.050 -0.878  0.779 0.906         NaN
+   undershoot      baseline diameter (um) Yingshan vessel           35        5                  5  0.462 -1.354  2.279 0.618         NaN
    undershoot depth from the surface (um)   Qinwen vessel          110        4                  4  1.693 -0.291  3.677 0.094         NaN
-   undershoot depth from the surface (um)   Stella vessel           55        4                  1 -2.771 -4.609 -0.932 0.003         NaN
-   undershoot depth from the surface (um) Yingshan vessel           41        6                  6  1.794 -3.141  6.728 0.476         NaN
+   undershoot depth from the surface (um)   Stella vessel           66        4                  1 -0.663 -1.656  0.330 0.191         NaN
+   undershoot depth from the surface (um) Yingshan vessel           35        5                  5  2.487 -3.444  8.418 0.411         NaN
    undershoot              bodyweight (g)   Qinwen animal          110        4                  4    NaN    NaN    NaN 0.750       0.400
-   undershoot              bodyweight (g)   Stella animal           55        4                  4    NaN    NaN    NaN 1.000      -0.258
-   undershoot              bodyweight (g) Yingshan animal           41        6                  6    NaN    NaN    NaN 0.242       0.600
+   undershoot              bodyweight (g)   Stella animal           66        4                  4    NaN    NaN    NaN 1.000       0.000
+   undershoot              bodyweight (g) Yingshan animal           35        5                  5    NaN    NaN    NaN 0.683       0.300
+
+
+## Who the undershoot is measured on: sessions that ended high are left out (imagers.PEAK_ONLY)
+
+    sessions   imager  capillaries  below_baseline  share_below  median_undershoot_pct
+   used here   Qinwen          110             100         0.91                  -6.14
+   used here   Stella           66              62         0.94                  -3.87
+   used here Yingshan           35              24         0.69                  -1.70
+all sessions   Qinwen          110             100         0.91                  -6.14
+all sessions   Stella          111              81         0.73                  -3.26
+all sessions Yingshan           41              24         0.59                  -0.89
 
 
 ## Do the imagers share one slope? (interaction test; pooled slope if they do)
 
       feature                   covariate  pooled_slope  ci_lo  ci_hi  p_slope  p_slopes_differ
-peak dilation      baseline diameter (um)         0.571 -0.783  1.925    0.408            0.746
-peak dilation depth from the surface (um)        -0.803 -2.938  1.331    0.461            0.188
-   undershoot      baseline diameter (um)        -0.227 -1.077  0.623    0.601            0.338
-   undershoot depth from the surface (um)        -0.328 -1.666  1.011    0.631            0.004
+peak dilation      baseline diameter (um)         0.570 -0.517  1.656    0.304            0.733
+peak dilation depth from the surface (um)         0.324 -1.200  1.848    0.677            0.559
+   undershoot      baseline diameter (um)        -0.366 -1.121  0.389    0.342            0.422
+   undershoot depth from the surface (um)         0.484 -0.656  1.625    0.405            0.100
 
 
 ## Qinwen only: are the slopes the same under light and deep KX?

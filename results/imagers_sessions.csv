@@ -23,16 +23,16 @@ Yingshan,Baseline only.mat,Yingshan Baseline only #1,Yingshan F6 (born 01-Jan-20
 Stella,Capillary Imaging in Depth 0-100um.mat,Stella Capillary Imaging in Depth 0-100um #1,Stella 131 (born 09-Feb-2026),Light KX,Yes,Written CO2 in Vasometric Files,Light KX,13,
 Stella,Capillary Imaging in Depth 0-100um.mat,Stella Capillary Imaging in Depth 0-100um #2,Stella 130 (born 09-Feb-2026),Light KX,Yes,Written CO2 in Vasometric Files,Light KX,13,
 Stella,Capillary Imaging in Depth 0-100um.mat,Stella Capillary Imaging in Depth 0-100um #3,Stella 736 (born 05-Jan-2026),Light KX,Yes,Written CO2 in Vasometric Files,Light KX,11,
-Stella,Capillary Imaging in Depth 0-100um.mat,Stella Capillary Imaging in Depth 0-100um #4,Stella 742 (born 05-Jan-2026),Light KX,Unknown,Written CO2 in Vasometric Files,Light KX,8,Dura Unknown
+Stella,Capillary Imaging in Depth 0-100um.mat,Stella Capillary Imaging in Depth 0-100um #4,Stella 742 (born 05-Jan-2026),Light KX,Yes,Written CO2 in Vasometric Files,Light KX,8,
 Stella,Capillary Imaging in Depth 100-200um.mat,Stella Capillary Imaging in Depth 100-200um #1,Stella 738 (born 01-May-2026),Light KX,Yes,Written CO2 in Vasometric Files,Light KX,10,
-Stella,Capillary Imaging in Depth 100-200um.mat,Stella Capillary Imaging in Depth 100-200um #2,Stella 736 (born 05-Jan-2026),No Anesthesia,Yes,Written CO2 in Vasometric Files,Deep KX,6,anesthesia: No Anesthesia
-Stella,Capillary Imaging in Depth 100-200um.mat,Stella Capillary Imaging in Depth 100-200um #3,Stella 236 (born 24-Feb-2025),Light KX,Unknown,Only Baseline,Baseline (no CO2),10,Dura Unknown
-Stella,Capillary Imaging in Depth 100-200um.mat,Stella Capillary Imaging in Depth 100-200um #4,Stella 130 (born 09-Feb-2026),Light KX,Unknown,Written CO2 in Vasometric Files,Light KX,10,Dura Unknown
-Stella,Capillary Imaging in Depth 100-200um.mat,Stella Capillary Imaging in Depth 100-200um #5,Stella 131 (born 09-Feb-2026),Light KX,Unknown,Written CO2 in Vasometric Files,Light KX,12,Dura Unknown
-Stella,Capillary Imaging in Depth 200-300um.mat,Stella Capillary Imaging in Depth 200-300um #1,Stella 131 (born 09-Feb-2026),Light KX,Unknown,Written CO2 in Vasometric Files,Light KX,8,Dura Unknown
-Stella,Capillary Imaging in Depth 200-300um.mat,Stella Capillary Imaging in Depth 200-300um #2,Stella 131 (born 09-Feb-2026),No Anesthesia,Yes,Written CO2 in Vasometric Files,Deep KX,6,anesthesia: No Anesthesia
+Stella,Capillary Imaging in Depth 100-200um.mat,Stella Capillary Imaging in Depth 100-200um #2,Stella 736 (born 05-Jan-2026),Light KX,Yes,Written CO2 in Vasometric Files,Light KX,6,
+Stella,Capillary Imaging in Depth 100-200um.mat,Stella Capillary Imaging in Depth 100-200um #3,Stella 236 (born 24-Feb-2025),Light KX,Yes,Written CO2 in Vasometric Files,Light KX,10,
+Stella,Capillary Imaging in Depth 100-200um.mat,Stella Capillary Imaging in Depth 100-200um #4,Stella 130 (born 09-Feb-2026),Light KX,Yes,Written CO2 in Vasometric Files,Light KX,10,
+Stella,Capillary Imaging in Depth 100-200um.mat,Stella Capillary Imaging in Depth 100-200um #5,Stella 131 (born 09-Feb-2026),Light KX,Yes,Written CO2 in Vasometric Files,Light KX,12,
+Stella,Capillary Imaging in Depth 200-300um.mat,Stella Capillary Imaging in Depth 200-300um #1,Stella 131 (born 09-Feb-2026),Light KX,Yes,Written CO2 in Vasometric Files,Light KX,8,
+Stella,Capillary Imaging in Depth 200-300um.mat,Stella Capillary Imaging in Depth 200-300um #2,Stella 131 (born 09-Feb-2026),Light KX,Yes,Written CO2 in Vasometric Files,Light KX,6,
 Stella,Capillary Imaging in Depth 200-300um.mat,Stella Capillary Imaging in Depth 200-300um #3,Stella 736 (born 05-Jan-2026),Light KX,Yes,Written CO2 in Vasometric Files,Light KX,9,
-Yingshan,Deep KX summary.mat,Yingshan Deep KX summary #1,Yingshan 131 (born 28-Mar-2026),Deep KX,Yes,Written CO2 in Vasometric Files,"Deep KX, redosed",10,
+Yingshan,Deep KX summary.mat,Yingshan Deep KX summary #1,Stella 131 (born 09-Feb-2026),Deep KX,Yes,Written CO2 in Vasometric Files,"Deep KX, redosed",10,
 Yingshan,Deep KX summary.mat,Yingshan Deep KX summary #2,Yingshan F6 (born 01-Jan-2026),Deep KX,Yes,Written CO2 in Vasometric Files,"Deep KX, redosed",9,
 Yingshan,Deep KX summary.mat,Yingshan Deep KX summary #3,Yingshan F6 (born 01-Jan-2026),Deep KX,Yes,Written CO2 in Vasometric Files,Deep KX,9,
 Yingshan,Deep KX summary.mat,Yingshan Deep KX summary #4,Yingshan M2 (born 12-Feb-2026),Deep KX,Yes,Written CO2 in Vasometric Files,Deep KX,6,

@@ -2,6 +2,8 @@
 
 Rows 30 s apart (Yingshan's confirmed, Stella's assumed; 25 Apr 2026: 25 s). Window lengths only.
 
+Peak only, undershoot left out (end 8-17% above baseline): Capillary Imaging in Depth 0-100um #3; Capillary Imaging in Depth 100-200um #1; Capillary Imaging in Depth 100-200um #2; Capillary Imaging in Depth 100-200um #4; Capillary Imaging in Depth 200-300um #3; Shallow kx summary #5
+
 Vessel tables with shifted headers (mean diameter located by content):
   Deep KX summary.mat #4 v1: mean found in 'SD'
   Shallow kx summary.mat #1 v4: mean found in 'SD'
@@ -10,17 +12,10 @@ Vessel tables with shifted headers (mean diameter located by content):
 
 ## Sessions left out
 
-imager                                     file                                          mouse                  left_out
-Qinwen               Qh_deep KX_with_redose.mat                                     20260930M4            no vessel data
-Qinwen               Qh_deep KX_with_redose.mat                                     20260930M6            no vessel data
-Qinwen                         Qh_light KX_.mat                                     20260903M9      woke up at ~17.5 min
-Stella   Capillary Imaging in Depth 0-100um.mat   Stella Capillary Imaging in Depth 0-100um #4              Dura Unknown
-Stella Capillary Imaging in Depth 100-200um.mat Stella Capillary Imaging in Depth 100-200um #2 anesthesia: No Anesthesia
-Stella Capillary Imaging in Depth 100-200um.mat Stella Capillary Imaging in Depth 100-200um #3              Dura Unknown
-Stella Capillary Imaging in Depth 100-200um.mat Stella Capillary Imaging in Depth 100-200um #4              Dura Unknown
-Stella Capillary Imaging in Depth 100-200um.mat Stella Capillary Imaging in Depth 100-200um #5              Dura Unknown
-Stella Capillary Imaging in Depth 200-300um.mat Stella Capillary Imaging in Depth 200-300um #1              Dura Unknown
-Stella Capillary Imaging in Depth 200-300um.mat Stella Capillary Imaging in Depth 200-300um #2 anesthesia: No Anesthesia
+imager                       file      mouse             left_out
+Qinwen Qh_deep KX_with_redose.mat 20260930M4       no vessel data
+Qinwen Qh_deep KX_with_redose.mat 20260930M6       no vessel data
+Qinwen           Qh_light KX_.mat 20260903M9 woke up at ~17.5 min
 
 
 ## Capillaries left out: the mouse woke up during their recording
@@ -39,7 +34,7 @@ Yingshan Light KX Yingshan M7 (born 31-Dec-2025) Yingshan Shallow kx summary #4 
 Baseline (no CO2)   Qinwen        5         7          168 1.034    1.001    1.072       0.050        0.038       30.0          90.0      151.0
 Baseline (no CO2) Yingshan        1         1           10 0.994    0.994    0.994       0.000        0.021        0.0          30.0       80.0
          Light KX   Qinwen        4         4          110 1.157    1.126    1.223       0.895        0.033       30.0          90.0      161.0
-         Light KX   Stella        4         5           55 1.100    1.070    1.144       0.975        0.024       50.0          50.0      250.0
+         Light KX   Stella        6        12          111 1.114    1.072    1.144       0.934        0.026       50.0         150.0      250.0
          Light KX Yingshan        6         7           41 1.078    1.035    1.113       0.618        0.026       26.0          90.0      200.0
           Deep KX   Qinwen        6         6          152 1.106    1.042    1.245       0.714        0.031       30.0          90.0      160.0
           Deep KX Yingshan        3         3           19 1.088    1.036    1.101       0.714        0.028        8.0          52.0       94.0
@@ -49,27 +44,27 @@ Baseline (no CO2) Yingshan        1         1           10 0.994    0.994    0.9
 ## Light KX, every imager pair: capillaries nested in animals (mixed model)
 
          measure                          pair   diff  ci_lo  ci_hi     p
- peak (relative)               Stella - Qinwen -0.069 -0.120 -0.019 0.007
- peak (relative)             Yingshan - Qinwen -0.105 -0.153 -0.056 0.000
- peak (relative)             Yingshan - Stella -0.035 -0.086  0.015 0.166
+ peak (relative)               Stella - Qinwen -0.066 -0.108 -0.024 0.002
+ peak (relative)             Yingshan - Qinwen -0.105 -0.150 -0.060 0.000
+ peak (relative)             Yingshan - Stella -0.039 -0.081  0.004 0.072
  peak (relative) overall (imager in the model)    NaN    NaN    NaN 0.001
-share responding               Stella - Qinwen  0.081 -0.140  0.302 0.473
-share responding             Yingshan - Qinwen -0.255 -0.468 -0.042 0.019
-share responding             Yingshan - Stella -0.335 -0.557 -0.114 0.003
-share responding overall (imager in the model)    NaN    NaN    NaN 0.010
+share responding               Stella - Qinwen -0.003 -0.224  0.217 0.977
+share responding             Yingshan - Qinwen -0.256 -0.488 -0.023 0.031
+share responding             Yingshan - Stella -0.252 -0.469 -0.036 0.023
+share responding overall (imager in the model)    NaN    NaN    NaN 0.043
 
 
 ## Light KX, the same with the animal as the unit (per-animal medians)
 
          measure                        comparison     n     p
-            peak        all three (Kruskal-Wallis) 4/4/6 0.025
-            peak   Qinwen vs Stella (Mann-Whitney)   4/4 0.114
+            peak        all three (Kruskal-Wallis) 4/6/6 0.015
+            peak   Qinwen vs Stella (Mann-Whitney)   4/6 0.114
             peak Qinwen vs Yingshan (Mann-Whitney)   4/6 0.010
-            peak Stella vs Yingshan (Mann-Whitney)   4/6 0.352
-share responding        all three (Kruskal-Wallis) 4/4/6 0.071
-share responding   Qinwen vs Stella (Mann-Whitney)   4/4 0.301
+            peak Stella vs Yingshan (Mann-Whitney)   6/6 0.093
+share responding        all three (Kruskal-Wallis) 4/6/6 0.199
+share responding   Qinwen vs Stella (Mann-Whitney)   4/6 0.915
 share responding Qinwen vs Yingshan (Mann-Whitney)   4/6 0.134
-share responding Stella vs Yingshan (Mann-Whitney)   4/6 0.067
+share responding Stella vs Yingshan (Mann-Whitney)   6/6 0.172
 
 
 ## Deep KX, Qinwen vs. Yingshan (Stella has none): capillaries nested in animals (mixed model)
@@ -103,7 +98,7 @@ share responding overall (imager in the model)    NaN    NaN    NaN 0.559
 Baseline (no CO2)   Qinwen        5       5          Wild Type 5     78.0        80.0     94.0
 Baseline (no CO2) Yingshan        1       1          Wild Type 1    174.0       174.0    174.0
          Light KX   Qinwen        4       4          Wild Type 4     74.0        79.5     82.0
-         Light KX   Stella        4       4      Prox1 2, THY1 2     42.0       160.0    195.0
+         Light KX   Stella        6       6      Prox1 3, THY1 3     42.0       177.5    491.0
          Light KX Yingshan        6       4          Wild Type 6    115.0       124.0    164.0
           Deep KX   Qinwen        6       6          Wild Type 6     94.0        99.0     99.0
           Deep KX Yingshan        3       1          Wild Type 3    189.0       189.0    231.0
@@ -120,128 +115,163 @@ every other stack (~44 s)               1.152                     0.842
 ## Check 2, depth: light-KX peak model with depth (per 100 um) added
 
                                       term  estimate  ci_lo  ci_hi
-                                 Intercept     0.185  0.146  0.224
-  C(imager, Treatment('Qinwen'))[T.Stella]    -0.069 -0.119 -0.018
-C(imager, Treatment('Qinwen'))[T.Yingshan]    -0.104 -0.153 -0.056
-                                  depth100    -0.008 -0.028  0.012
+                                 Intercept     0.178  0.144  0.213
+  C(imager, Treatment('Qinwen'))[T.Stella]    -0.066 -0.109 -0.023
+C(imager, Treatment('Qinwen'))[T.Yingshan]    -0.105 -0.150 -0.059
+                                  depth100    -0.000 -0.015  0.015
 
 
 ## Check 3, light KX per imager: share responding over capillaries; peak vs. depth (Spearman)
 
   imager  capillaries  responding  peak_depth_spearman_r
   Qinwen          110       0.864                 -0.013
-  Stella           55       0.964                  0.055
+  Stella          111       0.910                 -0.060
 Yingshan           41       0.634                 -0.378
 
 
 ## Check 4, light-KX share responding: Yingshan - Stella with baseline noise (%) and peak added
 
                            model  yingshan_minus_stella  ci_lo  ci_hi     p
-               responds ~ imager                 -0.335 -0.557 -0.114 0.003
-       responds ~ imager + noise                 -0.324 -0.527 -0.120 0.002
-responds ~ imager + noise + peak                 -0.265 -0.428 -0.102 0.001
+               responds ~ imager                 -0.252 -0.469 -0.036 0.023
+       responds ~ imager + noise                 -0.252 -0.451 -0.053 0.013
+responds ~ imager + noise + peak                 -0.188 -0.353 -0.023 0.025
 
 
 ## Check 5, waking recordings kept: light KX per imager
 
    group   imager  animals  sessions  capillaries  peak  peak_lo  peak_hi  responding  baseline_sd  depth_min  depth_median  depth_max
 Light KX   Qinwen        4         4          110 1.157    1.126    1.223       0.895        0.033       30.0          90.0      161.0
-Light KX   Stella        4         5           55 1.100    1.070    1.144       0.975        0.024       50.0          50.0      250.0
+Light KX   Stella        6        12          111 1.114    1.072    1.144       0.934        0.026       50.0         150.0      250.0
 Light KX Yingshan        7        10           74 1.079    1.035    1.195       0.636        0.029       26.0         130.0      200.0
 
 
 ## Check 5, waking recordings kept: light KX, every imager pair (mixed model)
 
          measure                          pair   diff  ci_lo  ci_hi     p
- peak (relative)               Stella - Qinwen -0.069 -0.120 -0.018 0.008
- peak (relative)             Yingshan - Qinwen -0.090 -0.136 -0.044 0.000
- peak (relative)             Yingshan - Stella -0.021 -0.069  0.027 0.393
- peak (relative) overall (imager in the model)    NaN    NaN    NaN 0.003
-share responding               Stella - Qinwen  0.082 -0.123  0.286 0.433
-share responding             Yingshan - Qinwen -0.211 -0.397 -0.025 0.026
-share responding             Yingshan - Stella -0.293 -0.490 -0.096 0.004
-share responding overall (imager in the model)    NaN    NaN    NaN 0.012
+ peak (relative)               Stella - Qinwen -0.066 -0.109 -0.023 0.003
+ peak (relative)             Yingshan - Qinwen -0.090 -0.133 -0.047 0.000
+ peak (relative)             Yingshan - Stella -0.024 -0.064  0.016 0.238
+ peak (relative) overall (imager in the model)    NaN    NaN    NaN 0.002
+share responding               Stella - Qinwen  0.000 -0.199  0.199 0.997
+share responding             Yingshan - Qinwen -0.211 -0.411 -0.010 0.040
+share responding             Yingshan - Stella -0.211 -0.399 -0.023 0.027
+share responding overall (imager in the model)    NaN    NaN    NaN 0.045
 
 
 ## Check 5, waking recordings kept: light KX, animal as the unit
 
          measure                        comparison     n     p
-            peak        all three (Kruskal-Wallis) 4/4/7 0.077
-            peak   Qinwen vs Stella (Mann-Whitney)   4/4 0.114
+            peak        all three (Kruskal-Wallis) 4/6/7 0.055
+            peak   Qinwen vs Stella (Mann-Whitney)   4/6 0.114
             peak Qinwen vs Yingshan (Mann-Whitney)   4/7 0.042
-            peak Stella vs Yingshan (Mann-Whitney)   4/7 0.648
-share responding        all three (Kruskal-Wallis) 4/4/7 0.103
-share responding   Qinwen vs Stella (Mann-Whitney)   4/4 0.301
+            peak Stella vs Yingshan (Mann-Whitney)   6/7 0.234
+share responding        all three (Kruskal-Wallis) 4/6/7 0.291
+share responding   Qinwen vs Stella (Mann-Whitney)   4/6 0.915
 share responding Qinwen vs Yingshan (Mann-Whitney)   4/7 0.256
-share responding Stella vs Yingshan (Mann-Whitney)   4/7 0.070
+share responding Stella vs Yingshan (Mann-Whitney)   6/7 0.198
 
 
-## CO2 sessions, waking recordings included: median capillary over the last 10 stacks (relative to baseline); woke = share of its capillaries from a waking recording
+## Check 7, Stella's five late-rising sessions left out: light KX, every imager pair
 
-                                         mouse   imager            group                          animal  co2_stacks  stacks_after_co2  end_level  woke
-Stella Capillary Imaging in Depth 200-300um #3   Stella         Light KX   Stella 736 (born 05-Jan-2026)           6                38      1.172  0.00
-                Yingshan Shallow kx summary #4 Yingshan         Light KX  Yingshan M7 (born 31-Dec-2025)          12                26      1.140  1.00
-  Stella Capillary Imaging in Depth 0-100um #3   Stella         Light KX   Stella 736 (born 05-Jan-2026)          11                19      1.110  0.00
-Stella Capillary Imaging in Depth 100-200um #1   Stella         Light KX   Stella 738 (born 01-May-2026)          10                20      1.103  0.00
-                Yingshan Shallow kx summary #5 Yingshan         Light KX  Yingshan M8 (born 31-Dec-2025)          12                27      1.101  0.00
-                Yingshan Shallow kx summary #9 Yingshan         Light KX  Yingshan F3 (born 24-Dec-2025)          10                20      1.084  1.00
-               Yingshan Shallow kx summary #10 Yingshan         Light KX  Yingshan F4 (born 24-Dec-2025)          10                20      1.047  0.00
-                                    20260921M6   Qinwen          Deep KX                       Qinwen M6          13                26      1.042  0.00
-                   Yingshan Deep KX summary #4 Yingshan          Deep KX  Yingshan M2 (born 12-Feb-2026)          10                20      1.025  0.00
-                Yingshan Shallow kx summary #7 Yingshan         Light KX  Yingshan F5 (born 01-Jan-2026)          10                20      1.022  0.00
-                                    20260908M1   Qinwen         Light KX                       Qinwen M1          13                26      1.022  0.00
-                   Yingshan Deep KX summary #3 Yingshan          Deep KX  Yingshan F6 (born 01-Jan-2026)          10                20      1.021  0.00
-                Yingshan Shallow kx summary #1 Yingshan         Light KX  Yingshan F6 (born 01-Jan-2026)          10                20      1.011  0.00
-                                    20260901M4   Qinwen         Light KX                       Qinwen M4          13                26      1.010  0.00
-                                    20260921M7   Qinwen          Deep KX                       Qinwen M7          13                26      1.005  0.00
-                Yingshan Shallow kx summary #6 Yingshan         Light KX  Yingshan F5 (born 01-Jan-2026)          10                20      1.005  1.00
-  Stella Capillary Imaging in Depth 0-100um #2   Stella         Light KX   Stella 130 (born 09-Feb-2026)          11                19      1.001  0.00
-                Yingshan Shallow kx summary #3 Yingshan         Light KX  Yingshan M4 (born 31-Dec-2025)          12                27      0.995  0.60
-                Yingshan Shallow kx summary #8 Yingshan         Light KX  Yingshan F3 (born 24-Dec-2025)          10                20      0.993  0.57
-                   Yingshan Deep KX summary #2 Yingshan Deep KX, redosed  Yingshan F6 (born 01-Jan-2026)          10                20      0.989  0.00
-                                    20260902M6   Qinwen         Light KX                       Qinwen M6          13                28      0.985  0.00
-                                    20260921M8   Qinwen          Deep KX                       Qinwen M8          13                26      0.983  0.00
-                                    20260921M9   Qinwen          Deep KX                       Qinwen M9          13                26      0.981  0.00
-                Yingshan Shallow kx summary #2 Yingshan         Light KX  Yingshan F6 (born 01-Jan-2026)          10                20      0.981  0.00
-                                    20260920M1   Qinwen          Deep KX                       Qinwen M1          13                26      0.978  0.00
-                                    20260920M4   Qinwen          Deep KX                       Qinwen M4          13                26      0.975  0.00
-                                    20260831M2   Qinwen         Light KX                       Qinwen M2          13                26      0.974  0.00
-  Stella Capillary Imaging in Depth 0-100um #1   Stella         Light KX   Stella 131 (born 09-Feb-2026)          12                19      0.972  0.00
-                   Yingshan Deep KX summary #1 Yingshan Deep KX, redosed Yingshan 131 (born 28-Mar-2026)          10                20      0.947  0.00
-                   Yingshan Deep KX summary #5 Yingshan          Deep KX  Yingshan M4 (born 12-Feb-2026)          10                20      0.943  0.00
+         measure                          pair   diff  ci_lo  ci_hi     p
+ peak (relative)               Stella - Qinwen -0.077 -0.127 -0.028 0.002
+ peak (relative)             Yingshan - Qinwen -0.105 -0.152 -0.058 0.000
+ peak (relative)             Yingshan - Stella -0.027 -0.076  0.022 0.277
+ peak (relative) overall (imager in the model)    NaN    NaN    NaN 0.001
+share responding               Stella - Qinwen -0.035 -0.307  0.236 0.798
+share responding             Yingshan - Qinwen -0.256 -0.513  0.000 0.050
+share responding             Yingshan - Stella -0.221 -0.487  0.045 0.104
+share responding overall (imager in the model)    NaN    NaN    NaN 0.085
+
+
+## Check 7, Stella's five late-rising sessions left out: light KX, animal as the unit
+
+         measure                        comparison     n     p
+            peak        all three (Kruskal-Wallis) 4/4/6 0.028
+            peak   Qinwen vs Stella (Mann-Whitney)   4/4 0.114
+            peak Qinwen vs Yingshan (Mann-Whitney)   4/6 0.010
+            peak Stella vs Yingshan (Mann-Whitney)   4/6 0.476
+share responding        all three (Kruskal-Wallis) 4/4/6 0.256
+share responding   Qinwen vs Stella (Mann-Whitney)   4/4 1.000
+share responding Qinwen vs Yingshan (Mann-Whitney)   4/6 0.134
+share responding Stella vs Yingshan (Mann-Whitney)   4/6 0.334
+
+
+## CO2 sessions, waking recordings included: median capillary over the last 10 stacks, over the last 3, and at its lowest after CO2 (relative to baseline); woke = share of its capillaries from a waking recording
+
+                                         mouse   imager            group                         animal  co2_stacks  stacks_after_co2  end_level  last_3  lowest_after_co2  woke
+Stella Capillary Imaging in Depth 200-300um #3   Stella         Light KX  Stella 736 (born 05-Jan-2026)           6                38      1.172   1.167             0.955  0.00
+                Yingshan Shallow kx summary #4 Yingshan         Light KX Yingshan M7 (born 31-Dec-2025)          12                26      1.140   1.144             1.013  1.00
+  Stella Capillary Imaging in Depth 0-100um #3   Stella         Light KX  Stella 736 (born 05-Jan-2026)          11                19      1.110   1.125             1.031  0.00
+Stella Capillary Imaging in Depth 100-200um #1   Stella         Light KX  Stella 738 (born 01-May-2026)          10                20      1.103   1.099             0.948  0.00
+                Yingshan Shallow kx summary #5 Yingshan         Light KX Yingshan M8 (born 31-Dec-2025)          12                27      1.101   1.110             1.060  0.00
+                Yingshan Shallow kx summary #9 Yingshan         Light KX Yingshan F3 (born 24-Dec-2025)          10                20      1.084   1.118             0.961  1.00
+Stella Capillary Imaging in Depth 100-200um #2   Stella         Light KX  Stella 736 (born 05-Jan-2026)           7                11      1.083   1.115             1.017  0.00
+Stella Capillary Imaging in Depth 100-200um #4   Stella         Light KX  Stella 130 (born 09-Feb-2026)           8                11      1.078   1.110             1.022  0.00
+               Yingshan Shallow kx summary #10 Yingshan         Light KX Yingshan F4 (born 24-Dec-2025)          10                20      1.047   1.048             1.026  0.00
+                                    20260921M6   Qinwen          Deep KX                      Qinwen M6          13                26      1.042   1.043             1.012  0.00
+                   Yingshan Deep KX summary #4 Yingshan          Deep KX Yingshan M2 (born 12-Feb-2026)          10                20      1.025   1.026             0.977  0.00
+                                    20260908M1   Qinwen         Light KX                      Qinwen M1          13                26      1.022   1.042             0.961  0.00
+                Yingshan Shallow kx summary #7 Yingshan         Light KX Yingshan F5 (born 01-Jan-2026)          10                20      1.022   1.039             0.989  0.00
+                   Yingshan Deep KX summary #3 Yingshan          Deep KX Yingshan F6 (born 01-Jan-2026)          10                20      1.021   1.042             0.982  0.00
+                Yingshan Shallow kx summary #1 Yingshan         Light KX Yingshan F6 (born 01-Jan-2026)          10                20      1.011   1.010             0.988  0.00
+                                    20260901M4   Qinwen         Light KX                      Qinwen M4          13                26      1.010   0.982             0.964  0.00
+                Yingshan Shallow kx summary #6 Yingshan         Light KX Yingshan F5 (born 01-Jan-2026)          10                20      1.005   0.994             0.974  1.00
+                                    20260921M7   Qinwen          Deep KX                      Qinwen M7          13                26      1.005   1.031             0.962  0.00
+  Stella Capillary Imaging in Depth 0-100um #2   Stella         Light KX  Stella 130 (born 09-Feb-2026)          11                19      1.001   0.995             0.986  0.00
+                Yingshan Shallow kx summary #3 Yingshan         Light KX Yingshan M4 (born 31-Dec-2025)          12                27      0.995   1.010             0.975  0.60
+  Stella Capillary Imaging in Depth 0-100um #4   Stella         Light KX  Stella 742 (born 05-Jan-2026)          12                17      0.993   1.043             0.967  0.00
+                Yingshan Shallow kx summary #8 Yingshan         Light KX Yingshan F3 (born 24-Dec-2025)          10                20      0.993   0.986             0.976  0.57
+                   Yingshan Deep KX summary #2 Yingshan Deep KX, redosed Yingshan F6 (born 01-Jan-2026)          10                20      0.989   0.988             0.965  0.00
+Stella Capillary Imaging in Depth 200-300um #1   Stella         Light KX  Stella 131 (born 09-Feb-2026)          14                15      0.989   1.005             0.950  0.00
+Stella Capillary Imaging in Depth 100-200um #3   Stella         Light KX  Stella 236 (born 24-Feb-2025)          11                 8      0.988   0.978             0.968  0.00
+                                    20260902M6   Qinwen         Light KX                      Qinwen M6          13                28      0.985   0.998             0.961  0.00
+                                    20260921M8   Qinwen          Deep KX                      Qinwen M8          13                26      0.983   0.990             0.969  0.00
+                                    20260921M9   Qinwen          Deep KX                      Qinwen M9          13                26      0.981   0.983             0.951  0.00
+                Yingshan Shallow kx summary #2 Yingshan         Light KX Yingshan F6 (born 01-Jan-2026)          10                20      0.981   0.992             0.937  0.00
+                                    20260920M1   Qinwen          Deep KX                      Qinwen M1          13                26      0.978   0.985             0.955  0.00
+                                    20260920M4   Qinwen          Deep KX                      Qinwen M4          13                26      0.975   0.983             0.957  0.00
+                                    20260831M2   Qinwen         Light KX                      Qinwen M2          13                26      0.974   0.992             0.924  0.00
+Stella Capillary Imaging in Depth 200-300um #2   Stella         Light KX  Stella 131 (born 09-Feb-2026)           7                41      0.974   0.986             0.934  0.00
+  Stella Capillary Imaging in Depth 0-100um #1   Stella         Light KX  Stella 131 (born 09-Feb-2026)          12                19      0.972   0.976             0.969  0.00
+Stella Capillary Imaging in Depth 100-200um #5   Stella         Light KX  Stella 131 (born 09-Feb-2026)           8                15      0.969   0.966             0.955  0.00
+                   Yingshan Deep KX summary #1 Yingshan Deep KX, redosed  Stella 131 (born 09-Feb-2026)          10                20      0.947   0.945             0.935  0.00
+                   Yingshan Deep KX summary #5 Yingshan          Deep KX Yingshan M4 (born 12-Feb-2026)          10                20      0.943   0.931             0.923  0.00
 
 
 ## Per animal
 
-            group   imager                          animal  sessions  capillaries  peak_median  responding  baseline_sd  baseline_um  depth_median    sex  genotype  age_days
-Baseline (no CO2)   Qinwen                       Qinwen M2         1           22        1.072       0.182        0.047        4.116          90.0 Female Wild Type      94.0
-Baseline (no CO2)   Qinwen                       Qinwen M3         2           55        1.047       0.109        0.046        3.940          90.0 Female Wild Type      78.0
-Baseline (no CO2)   Qinwen                       Qinwen M5         2           20        1.034       0.050        0.038        4.053         100.0 Female Wild Type      79.0
-Baseline (no CO2)   Qinwen                       Qinwen M7         1           32        1.011       0.031        0.020        4.058          90.0 Female Wild Type      80.0
-Baseline (no CO2)   Qinwen                       Qinwen M8         1           39        1.001       0.000        0.018        4.081          90.0 Female Wild Type      81.0
-Baseline (no CO2) Yingshan  Yingshan F6 (born 01-Jan-2026)         1           10        0.994       0.000        0.021        3.638          30.0 Female Wild Type     174.0
-          Deep KX   Qinwen                       Qinwen M1         1           22        1.098       0.727        0.029        3.720          75.0 Female Wild Type      94.0
-          Deep KX   Qinwen                       Qinwen M4         1           18        1.102       0.611        0.033        4.107          90.0 Female Wild Type      98.0
-          Deep KX   Qinwen                       Qinwen M6         1           33        1.177       0.939        0.042        3.837          90.0 Female Wild Type      99.0
-          Deep KX   Qinwen                       Qinwen M7         1            9        1.245       1.000        0.026        4.088          90.0 Female Wild Type      99.0
-          Deep KX   Qinwen                       Qinwen M8         1           50        1.042       0.240        0.026        3.690          60.0 Female Wild Type      99.0
-          Deep KX   Qinwen                       Qinwen M9         1           20        1.111       0.700        0.035        4.512          90.0 Female Wild Type      99.0
-          Deep KX Yingshan  Yingshan F6 (born 01-Jan-2026)         1            7        1.101       0.714        0.030        4.247          52.0 Female Wild Type     231.0
-          Deep KX Yingshan  Yingshan M2 (born 12-Feb-2026)         1            5        1.088       0.800        0.028        4.313          50.0   Male Wild Type     189.0
-          Deep KX Yingshan  Yingshan M4 (born 12-Feb-2026)         1            7        1.036       0.714        0.015        4.969          58.0   Male Wild Type     189.0
- Deep KX, redosed Yingshan Yingshan 131 (born 28-Mar-2026)         1            8        0.991       0.000        0.026        3.257          38.0 Female     Prox1     163.0
- Deep KX, redosed Yingshan  Yingshan F6 (born 01-Jan-2026)         1            8        1.031       0.250        0.024        3.952          40.0 Female Wild Type     243.0
-         Light KX   Qinwen                       Qinwen M1         1           26        1.186       0.923        0.035        4.282          75.0 Female Wild Type      82.0
-         Light KX   Qinwen                       Qinwen M2         1           46        1.126       0.761        0.031        4.065          90.0 Female Wild Type      74.0
-         Light KX   Qinwen                       Qinwen M4         1           15        1.128       0.867        0.035        3.741         120.0 Female Wild Type      79.0
-         Light KX   Qinwen                       Qinwen M6         1           23        1.223       1.000        0.029        4.647          60.0 Female Wild Type      80.0
-         Light KX   Stella   Stella 130 (born 09-Feb-2026)         1           13        1.091       1.000        0.028        3.530          50.0 Female     Prox1     160.0
-         Light KX   Stella   Stella 131 (born 09-Feb-2026)         1           12        1.070       0.917        0.019        3.895          50.0 Female     Prox1     160.0
-         Light KX   Stella   Stella 736 (born 05-Jan-2026)         2           20        1.110       0.950        0.024        3.454          50.0 Female      THY1     195.0
-         Light KX   Stella   Stella 738 (born 01-May-2026)         1           10        1.144       1.000        0.025        3.787         150.0 Female      THY1      42.0
-         Light KX Yingshan  Yingshan F3 (born 24-Dec-2025)         1            6        1.035       0.167        0.030        3.300          53.0 Female Wild Type     124.0
-         Light KX Yingshan  Yingshan F4 (born 24-Dec-2025)         1            5        1.076       0.600        0.029        4.107          90.0 Female Wild Type     124.0
-         Light KX Yingshan  Yingshan F5 (born 01-Jan-2026)         1            7        1.041       0.857        0.016        3.868         172.0 Female Wild Type     164.0
-         Light KX Yingshan  Yingshan F6 (born 01-Jan-2026)         2           11        1.079       0.636        0.020        3.780         132.0 Female Wild Type     152.0
-         Light KX Yingshan  Yingshan M4 (born 31-Dec-2025)         1            6        1.113       1.000        0.022        4.452          58.0   Male Wild Type     115.0
-         Light KX Yingshan  Yingshan M8 (born 31-Dec-2025)         1            6        1.096       0.500        0.035        4.180          56.0   Male Wild Type     115.0
+            group   imager                         animal  sessions  capillaries  peak_median  responding  baseline_sd  baseline_um  depth_median    sex  genotype  age_days
+Baseline (no CO2)   Qinwen                      Qinwen M2         1           22        1.072       0.182        0.047        4.116          90.0 Female Wild Type      94.0
+Baseline (no CO2)   Qinwen                      Qinwen M3         2           55        1.047       0.109        0.046        3.940          90.0 Female Wild Type      78.0
+Baseline (no CO2)   Qinwen                      Qinwen M5         2           20        1.034       0.050        0.038        4.053         100.0 Female Wild Type      79.0
+Baseline (no CO2)   Qinwen                      Qinwen M7         1           32        1.011       0.031        0.020        4.058          90.0 Female Wild Type      80.0
+Baseline (no CO2)   Qinwen                      Qinwen M8         1           39        1.001       0.000        0.018        4.081          90.0 Female Wild Type      81.0
+Baseline (no CO2) Yingshan Yingshan F6 (born 01-Jan-2026)         1           10        0.994       0.000        0.021        3.638          30.0 Female Wild Type     174.0
+          Deep KX   Qinwen                      Qinwen M1         1           22        1.098       0.727        0.029        3.720          75.0 Female Wild Type      94.0
+          Deep KX   Qinwen                      Qinwen M4         1           18        1.102       0.611        0.033        4.107          90.0 Female Wild Type      98.0
+          Deep KX   Qinwen                      Qinwen M6         1           33        1.177       0.939        0.042        3.837          90.0 Female Wild Type      99.0
+          Deep KX   Qinwen                      Qinwen M7         1            9        1.245       1.000        0.026        4.088          90.0 Female Wild Type      99.0
+          Deep KX   Qinwen                      Qinwen M8         1           50        1.042       0.240        0.026        3.690          60.0 Female Wild Type      99.0
+          Deep KX   Qinwen                      Qinwen M9         1           20        1.111       0.700        0.035        4.512          90.0 Female Wild Type      99.0
+          Deep KX Yingshan Yingshan F6 (born 01-Jan-2026)         1            7        1.101       0.714        0.030        4.247          52.0 Female Wild Type     231.0
+          Deep KX Yingshan Yingshan M2 (born 12-Feb-2026)         1            5        1.088       0.800        0.028        4.313          50.0   Male Wild Type     189.0
+          Deep KX Yingshan Yingshan M4 (born 12-Feb-2026)         1            7        1.036       0.714        0.015        4.969          58.0   Male Wild Type     189.0
+ Deep KX, redosed Yingshan  Stella 131 (born 09-Feb-2026)         1            8        0.991       0.000        0.026        3.257          38.0 Female     Prox1     163.0
+ Deep KX, redosed Yingshan Yingshan F6 (born 01-Jan-2026)         1            8        1.031       0.250        0.024        3.952          40.0 Female Wild Type     243.0
+         Light KX   Qinwen                      Qinwen M1         1           26        1.186       0.923        0.035        4.282          75.0 Female Wild Type      82.0
+         Light KX   Qinwen                      Qinwen M2         1           46        1.126       0.761        0.031        4.065          90.0 Female Wild Type      74.0
+         Light KX   Qinwen                      Qinwen M4         1           15        1.128       0.867        0.035        3.741         120.0 Female Wild Type      79.0
+         Light KX   Qinwen                      Qinwen M6         1           23        1.223       1.000        0.029        4.647          60.0 Female Wild Type      80.0
+         Light KX   Stella  Stella 130 (born 09-Feb-2026)         2           22        1.112       0.955        0.028        3.654          50.0 Female     Prox1     160.0
+         Light KX   Stella  Stella 131 (born 09-Feb-2026)         4           37        1.085       0.946        0.023        3.619         150.0 Female     Prox1     133.0
+         Light KX   Stella  Stella 236 (born 24-Feb-2025)         1            9        1.072       0.556        0.027        3.494         150.0 Female     Prox1     491.0
+         Light KX   Stella  Stella 736 (born 05-Jan-2026)         3           26        1.115       0.923        0.027        3.554         150.0 Female      THY1     195.0
+         Light KX   Stella  Stella 738 (born 01-May-2026)         1           10        1.144       1.000        0.025        3.787         150.0 Female      THY1      42.0
+         Light KX   Stella  Stella 742 (born 05-Jan-2026)         1            7        1.136       0.857        0.024        4.120          50.0 Female      THY1     195.0
+         Light KX Yingshan Yingshan F3 (born 24-Dec-2025)         1            6        1.035       0.167        0.030        3.300          53.0 Female Wild Type     124.0
+         Light KX Yingshan Yingshan F4 (born 24-Dec-2025)         1            5        1.076       0.600        0.029        4.107          90.0 Female Wild Type     124.0
+         Light KX Yingshan Yingshan F5 (born 01-Jan-2026)         1            7        1.041       0.857        0.016        3.868         172.0 Female Wild Type     164.0
+         Light KX Yingshan Yingshan F6 (born 01-Jan-2026)         2           11        1.079       0.636        0.020        3.780         132.0 Female Wild Type     152.0
+         Light KX Yingshan Yingshan M4 (born 31-Dec-2025)         1            6        1.113       1.000        0.022        4.452          58.0   Male Wild Type     115.0
+         Light KX Yingshan Yingshan M8 (born 31-Dec-2025)         1            6        1.096       0.500        0.035        4.180          56.0   Male Wild Type     115.0

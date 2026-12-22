@@ -14,16 +14,18 @@ Deep KX,Qinwen,Qinwen M9,1,20,1.111,0.7,0.035,4.512,90.0,Female,Wild Type,99.0
 Deep KX,Yingshan,Yingshan F6 (born 01-Jan-2026),1,7,1.101,0.714,0.03,4.247,52.0,Female,Wild Type,231.0
 Deep KX,Yingshan,Yingshan M2 (born 12-Feb-2026),1,5,1.088,0.8,0.028,4.313,50.0,Male,Wild Type,189.0
 Deep KX,Yingshan,Yingshan M4 (born 12-Feb-2026),1,7,1.036,0.714,0.015,4.969,58.0,Male,Wild Type,189.0
-"Deep KX, redosed",Yingshan,Yingshan 131 (born 28-Mar-2026),1,8,0.991,0.0,0.026,3.257,38.0,Female,Prox1,163.0
+"Deep KX, redosed",Yingshan,Stella 131 (born 09-Feb-2026),1,8,0.991,0.0,0.026,3.257,38.0,Female,Prox1,163.0
 "Deep KX, redosed",Yingshan,Yingshan F6 (born 01-Jan-2026),1,8,1.031,0.25,0.024,3.952,40.0,Female,Wild Type,243.0
 Light KX,Qinwen,Qinwen M1,1,26,1.186,0.923,0.035,4.282,75.0,Female,Wild Type,82.0
 Light KX,Qinwen,Qinwen M2,1,46,1.126,0.761,0.031,4.065,90.0,Female,Wild Type,74.0
 Light KX,Qinwen,Qinwen M4,1,15,1.128,0.867,0.035,3.741,120.0,Female,Wild Type,79.0
 Light KX,Qinwen,Qinwen M6,1,23,1.223,1.0,0.029,4.647,60.0,Female,Wild Type,80.0
-Light KX,Stella,Stella 130 (born 09-Feb-2026),1,13,1.091,1.0,0.028,3.53,50.0,Female,Prox1,160.0
-Light KX,Stella,Stella 131 (born 09-Feb-2026),1,12,1.07,0.917,0.019,3.895,50.0,Female,Prox1,160.0
-Light KX,Stella,Stella 736 (born 05-Jan-2026),2,20,1.11,0.95,0.024,3.454,50.0,Female,THY1,195.0
+Light KX,Stella,Stella 130 (born 09-Feb-2026),2,22,1.112,0.955,0.028,3.654,50.0,Female,Prox1,160.0
+Light KX,Stella,Stella 131 (born 09-Feb-2026),4,37,1.085,0.946,0.023,3.619,150.0,Female,Prox1,133.0
+Light KX,Stella,Stella 236 (born 24-Feb-2025),1,9,1.072,0.556,0.027,3.494,150.0,Female,Prox1,491.0
+Light KX,Stella,Stella 736 (born 05-Jan-2026),3,26,1.115,0.923,0.027,3.554,150.0,Female,THY1,195.0
 Light KX,Stella,Stella 738 (born 01-May-2026),1,10,1.144,1.0,0.025,3.787,150.0,Female,THY1,42.0
+Light KX,Stella,Stella 742 (born 05-Jan-2026),1,7,1.136,0.857,0.024,4.12,50.0,Female,THY1,195.0
 Light KX,Yingshan,Yingshan F3 (born 24-Dec-2025),1,6,1.035,0.167,0.03,3.3,53.0,Female,Wild Type,124.0
 Light KX,Yingshan,Yingshan F4 (born 24-Dec-2025),1,5,1.076,0.6,0.029,4.107,90.0,Female,Wild Type,124.0
 Light KX,Yingshan,Yingshan F5 (born 01-Jan-2026),1,7,1.041,0.857,0.016,3.868,172.0,Female,Wild Type,164.0

@@ -237,3 +237,17 @@ def test_light_deep_pairs_animals_and_reports_sizes_as_percent():
     G = ld.group_summary(M).set_index(["group", "feature"])
     assert G.loc[("light/CO2", "peak (% above baseline)"), "median"] == 20.0
     assert G.loc[("deep/CO2", "onset (s from rise start)"), "mice"] == 1  # NaN onset left out
+
+
+def test_stella_corrections_and_shared_mouse():
+    import imagers as im
+
+    cols = dict(nvessels=5, CO2Determination="Only Baseline", Dura="Unknown", AnesthesiaClassification="Light KX",
+                DateOfBirth="24-Feb-2025", DateOfImaging="30-Jun-2026", imager="Stella", mouse="x", Sex="Female")  # fmt: skip
+    mice = pd.DataFrame([dict(cols, file=f, mouse_idx=i) for f, i in im.OTHERS_FIX])
+    y131 = (mice.file == "Deep KX summary.mat") & (mice.mouse_idx == 2)
+    mice.loc[y131, ["imager", "mouse", "DateOfBirth"]] = ["Yingshan", "131 redose", "28-Mar-2026"]
+    s = im.session_table(im.fix_metadata(mice), lambda x: x)
+    m236 = s[(s.file == im.STELLA_100_200) & (s.mouse_idx == 3)].iloc[0]
+    assert (m236.group, m236.left_out) == ("Light KX", "")  # a Dura On CO2 session, not a control
+    assert s[y131].animal.iloc[0] == "Stella 131 (born 09-Feb-2026)"

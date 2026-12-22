@@ -192,6 +192,18 @@ def spread(D):
     return pd.DataFrame(rows).round(2)
 
 
+def undershoot_selection(D):
+    """What leaving the PEAK_ONLY sessions out does to the undershoot. They are chosen by how they end, so the rest
+    leans towards capillaries that narrowed: the share below baseline, with and without them."""
+    rows = []
+    for col, label in (("undershoot_rel", "used here"), ("undershoot_any", "all sessions")):
+        for imager in im.IMAGERS:
+            v = D.loc[(D.imager == imager) & D[col].notna(), col]
+            rows.append(dict(sessions=label, imager=imager, capillaries=len(v), below_baseline=int((v < 1).sum()),
+                             share_below=(v < 1).mean(), median_undershoot_pct=(v.median() - 1) * 100))  # fmt: skip
+    return pd.DataFrame(rows).round(2)
+
+
 def plot_slopes(D, fig_dir):
     """Each feature against each covariate, one colour per imager, with its fitted line."""
     fig, axs = plt.subplots(len(FEATURES), len(COVARIATES), figsize=(11, 6), sharey="row")
@@ -243,6 +255,10 @@ def main():
         "Slopes are % points of the feature per 1 um of baseline diameter, per 100 um of depth, or per 1 g.",
         block("How much each covariate varies (a slope means little over a narrow range)", SP),
         block("Slope per imager, capillaries nested in animals", SL),
+        block(
+            "Who the undershoot is measured on: sessions that ended high are left out (imagers.PEAK_ONLY)",
+            undershoot_selection(D),
+        ),
         block("Do the imagers share one slope? (interaction test; pooled slope if they do)", SS),
         block("Qinwen only: are the slopes the same under light and deep KX?", AC),
     ]

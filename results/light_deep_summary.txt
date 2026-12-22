@@ -5,62 +5,62 @@ Onsets left out (onset not imaged): ['20260921M6']
 ## Per CO2 mouse: medians over capillaries (timing over responding capillaries)
 
     group      mouse  vessels  responding  responding_share  onset_s  peak_rel  peak_t_s  recovery_s  dilated_s  undershoot_rel
- deep/CO2 20260920M1       22          16             0.727   92.309     1.098   270.906      48.000    257.744           0.940
- deep/CO2 20260920M4       18          11             0.611   58.388     1.102   235.061      27.043    296.655           0.944
- deep/CO2 20260921M6       33          31             0.939      NaN     1.177   292.601      46.688        NaN           0.994
- deep/CO2 20260921M7        9           9             1.000   50.667     1.245   236.302      97.110    346.121           0.958
- deep/CO2 20260921M8       50          12             0.240  204.250     1.042   269.233      28.029    141.904           0.949
- deep/CO2 20260921M9       20          14             0.700  130.593     1.111   243.111      34.328    228.898           0.941
-light/CO2 20260831M2       46          35             0.761   74.130     1.126   278.810      69.664    319.534           0.924
-light/CO2 20260901M4       15          13             0.867   75.173     1.128   168.014      41.109    312.825           0.964
-light/CO2 20260902M6       23          23             1.000   53.172     1.223   271.245      70.578    339.406           0.956
-light/CO2 20260908M1       26          24             0.923   44.065     1.186   244.755      56.887    310.861           0.941
+ deep/CO2 20260920M1       22          22             1.000   48.735     1.098   270.906      53.461    312.316           0.940
+ deep/CO2 20260920M4       18          17             0.944   35.256     1.102   254.103      59.826    342.824           0.944
+ deep/CO2 20260921M6       33          33             1.000      NaN     1.177   292.601     102.662        NaN           0.994
+ deep/CO2 20260921M7        9           9             1.000   27.425     1.245   236.302     128.147    415.872           0.958
+ deep/CO2 20260921M8       50          38             0.760   82.410     1.042   260.359      29.001    269.442           0.949
+ deep/CO2 20260921M9       20          19             0.950   74.672     1.111   203.082      41.419    309.813           0.941
+light/CO2 20260831M2       46          44             0.957   45.062     1.126   282.726      62.363    365.908           0.924
+light/CO2 20260901M4       15          15             1.000    5.681     1.128   168.014     103.139    428.701           0.964
+light/CO2 20260902M6       23          23             1.000   31.256     1.223   271.245      97.132    383.110           0.956
+light/CO2 20260908M1       26          25             0.962   22.152     1.186   244.755      88.893    365.708           0.941
 
 
 ## Per group: median and range over mice
 
-    group                          feature  mice  median   low  high
-light/CO2                 share responding     4    89.5  76.1 100.0
-light/CO2        onset (s from rise start)     4    63.7  44.1  75.2
-light/CO2          peak (% above baseline)     4    15.7  12.6  22.3
-light/CO2 time of peak (s from rise start)     4   258.0 168.0 278.8
-light/CO2       recovery (s after CO2 off)     4    63.3  41.1  70.6
-light/CO2                 time dilated (s)     4   316.2 310.9 339.4
-light/CO2      undershoot (% vs. baseline)     4    -5.2  -7.6  -3.6
- deep/CO2                 share responding     6    71.4  24.0 100.0
- deep/CO2        onset (s from rise start)     5    92.3  50.7 204.2
- deep/CO2          peak (% above baseline)     6    10.7   4.2  24.5
- deep/CO2 time of peak (s from rise start)     6   256.2 235.1 292.6
- deep/CO2       recovery (s after CO2 off)     6    40.5  27.0  97.1
- deep/CO2                 time dilated (s)     5   257.7 141.9 346.1
- deep/CO2      undershoot (% vs. baseline)     6    -5.4  -6.0  -0.6
+    group                                          feature  mice  median   low  high
+light/CO2                                 share responding     4    98.1  95.7 100.0
+light/CO2                        onset (s from rise start)     4    26.7   5.7  45.1
+light/CO2                          peak (% above baseline)     4    15.7  12.6  22.3
+light/CO2                 time of peak (s from rise start)     4   258.0 168.0 282.7
+light/CO2 recovery (s from the recovery recording's start)     4    93.0  62.4 103.1
+light/CO2                                 time dilated (s)     4   374.5 365.7 428.7
+light/CO2                      undershoot (% vs. baseline)     4    -5.2  -7.6  -3.6
+ deep/CO2                                 share responding     6    97.5  76.0 100.0
+ deep/CO2                        onset (s from rise start)     5    48.7  27.4  82.4
+ deep/CO2                          peak (% above baseline)     6    10.7   4.2  24.5
+ deep/CO2                 time of peak (s from rise start)     6   257.2 203.1 292.6
+ deep/CO2 recovery (s from the recovery recording's start)     6    56.6  29.0 128.1
+ deep/CO2                                 time dilated (s)     5   312.3 269.4 415.9
+ deep/CO2                      undershoot (% vs. baseline)     6    -5.4  -6.0  -0.6
 
 
 ## Light vs. deep, mice as the unit (Mann-Whitney; p can't go below 0.0095 with 4 and 6 mice)
 
-                         feature  light_mice  deep_mice     p
-                share responding           4          6 0.285
-       onset (s from rise start)           4          5 0.286
-         peak (% above baseline)           4          6 0.257
-time of peak (s from rise start)           4          6 0.914
-      recovery (s after CO2 off)           4          6 0.257
-                time dilated (s)           4          5 0.190
-     undershoot (% vs. baseline)           4          6 0.831
+                                         feature  light_mice  deep_mice     p
+                                share responding           4          6 0.570
+                       onset (s from rise start)           4          5 0.111
+                         peak (% above baseline)           4          6 0.257
+                time of peak (s from rise start)           4          6 1.000
+recovery (s from the recovery recording's start)           4          6 0.352
+                                time dilated (s)           4          5 0.111
+                     undershoot (% vs. baseline)           4          6 0.831
 
 
 ## Share responding without 20260921M8 (median over mice)
 
     group  responding_share
- deep/CO2             0.727
-light/CO2             0.895
+ deep/CO2             1.000
+light/CO2             0.981
 
 
 ## Animals with CO2 under both light and deep KX
 
 animal  peak_rel_deep  peak_rel_light  responding_share_deep  responding_share_light  onset_s_deep  onset_s_light
-    M1          1.098           1.186                  0.727                   0.923        92.309         44.065
-    M4          1.102           1.128                  0.611                   0.867        58.388         75.173
-    M6          1.177           1.223                  0.939                   1.000           NaN         53.172
+    M1          1.098           1.186                  1.000                   0.962        48.735         22.152
+    M4          1.102           1.128                  0.944                   1.000        35.256          5.681
+    M6          1.177           1.223                  1.000                   1.000           NaN         31.256
 
 
 ## Group traces: highest point of the mean over mice (relative diameter; s from rise start)
@@ -79,53 +79,127 @@ light/control      1.019 967.5
 baseline noise (SD)       0.353 0.000          262
 
 
-## After CO2 off, per mouse: median relative diameter per 2-min bin
+## Recovery recording, per mouse: median relative diameter per 2-min bin
 
  anes   co2      mouse     0     1     2     3     4
- deep False 20260920M2 1.003 1.015 1.022 1.016 1.033
- deep False 20260920M3 1.005 0.992 1.013 1.012 1.016
- deep False 20260921M5 1.007 1.051 1.011 1.073 1.037
+ deep False 20260920M2 1.002 1.013 1.026 1.041 1.031
+ deep False 20260920M3 1.006 0.996 1.009 1.011 1.016
+ deep False 20260921M5 1.030 1.049 0.988 1.051 1.037
  deep  True 20260920M1 1.020 0.971 0.964 0.968 0.982
- deep  True 20260920M4 1.015 0.980 0.970 0.977 0.980
- deep  True 20260921M6 1.074 1.039 1.020 1.042 1.052
+ deep  True 20260920M4 1.029 0.977 0.974 0.978 0.978
+ deep  True 20260921M6 1.076 1.032 1.017 1.042 1.052
  deep  True 20260921M7 1.113 1.037 1.007 1.018 1.014
- deep  True 20260921M8 1.003 0.989 0.982 0.981 0.988
- deep  True 20260921M9 1.011 0.989 0.973 0.971 0.995
-light False 20260831M3 0.986 0.988 0.983 0.949 0.974
-light False 20260901M5 0.991 1.006 1.015 1.039 1.039
-light False 20260902M7 0.985 0.979 0.978 0.973 0.968
-light False 20260903M8 0.979 0.976 0.978 0.983 0.987
-light  True 20260831M2 1.039 0.966 0.955 0.966 0.988
-light  True 20260901M4 1.061 1.020 1.006 0.999 1.010
+ deep  True 20260921M8 1.003 0.985 0.984 0.984 0.987
+ deep  True 20260921M9 1.011 0.988 0.970 0.971 0.994
+light False 20260831M3 0.979 0.989 0.985 0.950 0.977
+light False 20260901M5 0.995 1.010 1.041 1.020 1.048
+light False 20260902M7 0.980 0.979 0.978 0.973 0.968
+light False 20260903M8 0.979 0.976 0.978 0.983 0.986
+light  True 20260831M2 1.035 0.964 0.952 0.966 0.993
+light  True 20260901M4 1.090 1.031 1.011 0.999 1.010
 light  True 20260902M6 1.116 0.992 1.009 0.994 0.985
-light  True 20260908M1 1.083 0.993 1.003 1.026 1.049
+light  True 20260908M1 1.065 0.995 1.010 1.016 1.049
 
 
-## After CO2 off: CO2 mice against the control mice's range (Mann-Whitney over mice; lowest possible p 0.029 for 4 vs. 4, 0.024 for 6 vs. 3)
+## Recovery recording: CO2 mice against the control mice's range (Mann-Whitney over mice; lowest possible p 0.029 for 4 vs. 4, 0.024 for 6 vs. 3)
 
  anes      bin  ctrl_mice  ctrl_min  ctrl_max  co2_mice  co2_median  co2_below_ctrl_min  co2_above_ctrl_max  ctrl_pi95_lo  ctrl_pi95_hi  co2_below_pi  co2_above_pi  mann_whitney_p
- deep  0-2 min          3     1.003     1.007         6       1.018                   1                   5         0.994         1.016             0             3           0.167
- deep  2-4 min          3     0.992     1.051         6       0.989                   4                   0         0.872         1.167             0             0           0.262
- deep  4-6 min          3     1.011     1.022         6       0.978                   5                   0         0.985         1.045             4             0           0.095
- deep  6-8 min          3     1.012     1.073         6       0.979                   4                   0         0.864         1.204             0             0           0.262
- deep 8-10 min          3     1.016     1.037         6       0.991                   5                   1         0.975         1.082             0             0           0.167
-light  0-2 min          4     0.979     0.991         4       1.072                   0                   4         0.968         1.002             0             4           0.029
-light  2-4 min          4     0.976     1.006         4       0.993                   1                   1         0.938         1.037             0             0           0.686
-light  4-6 min          4     0.978     1.015         4       1.005                   1                   0         0.925         1.052             0             0           0.886
-light  6-8 min          4     0.949     1.039         4       0.997                   0                   0         0.850         1.122             0             0           0.686
-light 8-10 min          4     0.968     1.039         4       0.999                   0                   1         0.878         1.106             0             0           0.343
+ deep  0-2 min          3     1.002     1.030         6       1.025                   0                   2         0.938         1.088             0             1           0.381
+ deep  2-4 min          3     0.996     1.049         6       0.987                   4                   0         0.886         1.154             0             0           0.262
+ deep  4-6 min          3     0.988     1.026         6       0.979                   4                   0         0.914         1.102             0             0           0.167
+ deep  6-8 min          3     1.011     1.051         6       0.981                   4                   0         0.930         1.139             0             0           0.167
+ deep 8-10 min          3     1.016     1.037         6       0.990                   5                   1         0.975         1.081             0             0           0.167
+light  0-2 min          4     0.979     0.995         4       1.077                   0                   4         0.956         1.011             0             4           0.029
+light  2-4 min          4     0.976     1.010         4       0.994                   1                   1         0.934         1.043             0             0           0.686
+light  4-6 min          4     0.978     1.041         4       1.010                   1                   0         0.887         1.104             0             0           0.886
+light  6-8 min          4     0.950     1.020         4       0.997                   0                   0         0.877         1.086             0             0           0.686
+light 8-10 min          4     0.968     1.048         4       1.001                   0                   1         0.866         1.123             0             0           0.343
 
 
 ## Check: CO2 - control per bin, mixed model with a mouse intercept (first-pass method)
 
  anes      bin  n_co2_mice  n_ctrl_mice  rel_co2_mice  rel_ctrl_mice  rel_diff  rel_ci_lo  rel_ci_hi  rel_p  z_co2_mice  z_ctrl_mice  z_diff  z_ci_lo  z_ci_hi   z_p
- deep  0-2 min           6            3         1.018          1.005     0.033     -0.019      0.085  0.215       0.617        0.100   1.029   -0.609    2.666 0.218
- deep  2-4 min           6            3         0.989          1.015    -0.024     -0.059      0.011  0.172      -0.356        0.240  -0.715   -1.825    0.395 0.207
- deep  4-6 min           6            3         0.978          1.013    -0.027     -0.060      0.005  0.102      -0.658        0.280  -0.790   -1.924    0.344 0.172
- deep  6-8 min           6            3         0.979          1.016    -0.045     -0.084     -0.005  0.026      -0.696        0.279  -1.229   -2.419   -0.039 0.043
- deep 8-10 min           6            3         0.991          1.033    -0.035     -0.077      0.007  0.099      -0.384        0.771  -0.928   -2.296    0.440 0.184
-light  0-2 min           4            4         1.072          0.986     0.087      0.052      0.122  0.000       1.965       -0.405   2.795    1.602    3.987 0.000
-light  2-4 min           4            4         0.993          0.983     0.010     -0.021      0.040  0.540      -0.226       -0.767   0.373   -0.759    1.505 0.518
-light  4-6 min           4            4         1.005          0.981    -0.003     -0.036      0.030  0.859       0.098       -0.714  -0.035   -1.281    1.210 0.955
-light  6-8 min           4            4         0.997          0.978     0.014     -0.031      0.058  0.551      -0.191       -0.973   0.343   -0.922    1.607 0.595
-light 8-10 min           4            4         0.999          0.981     0.017     -0.029      0.063  0.461      -0.088       -0.682   0.518   -0.962    1.997 0.493
+ deep  0-2 min           6            3         1.025          1.006     0.031     -0.021      0.084  0.246       0.783        0.145   1.003   -0.635    2.640 0.230
+ deep  2-4 min           6            3         0.987          1.013    -0.025     -0.059      0.010  0.159      -0.409        0.213  -0.753   -1.856    0.350 0.181
+ deep  4-6 min           6            3         0.979          1.009    -0.023     -0.055      0.010  0.170      -0.645        0.253  -0.685   -1.814    0.444 0.235
+ deep  6-8 min           6            3         0.981          1.041    -0.048     -0.084     -0.011  0.010      -0.626        0.727  -1.271   -2.402   -0.139 0.028
+ deep 8-10 min           6            3         0.990          1.031    -0.036     -0.079      0.007  0.102      -0.335        0.788  -0.971   -2.347    0.406 0.167
+light  0-2 min           4            4         1.077          0.980     0.087      0.052      0.123  0.000       2.097       -0.568   2.779    1.547    4.012 0.000
+light  2-4 min           4            4         0.994          0.984     0.011     -0.022      0.043  0.518      -0.213       -0.644   0.389   -0.795    1.573 0.520
+light  4-6 min           4            4         1.010          0.982    -0.007     -0.045      0.030  0.698       0.200       -0.691  -0.156   -1.605    1.293 0.833
+light  6-8 min           4            4         0.997          0.978     0.019     -0.017      0.054  0.311      -0.191       -0.891   0.496   -0.474    1.467 0.316
+light 8-10 min           4            4         1.001          0.982     0.015     -0.036      0.066  0.559      -0.088       -0.617   0.445   -1.196    2.086 0.595
+
+
+## Stella's and Yingshan's CO2 animals: medians over capillaries (Stella: no stack times)
+
+  imager    group                         animal  sessions  vessels  responding  responding_share  onset_s  peak_rel  peak_t_s  recovery_s  dilated_s  undershoot_rel
+Yingshan  Deep KX Yingshan F6 (born 01-Jan-2026)         1        7           7             1.000   27.353     1.101   267.353     129.706      360.0           0.978
+Yingshan  Deep KX Yingshan M2 (born 12-Feb-2026)         1        5           5             1.000   23.824     1.088   310.882     235.882      495.0           0.996
+Yingshan  Deep KX Yingshan M4 (born 12-Feb-2026)         1        7           6             0.857   65.294     1.036   215.294      58.529      255.0           0.935
+  Stella Light KX  Stella 130 (born 09-Feb-2026)         2       22          22             1.000      NaN     1.112       NaN         NaN        NaN           0.976
+  Stella Light KX  Stella 131 (born 09-Feb-2026)         4       37          37             1.000      NaN     1.085       NaN         NaN        NaN           0.948
+  Stella Light KX  Stella 236 (born 24-Feb-2025)         1        9           9             1.000      NaN     1.072       NaN         NaN        NaN           0.964
+  Stella Light KX  Stella 736 (born 05-Jan-2026)         3       26          26             1.000      NaN     1.115       NaN         NaN        NaN             NaN
+  Stella Light KX  Stella 738 (born 01-May-2026)         1       10          10             1.000      NaN     1.144       NaN         NaN        NaN             NaN
+  Stella Light KX  Stella 742 (born 05-Jan-2026)         1        7           7             1.000      NaN     1.136       NaN         NaN        NaN           0.957
+Yingshan Light KX Yingshan F3 (born 24-Dec-2025)         1        6           4             0.667  104.559     1.035   113.529      -0.441      195.0           0.951
+Yingshan Light KX Yingshan F4 (born 24-Dec-2025)         1        5           5             1.000   20.000     1.076   260.000      50.000      330.0           1.021
+Yingshan Light KX Yingshan F5 (born 01-Jan-2026)         1        7           7             1.000   20.000     1.041   155.000      35.000      300.0           0.996
+Yingshan Light KX Yingshan F6 (born 01-Jan-2026)         2       11          10             0.909   14.118     1.079   293.824      98.824      390.0           0.980
+Yingshan Light KX Yingshan M4 (born 31-Dec-2025)         1        6           6             1.000   32.353     1.113   264.951      69.853      337.5           0.982
+Yingshan Light KX Yingshan M8 (born 31-Dec-2025)         1        6           6             1.000   14.951     1.099   294.853         NaN        NaN             NaN
+
+
+## Stella and Yingshan per group: median and range over animals
+
+  imager    group                                          feature  animals  median   low  high
+  Stella Light KX                                 share responding        6   100.0 100.0 100.0
+Yingshan  Deep KX                                 share responding        3   100.0  85.7 100.0
+Yingshan Light KX                                 share responding        6   100.0  66.7 100.0
+  Stella Light KX                        onset (s from rise start)        0     NaN   NaN   NaN
+Yingshan  Deep KX                        onset (s from rise start)        3    27.4  23.8  65.3
+Yingshan Light KX                        onset (s from rise start)        6    20.0  14.1 104.6
+  Stella Light KX                          peak (% above baseline)        6    11.4   7.2  14.4
+Yingshan  Deep KX                          peak (% above baseline)        3     8.8   3.6  10.1
+Yingshan Light KX                          peak (% above baseline)        6     7.8   3.5  11.3
+  Stella Light KX                 time of peak (s from rise start)        0     NaN   NaN   NaN
+Yingshan  Deep KX                 time of peak (s from rise start)        3   267.4 215.3 310.9
+Yingshan Light KX                 time of peak (s from rise start)        6   262.5 113.5 294.9
+  Stella Light KX recovery (s from the recovery recording's start)        0     NaN   NaN   NaN
+Yingshan  Deep KX recovery (s from the recovery recording's start)        3   129.7  58.5 235.9
+Yingshan Light KX recovery (s from the recovery recording's start)        5    50.0  -0.4  98.8
+  Stella Light KX                                 time dilated (s)        0     NaN   NaN   NaN
+Yingshan  Deep KX                                 time dilated (s)        3   360.0 255.0 495.0
+Yingshan Light KX                                 time dilated (s)        5   330.0 195.0 390.0
+  Stella Light KX                      undershoot (% vs. baseline)        4    -4.0  -5.2  -2.4
+Yingshan  Deep KX                      undershoot (% vs. baseline)        3    -2.2  -6.5  -0.4
+Yingshan Light KX                      undershoot (% vs. baseline)        5    -1.8  -4.9   2.1
+
+
+## Yingshan, light vs. deep, animals as the unit (Mann-Whitney; p can't go below 0.024 with 6 and 3)
+
+                                         feature  light  deep     p
+                                share responding      6     3 1.000
+                       onset (s from rise start)      6     3 0.364
+                         peak (% above baseline)      6     3 0.905
+                time of peak (s from rise start)      6     3 0.548
+recovery (s from the recovery recording's start)      5     3 0.143
+                                time dilated (s)      5     3 0.571
+                     undershoot (% vs. baseline)      5     3 0.393
+
+
+## Yingshan's animals over the recovery recording: median relative diameter per 2-min bin
+
+            group                         animal     0     1     2     3     4
+Baseline (no CO2) Yingshan F6 (born 01-Jan-2026) 0.978 0.986 0.978 0.962 0.955
+          Deep KX Yingshan F6 (born 01-Jan-2026) 1.037 0.993 1.007 1.021 1.019
+          Deep KX Yingshan M2 (born 12-Feb-2026) 1.057 1.040 1.038 1.033 1.013
+          Deep KX Yingshan M4 (born 12-Feb-2026) 0.994 0.968 0.967 0.945 0.937
+ Deep KX, redosed  Stella 131 (born 09-Feb-2026) 0.957 0.943 0.955 0.944 0.946
+ Deep KX, redosed Yingshan F6 (born 01-Jan-2026) 0.996 0.979 0.982 0.993 0.991
+         Light KX Yingshan F3 (born 24-Dec-2025) 1.003 1.007 0.966 0.994 1.000
+         Light KX Yingshan F4 (born 24-Dec-2025) 1.031 1.060 1.034 1.048 1.052
+         Light KX Yingshan F5 (born 01-Jan-2026) 1.004 1.021 1.025 1.026 1.022
+         Light KX Yingshan F6 (born 01-Jan-2026) 1.034 0.998 0.992 0.996 1.003
+         Light KX Yingshan M4 (born 31-Dec-2025) 1.029 1.018 1.013 1.017 1.007

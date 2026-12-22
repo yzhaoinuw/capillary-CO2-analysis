@@ -10,6 +10,24 @@ Update this log at the end of any substantive work session unless the user expli
 
 ## 2026-12-22
 
+### Mike's onset rule, recovery from the recovery recording, and the measurement checks (claude-opus-5-6, effort low)
+
+Branch `restructure`, brought up to date with `main` first (fast-forward). From the meeting with Mike and the imagers.
+
+- **Onset is now Mike's rule:** the first 3-stack average above the highest 3-stack average inside the vessel's own baseline (`feature_definitions.dilation_line`). Recovery uses the same line, so "time dilated" is the time above one line; that part is our choice, since Mike defined the onset only. Onsets come 25-45 s earlier per mouse, which is what he wanted.
+- **The cost is false alarms, and it changes what we can report:** the line fires in 30% of light-KX and 61% of deep-KX control capillaries (was 4% and 14%). So the share responding is now ~100% everywhere and no longer separates groups or imagers. Kept `responds_2sd` (the previous rule) as a stricter check and report it beside every share. `onset_rules` holds the seven rules compared, in the supplement's table; the 3-stack mean above 2 SD is the best compromise there, and the supplement's question 5 now asks Mike to choose knowing the false-alarm rate. Decided to apply his rule as given rather than pre-empt that answer.
+- **Recovery and the undershoot are timed from the recovery recording's start** (Qinwen's suggestion), not from CO2 off: it exists in every session including controls, it is on the microscope clock, and it is the same event for all three imagers. It sits within 16 s of CO2 off in the 10 CO2 sessions with diameters.
+- **Qinwen's nose-cone claim checked against the sensor** (`fall_table`, `co2_fall` figure, replacing `co2_sensor`): the fall has the same shape in all 13 sessions (half in 13-16 s, below 1% in 37-66 s, never returning), but it starts 27 s before to 15 s after the recovery recording. So the data support "consistent" and cannot see the cone coming off: the sensor reads the gas in the line, which drains whether or not the mouse is still breathing it. Written up for the user, who found the decline hard to square with what Qinwen said; question 4 to Qinwen now asks where the sensor sits.
+- **Measurement checks (`measurements.py`, new), for Qinwen's and Mike's two questions:** neither the capillaries chosen nor the raw lines explain the imager gaps. Same widths (medians 3.8-4.2 um, p = 0.14 over animals), equally clean lines, and recomputing every peak from the median line leaves the gaps at 6.3 and 10.0 points. Real but small: Stella's lines agree better (6.0% vs. 8.3-8.4%) and Yingshan draws twice as many.
+- **Found while checking the lines:** 4 of Stella's vessel tables have one row (always the last) shifted a column left, so its "mean" was the SD, 0.2-0.5 um. `unshift_rows` rebuilds it from the lines. Separate from Yingshan's shifted headers.
+- **Yingshan's time features are now in seconds** (each capillary timed within its stack from its plane range), so the imager report compares onset and time of peak: the two agree (p = 0.92, 1.00). Stella's stay empty until Mike's TIFF times.
+- **Report structure, as the user asked:** the data overview leads with a three-imager table and the light-KX measurement figure, and the per-mouse plots are folded into `<details>` sections. Dropped the old CO2 sensor figure: the per-mouse traces already carry the sensor. Added Yingshan's per-session traces; Stella's are marked as waiting for the interval. `capillary_diam_response.md` now carries Stella's and Yingshan's animals beside Qinwen's, not pooled.
+- Verification:
+  - All seven scripts rerun; every changed number in the five reports checked against the summaries.
+  - `python -m pytest -q tests`: 25 passed (new: the onset rule, no-response case, shifted rows, plane fraction; the old 2-SD onset test replaced). `black -l 110 --check *.py tests`; `~/.local/venvs/treaty/bin/treaty validate .`
+
+## 2026-12-22
+
 ### Stella's answers applied: all 12 sessions in, high-ending ones for the peak only (claude-opus-5-6, effort low)
 
 - Stella (email via the user) answered all but the stack interval (took "timing" as the dates of the depths). Applied in `imagers.py`: `OTHERS_FIX` (Dura on for the 5 "Unknown", light KX for the 2 "No Anesthesia", CO2 for 236) and `SAME_ANIMAL` (Yingshan's 131 = Stella's). Stella: 4 → 6 animals, 55 → 111 light-KX capillaries.

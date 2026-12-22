@@ -1,13 +1,17 @@
-"""Light vs. deep KX in Qinwen's sessions, with the fixed feature definitions (2026-12-13).
+"""Light vs. deep KX with the fixed feature definitions: Qinwen's sessions, then the other imagers' beside them.
 
 Write-up: reports/capillary_diam_response.md. Features come from feature_definitions.vessel_features (see
 reports/feature_definitions.md); the four CO2 times from capillary_co2. Mice, not capillaries, are the unit:
 each CO2 mouse is summarized by the median over its capillaries (timing features over its responding
 capillaries), and the groups are compared over those mouse medians. The group traces and the constriction at
-matched times after CO2 off don't depend on the feature definitions. Constriction is judged by whether the
-CO2 mice leave the range the control mice drift over at the same times after CO2 off.
+matched times after CO2 don't depend on the feature definitions. Constriction is judged by whether the
+CO2 mice leave the range the control mice drift over at the same times.
 
-Usage: python light_deep.py [--export DIR]
+Stella's and Yingshan's sessions come from imagers.load_all: Yingshan's (light and deep KX) with every feature in
+seconds, Stella's (light KX only) without the time features until the stack interval is known. The imagers are not
+pooled (reports/imager_comparison.md).
+
+Usage: python light_deep.py [--export DIR] [--others DIR]
 """
 
 import argparse
@@ -21,6 +25,7 @@ from scipy import stats
 import capillary_co2 as cc
 import feature_definitions as fd
 import features as fx
+import imagers as im
 
 GROUPS = ["light/CO2", "deep/CO2"]
 FEATURES = {  # column: (label, scale for printing)
@@ -28,10 +33,11 @@ FEATURES = {  # column: (label, scale for printing)
     "onset_s": ("onset (s from rise start)", 1),
     "peak_rel": ("peak (% above baseline)", 100),
     "peak_t_s": ("time of peak (s from rise start)", 1),
-    "recovery_s": ("recovery (s after CO2 off)", 1),
+    "recovery_s": ("recovery (s from the recovery recording's start)", 1),
     "dilated_s": ("time dilated (s)", 1),
     "undershoot_rel": ("undershoot (% vs. baseline)", 100),
 }
+FEATURE_COLS = [c for c in FEATURES if c != "responding_share"]
 WEAK_MOUSE = "20260921M8"  # responds weakly (24% of capillaries in the first pass); never reassigned
 
 
@@ -114,7 +120,7 @@ def peak_vs_baseline(F, D):
 
 
 def after_off_by_mouse(V):
-    """Each mouse's median relative diameter per 2-min bin after CO2 off (V = features.matched_bins)."""
+    """Each mouse's median relative diameter per 2-min bin of the recovery recording (V = features.matched_bins)."""
     B = V[V.anes.isin(["light", "deep"])]
     return B.groupby(["anes", "co2", "mouse", "bin"]).rel.median().reset_index()
 
@@ -154,7 +160,7 @@ def control_range(B):
 
 
 def plot_after_off(B, fig_dir, fig_name="light_deep_constriction"):
-    """Each mouse after CO2 off, CO2 mice against the range of the control mice, per anesthesia group."""
+    """Each mouse over the recovery recording, CO2 mice against the range of the control mice, per anesthesia group."""
     fig, axs = plt.subplots(1, 2, figsize=(9, 3.2), sharey=True)
     for ax, anes in zip(axs, ["light", "deep"]):
         g = B[B.anes == anes]
@@ -172,7 +178,7 @@ def plot_after_off(B, fig_dir, fig_name="light_deep_constriction"):
         n = g.groupby("co2").mouse.nunique()
         ax.set_title(f"{anes} KX: {n.get(True, 0)} CO2, {n.get(False, 0)} control mice", loc="left",
                      fontsize=9, color=cc.TEXT)  # fmt: skip
-        ax.set_xlabel("time after CO2 off (min)")
+        ax.set_xlabel("time from the start of the recovery recording (min)")
         ax.set_xticks(range(0, 11, 2))
     axs[0].set_ylabel("diameter / baseline mean")
     fig.text(0.01, -0.04, "Each line is one mouse: the median over its capillaries in each 2-min bin. Blue: CO2 mice; "
@@ -181,11 +187,54 @@ def plot_after_off(B, fig_dir, fig_name="light_deep_constriction"):
     cc._save(fig, fig_dir, fig_name)
 
 
+def other_imagers(F):
+    """Stella's and Yingshan's CO2 animals: the same features, medians over each animal's capillaries."""
+    A = im.animal_table(F[(F.imager != "Qinwen") & F.group.isin(["Light KX", "Deep KX"])])
+    A["responding"] = (A.responding * A.capillaries).round().astype(int)
+    A["responding_share"] = A.responding / A.capillaries
+    under = F.groupby(["group", "animal"]).undershoot_rel.median().rename("undershoot_rel")
+    A = A.rename(columns={"peak_median": "peak_rel", "capillaries": "vessels"}).join(
+        under, on=["group", "animal"]
+    )
+    return A[
+        ["imager", "group", "animal", "sessions", "vessels", "responding", "responding_share", *FEATURE_COLS]
+    ]
+
+
+def other_groups(A):
+    """Per imager and group: median and range over animals; light vs. deep for Yingshan (Mann-Whitney)."""
+    rows = []
+    for col, (label, k) in FEATURES.items():
+        shift = 1 if col in ("peak_rel", "undershoot_rel") else 0
+        for (i, g), a in A.groupby(["imager", "group"]):
+            v = (a[col].dropna() - shift) * k
+            rows.append(dict(imager=i, group=g, feature=label, animals=len(v), median=v.median(), low=v.min(),
+                             high=v.max()))  # fmt: skip
+    tests = []
+    Y = A[A.imager == "Yingshan"]
+    for col, (label, _) in FEATURES.items():
+        a, b = (Y[Y.group == g][col].dropna() for g in ("Light KX", "Deep KX"))
+        tests.append(dict(feature=label, light=len(a), deep=len(b), p=stats.mannwhitneyu(a, b).pvalue))
+    return pd.DataFrame(rows).round(1), pd.DataFrame(tests).round(3)
+
+
+def other_recovery(T, F):
+    """Yingshan's animals over the recovery recording: median relative diameter per 2-min bin (sessions used for the
+    peak only are left out)."""
+    keep = F[(F.imager == "Yingshan") & F.undershoot_rel.notna()].id
+    d = T[T.id.isin(keep) & (T.t_rec >= 0)]
+    d = d.assign(bin=(d.t_rec // fx.BIN_S).astype(int))
+    v = d[d.bin < 5].groupby(["group", "animal", "id", "bin"]).rel.mean()
+    return v.groupby(["group", "animal", "bin"]).median().unstack().round(3).reset_index()
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument(
         "--export", default=cc.DEFAULT_EXPORT, type=cc.Path, help="Qinwen's export (export_mat.m)"
     )
+    ap.add_argument("--others", default=cc.ROOT / "data" / "export_others", type=cc.Path,
+                    help="Stella's and Yingshan's export")  # fmt: skip
     a = ap.parse_args()
     res_dir, fig_dir = cc.ROOT / "results", cc.ROOT / "figures"
     cc._style()
@@ -200,10 +249,13 @@ def main():
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         F = fd.feature_table(D, events)
-        V = fx.matched_bins(D, events)
+        V = fx.matched_bins(D, events, ref="rec_s")
         K = fx.constriction_table(V)
     B = after_off_by_mouse(V)
     M = per_mouse(F)
+    _, F_im, T_im = im.load_all(a.export, a.others)
+    A = other_imagers(F_im)
+    A_groups, A_tests = other_groups(A)
     no_weak = M[M.mouse != WEAK_MOUSE].groupby("group").responding_share.median().round(3).reset_index()
 
     def block(title, df):
@@ -230,15 +282,28 @@ def main():
         ),
         block("Peak (3-stack average) vs. baseline, CO2 capillaries (Spearman)", peak_vs_baseline(F, D)),
         block(
-            "After CO2 off, per mouse: median relative diameter per 2-min bin",
+            "Recovery recording, per mouse: median relative diameter per 2-min bin",
             B.pivot_table(index=["anes", "co2", "mouse"], columns="bin", values="rel").round(3).reset_index(),
         ),
         block(
-            "After CO2 off: CO2 mice against the control mice's range (Mann-Whitney over mice; "
+            "Recovery recording: CO2 mice against the control mice's range (Mann-Whitney over mice; "
             "lowest possible p 0.029 for 4 vs. 4, 0.024 for 6 vs. 3)",
             control_range(B),
         ),
         block("Check: CO2 - control per bin, mixed model with a mouse intercept (first-pass method)", K),
+        block(
+            "Stella's and Yingshan's CO2 animals: medians over capillaries (Stella: no stack times)",
+            A.round(3),
+        ),
+        block("Stella and Yingshan per group: median and range over animals", A_groups),
+        block(
+            "Yingshan, light vs. deep, animals as the unit (Mann-Whitney; p can't go below 0.024 with 6 and 3)",
+            A_tests,
+        ),
+        block(
+            "Yingshan's animals over the recovery recording: median relative diameter per 2-min bin",
+            other_recovery(T_im, F_im),
+        ),
     ]
     (res_dir / "light_deep_summary.txt").write_text("\n".join(s))
     fx.plot_group_traces(D, events, fig_dir, fig_name="light_deep_group_traces")

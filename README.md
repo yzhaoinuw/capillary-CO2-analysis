@@ -27,7 +27,7 @@ Superseded write-ups are in [`reports/archived/`](reports/archived/).
 |---|---|
 | Relative diameter, every vessel, per mouse, with the CO2 sensor above | `figures/heatmaps_relative_diameter.{png,pdf}` |
 | Relative diameter traces and per-mouse median | `figures/traces_relative_diameter.{png,pdf}` |
-| CO2 sensor traces with the imaging runs shaded | `figures/co2_sensor.{png,pdf}` |
+| The end of CO2 on the sensor, every session | `figures/co2_fall.{png,pdf}` |
 | Mean response per group, relative and z-score | `figures/features_group_traces.{png,pdf}` |
 | Example vessels with the model fit and onsets | `figures/features_example_fits.{png,pdf}` |
 | Peak vs. baseline diameter and noise | `figures/features_normalization.{png,pdf}` |
@@ -36,6 +36,8 @@ Superseded write-ups are in [`reports/archived/`](reports/archived/).
 | Peak per animal, by anesthesia group and imager | `figures/imagers_peak_per_animal.{png,pdf}` |
 | Response traces per animal, by group and imager | `figures/imagers_traces.{png,pdf}` |
 | Peak and undershoot against baseline diameter, depth and bodyweight | `figures/correlations_slopes.{png,pdf}` |
+| Capillary diameters and raw line measurements, per imager | `figures/measurements_{qinwen,stella,yingshan,light_kx}.{png,pdf}` |
+| Relative diameter traces per session, Yingshan | `figures/traces_yingshan.{png,pdf}` |
 
 ## Run
 
@@ -62,6 +64,7 @@ python -m pytest -q tests
 ## Method in brief
 
 - Relative diameter = each stack's `Mean_microns_` ÷ that vessel's mean over the baseline run.
-- CO2 rise start = the first reading of the sensor's unbroken climb from room air (≥ 0.1%); dilation onsets are timed from it. CO2 on/off = the first and last reading ≥ 9% (the ~10% CO2 period); peak and recovery are timed from the end. The gas valve times are not recorded. Sessions that peak under 10%, plateau outside 9–11% or rise slowly get a note. The imaging runs are recording starts and stops, not gas events: see [`background.md`](background.md). Definitions: [`reports/feature_definitions.md`](reports/feature_definitions.md#the-four-co2-times); per-session times: `results/co2_timing.csv`.
-- "Dilates" = above baseline + 3 SD (the vessel's own baseline SD) for 3 stacks in a row during the CO2 run. "Undershoot" = below baseline − 3 SD for 3 stacks in a row, from the 5th recovery stack on.
+- CO2 rise start = the first reading of the sensor's unbroken climb from room air (≥ 0.1%); dilation onsets are timed from it. CO2 on/off = the first and last reading ≥ 9% (the ~10% CO2 period), which bound the search for an onset. Recovery and the undershoot are timed from the start of the recovery recording. The gas valve times are not recorded. Sessions that peak under 10%, plateau outside 9–11% or rise slowly get a note. The imaging runs are recording starts and stops, not gas events: see [`background.md`](background.md). Definitions: [`reports/feature_definitions.md`](reports/feature_definitions.md#the-four-co2-times); per-session times: `results/co2_timing.csv`.
+- Response features read a 3-stack running mean of relative diameter. A vessel is dilated while that mean is above its *dilation line*, the highest such mean within its own baseline; onset and recovery are the first crossings up and down. Definitions and the rules compared: [`reports/feature_definitions.md`](reports/feature_definitions.md).
+- The overview tables in `summary.txt` use a separate, stricter flag: "dilates" = above baseline + 3 SD for 3 stacks in a row during the CO2 run, "undershoot" = below baseline − 3 SD for 3 stacks in a row from the 5th recovery stack on.
 - Exclusions: 6 vessels in 20260901M4 have one row fewer than there are stacks, so they can't be timed. 20260903M9 woke up at ~17.5 min and is left out.

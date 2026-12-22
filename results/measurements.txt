@@ -1,0 +1,119 @@
+# measurements.py summary (capillaries <= 6 um; definitions in the module docstring)
+
+
+## What each imager recorded
+
+  imager  sessions_in_files  sessions_analysed  animals  co2_animals  vessels  capillaries weight_g   age_d depth_um  depth_median
+  Qinwen                 20                 17        9            7      492          430    20-28   74-99   30-161          90.0
+  Stella                 12                 12        6            6      116          111    21-26  42-491   50-250         150.0
+Yingshan                 16                 13        9            9      108           86    20-35 115-243    0-200          67.0
+
+
+## Resting diameter (um), all capillaries analysed
+
+  imager  capillaries  mean   sd  median   q1   q3  min  max
+  Qinwen          430  4.13 0.78    4.04 3.55 4.69 2.35 6.00
+  Stella          111  3.80 0.80    3.62 3.26 4.39 2.22 5.85
+Yingshan           86  4.03 0.79    3.93 3.40 4.66 2.42 5.97
+
+
+## Resting diameter (um), light KX
+
+  imager  capillaries  mean   sd  median   q1   q3  min  max
+  Qinwen          110  4.22 0.75    4.22 3.63 4.73 2.80 5.93
+  Stella          111  3.80 0.80    3.62 3.26 4.39 2.22 5.85
+Yingshan           41  4.00 0.74    4.09 3.43 4.53 2.42 5.61
+
+
+## Resting diameter (um), light KX, per animal
+
+  imager                         animal  capillaries  mean   sd  median   q1   q3  min  max
+  Qinwen                      Qinwen M1           26  4.28 0.70    4.28 3.85 4.64 3.06 5.73
+  Qinwen                      Qinwen M2           46  4.12 0.67    4.07 3.61 4.55 2.92 5.58
+  Qinwen                      Qinwen M4           15  3.89 0.90    3.74 3.15 4.55 2.80 5.93
+  Qinwen                      Qinwen M6           23  4.57 0.74    4.65 3.86 5.12 3.45 5.88
+  Stella  Stella 130 (born 09-Feb-2026)           22  3.78 0.81    3.65 3.17 4.59 2.57 5.37
+  Stella  Stella 131 (born 09-Feb-2026)           37  3.80 0.81    3.62 3.25 4.30 2.34 5.56
+  Stella  Stella 236 (born 24-Feb-2025)            9  3.61 0.42    3.49 3.33 3.70 3.26 4.58
+  Stella  Stella 736 (born 05-Jan-2026)           26  3.71 0.87    3.55 3.00 4.37 2.22 5.84
+  Stella  Stella 738 (born 01-May-2026)           10  3.91 0.76    3.79 3.26 4.50 3.06 5.28
+  Stella  Stella 742 (born 05-Jan-2026)            7  4.24 0.97    4.12 3.67 4.70 2.95 5.85
+Yingshan Yingshan F3 (born 24-Dec-2025)            6  3.71 0.80    3.30 3.17 4.35 3.05 4.80
+Yingshan Yingshan F4 (born 24-Dec-2025)            5  3.92 0.84    4.11 3.18 4.45 2.95 4.94
+Yingshan Yingshan F5 (born 01-Jan-2026)            7  4.03 0.71    3.87 3.57 4.38 3.22 5.24
+Yingshan Yingshan F6 (born 01-Jan-2026)           11  3.93 0.65    3.78 3.73 4.28 2.42 5.02
+Yingshan Yingshan M4 (born 31-Dec-2025)            6  4.29 1.00    4.45 3.96 4.72 2.62 5.61
+Yingshan Yingshan M8 (born 31-Dec-2025)            6  4.18 0.68    4.18 3.60 4.61 3.43 5.11
+
+
+## Raw lines over the baseline stacks, all capillaries analysed
+
+  imager  capillaries  lines_per_capillary  line_spread_pct  line_spread_q1  line_spread_q3  stray_lines_pct  stacks_with_stray_pct  capillaries_mostly_stray  missing_lines_pct  mean_not_line_average  mean_off_max_um  baseline_sd_pct
+  Qinwen          430                 10.0             8.44            6.75           10.73             0.35                   2.74                         1               0.01                      0             0.00             3.10
+  Stella          111                 11.0             5.98            5.05            7.55             0.08                   0.82                         1               0.51                      1             0.03             2.48
+Yingshan           86                 24.0             8.67            6.91           11.27             0.53                   8.91                         4               0.29                      2             0.15             2.39
+
+
+## Raw lines over the baseline stacks, light KX
+
+  imager  capillaries  lines_per_capillary  line_spread_pct  line_spread_q1  line_spread_q3  stray_lines_pct  stacks_with_stray_pct  capillaries_mostly_stray  missing_lines_pct  mean_not_line_average  mean_off_max_um  baseline_sd_pct
+  Qinwen          110                 11.0             8.31            6.81           10.97             0.22                   1.89                         0               0.02                      0             0.00             3.15
+  Stella          111                 11.0             5.98            5.05            7.55             0.08                   0.82                         1               0.51                      1             0.03             2.48
+Yingshan           41                 22.0             8.42            6.37           10.80             0.26                   5.28                         1               0.29                      1             0.02             2.40
+
+
+## Capillaries whose recorded mean is not the average of their lines (largest gap, um)
+
+                                               id  mean_off_by_um
+Stella Capillary Imaging in Depth 200-300um #3 v2            0.03
+                   Yingshan Deep KX summary #1 v7            0.15
+                Yingshan Shallow kx summary #3 v2            0.02
+
+
+## Light KX, do the imagers differ? animals as the unit (p)
+
+    measure  all_three  Qinwen vs Stella  Qinwen vs Yingshan  Stella vs Yingshan
+    base_um      0.142             0.067               0.610               0.240
+line_spread      0.018             0.010               0.914               0.026
+      lines      0.004             0.911               0.014               0.005
+
+
+## Light KX, imager gaps in peak (points; capillaries nested in animals)
+
+                    model  Stella - Qinwen  p S-Q  Yingshan - Qinwen  p Y-Q  Yingshan - Stella  p Y-S  slope  p_slope
+              as reported           -6.601  0.002            -10.438    0.0             -3.837  0.074    NaN      NaN
+      + baseline diameter           -6.301  0.003            -10.274    0.0             -3.972  0.056  0.778    0.161
+            + line spread           -5.804  0.008            -10.248    0.0             -4.444  0.039  0.333    0.025
+        + number of lines           -6.604  0.002            -10.251    0.0             -3.647  0.145 -0.017    0.881
+              + all three           -5.363  0.010             -9.679    0.0             -4.315  0.076    NaN      NaN
+peak from the median line           -6.285  0.002             -9.997    0.0             -3.712  0.072    NaN      NaN
+
+
+## Light KX, median peak (%) at matched diameters
+
+      band capillaries                 median_peak                
+                Qinwen Stella Yingshan      Qinwen Stella Yingshan
+(0.0, 3.5]          20     44       12        15.8    9.7      5.9
+(3.5, 4.5]          52     43       18        14.3   10.1      7.8
+(4.5, 6.0]          38     24       11        17.8   10.9      8.3
+
+
+## Light KX, per animal: median peak from the mean line and from the median line (%)
+
+  imager                         animal  peak_rel  peak_rel_median
+  Qinwen                      Qinwen M1      18.6             18.2
+  Qinwen                      Qinwen M2      12.6             12.6
+  Qinwen                      Qinwen M4      12.8             12.3
+  Qinwen                      Qinwen M6      22.3             21.2
+  Stella  Stella 130 (born 09-Feb-2026)      11.2             10.3
+  Stella  Stella 131 (born 09-Feb-2026)       8.5              8.3
+  Stella  Stella 236 (born 24-Feb-2025)       7.2              6.3
+  Stella  Stella 736 (born 05-Jan-2026)      11.5             10.8
+  Stella  Stella 738 (born 01-May-2026)      14.4             14.8
+  Stella  Stella 742 (born 05-Jan-2026)      13.6             12.6
+Yingshan Yingshan F3 (born 24-Dec-2025)       3.5              3.8
+Yingshan Yingshan F4 (born 24-Dec-2025)       7.6              5.5
+Yingshan Yingshan F5 (born 01-Jan-2026)       4.1              3.9
+Yingshan Yingshan F6 (born 01-Jan-2026)       7.9              7.9
+Yingshan Yingshan M4 (born 31-Dec-2025)      11.3             11.1
+Yingshan Yingshan M8 (born 31-Dec-2025)       9.9              9.1

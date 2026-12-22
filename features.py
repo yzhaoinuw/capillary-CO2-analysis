@@ -226,9 +226,9 @@ def normalization_table(F):
 # ---------------------------------------------------------------- constriction at matched times
 
 
-def matched_bins(D, events):
+def matched_bins(D, events, ref="off_s"):
     ev = events.set_index("mouse")
-    d = D.assign(after_off=D.t_v - D.mouse.map(ev.off_s))
+    d = D.assign(after_off=D.t_v - D.mouse.map(ev[ref]))
     d = d[(d.after_off >= 0) & d.rel.notna()].copy()
     d["z"] = (d.rel - 1) / d.base_sd_rel
     d["bin"] = (d.after_off // BIN_S).astype(int)

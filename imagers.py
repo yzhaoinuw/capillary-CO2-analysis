@@ -10,10 +10,10 @@ capillary_co2's exclusions and anesthesia groups. Recordings in which the mouse 
 as Qinwen's waking mouse is; the summary repeats the light-KX comparison with them kept.
 
 Stella's and Yingshan's rows have no times, only an Air / CO2_10 label (the gas switch, noted by hand; Mike's
-ppt). So this compares what needs no seconds: peak size, the share of capillaries that respond, baseline noise.
-To run the same feature code, their rows are given an interval (row_seconds): Yingshan's are confirmed by Yingshan
-(2026-12-18: 30 s, 25 s on 25 Apr 2026), Stella's are assumed 30 s. It only sets the length of the peak window
-after CO2 off and of the undershoot window, and no time from it is reported.
+ppt). Their rows are given an interval (row_seconds): Yingshan's are confirmed by Yingshan (2026-12-18: 30 s, 25 s on
+25 Apr 2026), so Yingshan's time features are in seconds, each capillary timed at its planes within the stack
+(plane_fraction). Stella's are assumed 30 s, which only sets the length of the peak and undershoot windows: Stella's
+time features are left empty until the interval is known.
 
 An animal can have several sessions in a group (same name and birth date, same imager); its vessels are pooled.
 Names are not matched across imagers, except where the imagers confirmed one mouse (SAME_ANIMAL).
@@ -92,6 +92,9 @@ SUSPECT_ROI_MOUSE = (
 OTHERS_PSEUDO_CO2_ROWS = (10, 19)  # "Only Baseline" sessions: rows treated as CO2 (Yingshan's usual protocol)
 GROUPS = ["Baseline (no CO2)", "Light KX", "Deep KX", "Deep KX, redosed"]
 IMAGERS = ["Qinwen", "Stella", "Yingshan"]
+TIMED = ["Qinwen", "Yingshan"]  # imagers whose stack times are known
+TIMES = ["onset_s", "peak_t_s", "recovery_s", "dilated_s", "undershoot_t_s"]
+STACK_PLANES, PLANE_UM = 51, 2.0  # Yingshan's stacks: 51 planes, 2 um apart (the vessel sheet)
 IMAGER_C = {"Qinwen": "#257de0", "Stella": "#f47230", "Yingshan": "#2a9d6f"}  # categorical slots 1-3
 
 
@@ -153,26 +156,56 @@ def mean_column(x):
     return min(err, key=err.get)
 
 
-def qinwen_vessels(export):
+def unshift_rows(x, col):
+    """Rows whose recorded mean lies outside their own lines: the row sits one column to the left (the last row of 4 of
+    Stella's tables, whose mean column then holds the SD and whose SD column holds line 1). Their mean is recomputed
+    from the lines. Returns the table and the (0-based) rows changed."""
+    num = [c for c in x.columns if c != "Var1" and pd.api.types.is_numeric_dtype(x[c])]
+    j = num.index(col)
+    lines = x[num[j + 2 :]]
+    bad = (x[col] < lines.min(axis=1) - 0.01) | (x[col] > lines.max(axis=1) + 0.01)
+    x = x.copy()
+    for i in np.flatnonzero(bad):
+        row = x.loc[i, num[j + 1 :]].dropna().to_numpy(float)  # line 1 is in the SD column
+        x.loc[i, num[j + 1 :]] = np.nan
+        x.loc[i, num[j + 2 : j + 2 + len(row)]] = row
+        x.loc[i, col], x.loc[i, num[j + 1]] = row.mean(), row.std(ddof=1)
+    return x, np.flatnonzero(bad)
+
+
+def plane_fraction(path, depth):
+    """Where in the stack (0 = first plane, 1 = last) one of Yingshan's capillaries was imaged: the middle of its plane
+    range, from the vessel's folder ('16-30-02062026'), or its depth when the folder holds no range."""
+    m = re.match(r"(\d+)-(\d+)(-|$)", str(path).split("\\")[-2])
+    plane = (int(m[1]) + int(m[2])) / 2 if m else depth / PLANE_UM + 1
+    return float(np.clip((plane - 0.5) / STACK_PLANES, 0, 1))
+
+
+def qinwen_vessels(export, stat="mean"):
     """Per-vessel features and per-row traces for Qinwen's capillaries (timing from the sensor)."""
     mice, meta, cycles = cc.load_exports(export)
     S = qinwen_sessions(mice)
-    D, _ = cc.build_long(meta, cycles, mice, export)
+    D, _ = cc.build_long(meta, cycles, mice, export, stat)
     D = cc.add_relative(D)
     D = D[D.base_um <= cc.MAX_CAPILLARY_UM]
     D = fx.add_vessel_times(D, meta, cycles)
     events = fx.event_times(cycles, cc.timing_table(cycles, export))
     F = fd.feature_table(D, events[events.mouse.isin(D.mouse.unique())])
     info = D.groupby("id")[["mouse", "base_um", "depth"]].first()
-    F = F[["id", "base_cv", "responds", "peak_rel", "undershoot_rel"]].merge(
+    F.loc[F.mouse.isin(list(cc.ONSET_NOT_IMAGED)), ["onset_s", "dilated_s"]] = np.nan
+    F = F[["id", "base_cv", "responds", "responds_2sd", "peak_rel", "undershoot_rel", *TIMES]].merge(
         info, left_on="id", right_index=True
     )
     F["undershoot_any"] = F.undershoot_rel  # before PEAK_ONLY, which holds none of Qinwen's
     F = F.merge(half_rate(D, events), on="id")
     first_co2 = D[D.dataset == 2].groupby("mouse").row.min()
-    T = D.assign(row_from_on=D.row - D.mouse.map(first_co2), in_co2=D.dataset == 2)[
-        ["id", "mouse", "row_from_on", "in_co2", "rel"]
-    ]
+    ev = events.set_index("mouse")
+    T = D.assign(
+        row_from_on=D.row - D.mouse.map(first_co2),
+        in_co2=D.dataset == 2,
+        t_rise=D.t_v - D.mouse.map(ev.rise_s),
+        t_rec=D.t_v - D.mouse.map(ev.rec_s),
+    )[["id", "mouse", "row_from_on", "in_co2", "rel", "t_rise", "t_rec"]]
     return S, F, T
 
 
@@ -183,7 +216,8 @@ def half_rate(D, events):
     out = []
     for i, g in D.sort_values("t_v").groupby("id"):
         e, t, r = ev.loc[g.mouse.iloc[0]], g.t_v.to_numpy(), g.rel.to_numpy()
-        h = [fd.vessel_features(t[k::2], r[k::2], g.base_sd_rel.iloc[0], e.rise_s, e.off_s) for k in (0, 1)]
+        b = g.dataset.to_numpy() == 1
+        h = [fd.vessel_features(t[k::2], r[k::2], b[k::2], e.rise_s, e.off_s, e.rec_s) for k in (0, 1)]
         out.append(dict(id=i, peak_half=np.mean([x["peak_rel"] for x in h]),
                         responds_half=np.mean([x["responds"] for x in h])))  # fmt: skip
     return pd.DataFrame(out)
@@ -219,19 +253,23 @@ def woke_recording(file, idx, path):
     return band is None or f"-{band}" in str(path).split("\\")[-2]
 
 
-def other_vessels(others):
-    """The same for Stella's and Yingshan's capillaries: rows timed by row_seconds from their CO2 label."""
+def other_vessels(others, stat="mean"):
+    """The same for Stella's and Yingshan's capillaries: rows timed by row_seconds from their CO2 label. The recovery
+    starts with the first row after CO2, and CO2 off is taken as the same moment (one continuous recording).
+    """
     mice, meta = fix_metadata(pd.read_csv(others / "_mice.csv")), pd.read_csv(others / "_meta.csv")
     S = session_table(mice, lambda x: x)
     S["mouse"] = S.imager + " " + S.file.str.replace(".mat", "") + " #" + S.mouse_idx.astype(str)
-    feats, traces, shifted = [], [], []
+    feats, traces, shifted, moved = [], [], [], []
     for v in meta.itertuples():
         x = pd.read_csv(others / f"{cc.file_key(v.file)}__m{v.mouse_idx:02d}__v{v.vessel_idx:02d}.csv")
         x = x[x.Var1.notna()].reset_index(drop=True)
         col = mean_column(x)
         if not col.startswith("Mean"):
             shifted.append(f"{v.file} #{v.mouse_idx} v{v.vessel_idx}: mean found in '{col}'")
-        diam = x[col].to_numpy(float)
+        x, rows_moved = unshift_rows(x, col)
+        moved += [f"{v.file} #{v.mouse_idx} v{v.vessel_idx}: row {i + 1} of {len(x)}" for i in rows_moved]
+        diam = cc.row_diameter(x, col, stat)
         co2_rows = np.flatnonzero(x.Var1.astype(str).str.upper() != "AIR")
         k0, k1 = (co2_rows[0], co2_rows[-1]) if len(co2_rows) else OTHERS_PSEUDO_CO2_ROWS
         base = diam[:k0]
@@ -243,26 +281,36 @@ def other_vessels(others):
         rows = np.arange(len(x))
         sess = S[(S.file == v.file) & (S.mouse_idx == v.mouse_idx)].iloc[0]
         dt = row_seconds(sess.imager, sess.DateOfImaging)
-        f = fd.vessel_features(rows * dt, rel, sd, k0 * dt, k1 * dt)
+        timed = sess.imager in TIMED
+        t = (rows + (plane_fraction(v.path, v.depth) if timed else 0.5)) * dt
+        rise, rec = k0 * dt, (k1 + 1) * dt
+        f = fd.vessel_features(t, rel, rows < k0, rise, rec, rec)
+        if not timed:
+            f.update({c: np.nan for c in TIMES})
+        if (v.file, v.mouse_idx) in PEAK_ONLY:
+            f.update(recovery_s=np.nan, dilated_s=np.nan, undershoot_t_s=np.nan)
         vid = f"{sess.mouse} v{v.vessel_idx}"
         woke = woke_recording(v.file, v.mouse_idx, v.path)
         feats.append(dict(id=vid, mouse=sess.mouse, base_um=base.mean(), depth=band_middle(v.file, v.depth), base_cv=sd,
-                          responds=f["responds"], peak_rel=f["peak_rel"],
+                          responds=f["responds"], responds_2sd=f["responds_2sd"],
+                          peak_rel=f["peak_rel"], **{c: f[c] for c in TIMES},
                           undershoot_rel=np.nan if (v.file, v.mouse_idx) in PEAK_ONLY else f["undershoot_rel"],
                           undershoot_any=f["undershoot_rel"], woke=woke))  # fmt: skip
         traces.append(pd.DataFrame(dict(id=vid, mouse=sess.mouse, row_from_on=rows - k0,
-                                        in_co2=(rows >= k0) & (rows <= k1), rel=rel, woke=woke)))  # fmt: skip
-    S.attrs["shifted"] = shifted
+                                        in_co2=(rows >= k0) & (rows <= k1), rel=rel, woke=woke,
+                                        t_rise=t - rise if timed else np.nan, t_rec=t - rec if timed else np.nan)))  # fmt: skip
+    S.attrs["shifted"], S.attrs["moved"] = shifted, moved
     return S, pd.DataFrame(feats), pd.concat(traces, ignore_index=True)
 
 
-def load_all(export, others, keep_woke=False):
+def load_all(export, others, keep_woke=False, stat="mean"):
     """Sessions, per-capillary features and per-row traces of all three imagers. Recordings in which the mouse
-    woke up are dropped unless keep_woke (then a 'woke' column marks them)."""
-    S1, F1, T1 = qinwen_vessels(export)
-    S2, F2, T2 = other_vessels(others)
+    woke up are dropped unless keep_woke (then a 'woke' column marks them). stat: each stack's diameter is the mean
+    over the measuring lines, or their median."""
+    S1, F1, T1 = qinwen_vessels(export, stat)
+    S2, F2, T2 = other_vessels(others, stat)
     S = pd.concat([S1, S2], ignore_index=True)
-    S.attrs["shifted"] = S2.attrs["shifted"]
+    S.attrs.update(S2.attrs)
     keep = S[S.left_out == ""].set_index("mouse")[
         ["imager", "animal", "group", "Sex", "Genotype", "age_days", "Weight"]
     ]
@@ -285,6 +333,8 @@ def animal_table(F):
         capillaries=("id", "size"),
         peak_median=("peak_rel", "median"),
         responding=("responds", "mean"),
+        responding_2sd=("responds_2sd", "mean"),
+        **{c: (c, "median") for c in TIMES},
         baseline_sd=("base_cv", "median"),
         baseline_um=("base_um", "median"),
         depth_median=("depth", "median"),
@@ -305,6 +355,7 @@ def imager_summary(F, A):
         peak_lo=("peak_median", "min"),
         peak_hi=("peak_median", "max"),
         responding=("responding", "median"),
+        responding_2sd=("responding_2sd", "median"),
         baseline_sd=("baseline_sd", "median"),
     )
     depth = F.groupby(["group", "imager"]).depth.agg(depth_min="min", depth_median="median", depth_max="max")
@@ -404,10 +455,12 @@ def imager_model(F, group="Light KX"):
     """All three imager pairs, capillaries nested in animals: y ~ imager + (1 | animal). Each pair comes from
     the same model refitted with a different reference, so the estimates are one model's contrasts. The overall
     row asks whether the imager belongs in the model at all (likelihood ratio)."""
-    L = F[F.group == group].assign(peak=lambda x: x.peak_rel - 1, responds=lambda x: x.responds.astype(float))
+    L = F[F.group == group].assign(peak=lambda x: x.peak_rel - 1, responds=lambda x: x.responds.astype(float),
+                                         responds_2sd=lambda x: x.responds_2sd.astype(float))  # fmt: skip
     present = [i for i in IMAGERS if i in set(L.imager)]
     rows = []
-    for y, label in (("peak", "peak (relative)"), ("responds", "share responding")):
+    for y, label in (("peak", "peak (relative)"), ("responds", "share responding"),
+                     ("responds_2sd", "share responding, 2-SD rule")):  # fmt: skip
         seen = set()
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
@@ -439,7 +492,8 @@ def animal_level_tests(A, group="Light KX"):
     """
     L = A[A.group == group]
     rows = []
-    for col, label in (("peak_median", "peak"), ("responding", "share responding")):
+    for col, label in (("peak_median", "peak"), ("responding", "share responding"),
+                       ("responding_2sd", "share responding, 2-SD rule")):  # fmt: skip
         g = {k: v[col].to_numpy() for k, v in L.groupby("imager")}
         if len(g) > 2:
             rows.append(dict(measure=label, comparison="all three (Kruskal-Wallis)",
@@ -449,6 +503,39 @@ def animal_level_tests(A, group="Light KX"):
             for b in names[i + 1 :]:
                 rows.append(dict(measure=label, comparison=f"{a} vs {b} (Mann-Whitney)",
                                  n=f"{len(g[a])}/{len(g[b])}", p=stats.mannwhitneyu(g[a], g[b]).pvalue))  # fmt: skip
+    return pd.DataFrame(rows).round(3)
+
+
+def times_table(A):
+    """The time features in seconds, for the imagers whose stack times are known: median and range over animals."""
+    rows = []
+    for (g, im), a in A[A.imager.isin(TIMED) & A.group.isin(["Light KX", "Deep KX"])].groupby(
+        ["group", "imager"]
+    ):
+        for c in TIMES:
+            v = a[c].dropna()
+            rows.append(
+                dict(
+                    group=g,
+                    imager=im,
+                    feature=c,
+                    animals=len(v),
+                    median=v.median(),
+                    low=v.min(),
+                    high=v.max(),
+                )
+            )
+    return pd.DataFrame(rows).round(0)
+
+
+def times_tests(A):
+    """Qinwen vs. Yingshan on each time feature, the animal as the unit (Mann-Whitney)."""
+    rows = []
+    for g in ("Light KX", "Deep KX"):
+        for c in TIMES:
+            a, b = (A[(A.group == g) & (A.imager == im)][c].dropna() for im in TIMED)
+            p = stats.mannwhitneyu(a, b).pvalue if len(a) and len(b) else np.nan
+            rows.append(dict(group=g, feature=c, n=f"{len(a)}/{len(b)}", p=p))
     return pd.DataFrame(rows).round(3)
 
 
@@ -556,6 +643,8 @@ def main():
         + "; ".join(f"{f.replace('.mat', '')} #{i}" for f, i in sorted(PEAK_ONLY)),
         "\nVessel tables with shifted headers (mean diameter located by content):\n  "
         + "\n  ".join(S.attrs["shifted"]),
+        "\nRows shifted one column to the left (mean recomputed from the lines):\n  "
+        + "\n  ".join(S.attrs["moved"]),
         block("Sessions left out", S[S.left_out != ""][["imager", "file", "mouse", "left_out"]]),
         block("Capillaries left out: the mouse woke up during their recording", woke.reset_index()),
         block("Per group and imager (medians over animals; peak, responding share and baseline SD)", M),
@@ -570,6 +659,8 @@ def main():
             f"Check 6, deep KX without {SUSPECT_ROI_MOUSE} (v2, v4 widen 1.9x and 2.9x; ROIs under question)",
             K_deep_m7,
         ),
+        block("Time features in s, Qinwen and Yingshan (medians and range over animals)", times_table(A)),
+        block("Time features, Qinwen vs. Yingshan, animals as the unit (Mann-Whitney)", times_tests(A)),
         block("Who the animals are (age at imaging in days)", W),
         block("Check 1, sampling: Qinwen's light-KX CO2 capillaries at his rate and at half of it", C1),
         block("Check 2, depth: light-KX peak model with depth (per 100 um) added", C2),

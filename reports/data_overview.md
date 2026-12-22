@@ -1,11 +1,11 @@
 # The data: what was recorded, and whether it matches what we were told
 
-*Last revised 2026-12-22. Code: [`capillary_co2.py`](../capillary_co2.py) (Qinwen's sessions, Figures 1–3), [`imagers.py`](../imagers.py) (Stella's and Yingshan's). Numbers: [`results/summary.txt`](../results/summary.txt), per-session CO2 times [`results/co2_timing.csv`](../results/co2_timing.csv), the other imagers' sessions [`results/imagers_sessions.csv`](../results/imagers_sessions.csv) and [`results/imagers_summary.txt`](../results/imagers_summary.txt).*
+*Last revised 2026-12-22. Code: [`capillary_co2.py`](../capillary_co2.py) (Qinwen's sessions), [`imagers.py`](../imagers.py) (Stella's and Yingshan's), [`measurements.py`](../measurements.py) (the diameter and line figures). Numbers: [`results/summary.txt`](../results/summary.txt), [`results/measurements.txt`](../results/measurements.txt), per-session CO2 times [`results/co2_timing.csv`](../results/co2_timing.csv), the other imagers' sessions [`results/imagers_sessions.csv`](../results/imagers_sessions.csv) and [`results/imagers_summary.txt`](../results/imagers_summary.txt).*
 
-This report describes the data before the other reports use it: what each imager's files hold, how the sessions were sorted into groups, what the raw measurements look like, and the problems found on the way. It compares nothing; each comparison is in the report that owns its question. The experiment as designed is explained in [`background.md`](../background.md), and the reference times and features in the [supplement](feature_definitions.md). It answers:
+This report describes the data before the other reports use it: what each imager's files hold, how the sessions were sorted into groups, what the measurements look like, and the problems found on the way. It compares nothing; each comparison is in the report that owns its question. The experiment as designed is explained in [`background.md`](../background.md), and the reference times and features in the [supplement](feature_definitions.md). It answers:
 
 1. Does the data match what we were told: animals, sessions, groups and timing, for each imager?
-2. What does the data look like, mouse by mouse, next to the CO2 sensor?
+2. What does the data look like: which capillaries each imager measured, how clean the raw measurements are, and how each mouse behaved over time?
 3. What problems did we find, and how are they handled?
 
 ## Summary
@@ -18,14 +18,30 @@ This report describes the data before the other reports use it: what each imager
   | **Deep KX** | 6 mice, 152 capillaries | 3 mice, 56 capillaries |
 
   Qinwen confirmed the groups: M7 and M8 were controls under light KX but got CO2 under deep KX, M2 is a deep-KX control, and 0920M4 is a deep-KX CO2 session (its metadata says "Light KX", but the file it sits in is right). The redose sessions are not analysed yet.
+- **(1) The three sets side by side:**
+
+  | | Qinwen | Stella | Yingshan |
+  |---|---|---|---|
+  | Sessions in the files / analysed | 20 / 17 | 12 / 12 | 16 / 13 |
+  | Animals (of them with CO2) | 9 (7) | 6 (6) | 9 (9) |
+  | Vessels measured / capillaries ≤ 6 µm | 492 / 430 | 116 / 111 | 108 / 86 |
+  | Resting diameter, median | 4.0 µm | 3.6 µm | 3.9 µm |
+  | Measuring lines per capillary, median | 10 | 11 | 24 |
+  | Depth | 30–161 µm | 3 band values, 50–250 | 0–200 µm |
+  | Age at imaging | 74–99 d | 42–491 d | 115–243 d |
+  | Stack interval | ~22 s, from the frame clock | **unknown** | 30 s (25 s on 25 Apr) |
+  | CO2 timing | sensor log | first labelled row | first labelled row |
+
 - **(1) Stella and Yingshan: sorted from each session's own metadata,** after both imagers' corrections. All of Stella's 12 sessions are Dura On, light KX, with CO2 ([Stella's and Yingshan's sessions](#stellas-and-yingshans-sessions)).
 - **(1) Only Qinwen's sessions carry a clock.** Qinwen's files hold a frame clock and the CO2 sensor log; Stella's and Yingshan's hold no timestamp at all. Yingshan has given the timing of Yingshan's sessions (30 s per stack, 25 s on 25 Apr); Stella's stack interval is still unknown ([What timing information exists](#what-timing-information-exists)).
-- **(2) In every CO2 mouse, capillaries widen while the gas is on and come back after it goes off** (Figures 1–2). Per mouse, the median capillary sits 2% to 16% above baseline at the end of CO2; in 0921M8 it is only +2%. Control capillaries drift by a few percent but show no such rise. How large the response is, how many capillaries respond and when, by group: [capillary report](capillary_diam_response.md).
-- **(3) Seven problems, each handled:** shifted headers in 4 of Yingshan's vessel tables, 0921M6's gas coming on during a break, 0921M8's band folders, 6 vessels of 0901M4 one stack short, two suspicious ROIs in 0921M7, and mice that woke up (Qinwen's 0903M9, five of Yingshan's recordings), and late widening in five of Stella's sessions. See [Data problems](#data-problems).
+- **(2) All three imagers measured capillaries of the same kind.** Resting diameters run from about 2 to 6 µm with a single peak near 4 µm for each (Figure 1). Stella's are 0.4 µm narrower than Qinwen's at the median, the largest gap, and over the animals the difference is not clear ([imager comparison](imager_comparison.md#the-capillaries-each-imager-measured)).
+- **(2) The raw line measurements are clean.** The individual lines across a capillary scatter by 6% (Stella), 8% (Qinwen) and 9% (Yingshan) within a stack; under 0.6% of lines fall more than 50% from their stack's median, and under 0.6% are missing. Only 6 of 627 capillaries have a stray line in more than half their stacks ([Raw line measurements](#raw-line-measurements)).
+- **(2) In every CO2 mouse, capillaries widen while the gas is on and come back after it goes off** ([per-mouse figures](#each-mouse-over-time)). In Qinwen's mice the median capillary sits 2% to 16% above baseline at the end of CO2; in 0921M8 it is only +2%. Control capillaries drift by a few percent but show no such rise. How large the response is and when, by group: [capillary report](capillary_diam_response.md).
+- **(3) Eight problems, each handled:** shifted headers in 4 of Yingshan's vessel tables and single shifted rows in 4 of Stella's, 0921M6's gas coming on during a break, 0921M8's band folders, 6 vessels of 0901M4 one stack short, two suspicious ROIs in 0921M7, mice that woke up (Qinwen's 0903M9, five of Yingshan's recordings), and late widening in five of Stella's sessions. See [Data problems](#data-problems).
 
-![Relative diameter traces](../figures/traces_relative_diameter.png)
+![Capillary diameter per imager](../figures/measurements_light_kx.png)
 
-*Figure 1. Diameter ÷ the vessel's baseline mean, per mouse (left axis): grey = single capillaries, black = median. Blue, right axis (CO2 mice only): the CO2 sensor. Time 0 is each session's CO2 rise start (Qinwen's suggestion), so the mice line up on when the gas arrived; controls have their 0 at the CO2 sessions' typical rise start (grey dashed). The baseline run ends at a slightly different time before 0 in each session. Vertical lines: the [four CO2 times](feature_definitions.md#the-four-co2-times) (orange dashed = rise start, orange solid = CO2 on, violet solid = CO2 off, violet dashed = mostly cleared). Grey columns: breaks between imaging runs. Nothing is imaged there, so the lines stop.*
+*Figure 1. What each imager measured, light KX, the group all three have. Left: resting diameter of every vessel (coloured = the capillaries analysed, grey = vessels over 6 µm, left out). Middle: the single line measurements behind those diameters, over the baseline stacks. Right: one dot per capillary, how much its lines disagree within a stack. Vertical lines: medians. The same figures for each imager's whole data set are in [The capillaries each imager measured](#the-capillaries-each-imager-measured).*
 
 ## Results
 
@@ -37,13 +53,80 @@ This report describes the data before the other reports use it: what each imager
 - 18 of the 20 sessions have measured vessels (537 vessels). 0903M9 is left out because the mouse woke up at ~17.5 min (on Qinwen's advice), which leaves the 17 sessions above. Vessels over 6 µm at baseline are not capillaries (Mike's cut-off): 56 of 486 vessels are left out for that. The median capillary's resting diameter is 4.3 µm.
 - Heart and breathing rate are logged for every stack. Heart rate is about 190–210 beats/min in every group, against roughly 500–700 in an awake mouse, so all sessions are deeply slowed. The light and deep labels barely differ on this measure. Breathing rate rises with CO2: in 0920M1, from about 179 to 210 breaths per minute.
 
+### The capillaries each imager measured
+
+Figure 1 shows the light-KX capillaries, the group all three imagers have. Each imager's whole data set, in the same three panels:
+
+<details>
+<summary><b>Each imager's capillaries and raw lines</b> (3 figures)</summary>
+
+![Qinwen's measurements](../figures/measurements_qinwen.png)
+
+*Figure 2. Qinwen, all 430 capillaries. Panels as in Figure 1; the few vessels over 12 µm are in the last bar.*
+
+![Stella's measurements](../figures/measurements_stella.png)
+
+*Figure 3. Stella, all 111 capillaries. Panels as in Figure 1.*
+
+![Yingshan's measurements](../figures/measurements_yingshan.png)
+
+*Figure 4. Yingshan, all 86 capillaries. Panels as in Figure 1.*
+
+</details>
+
+| Resting diameter (µm) | Capillaries | Median | Quartiles | Range |
+|---|---|---|---|---|
+| Qinwen | 430 | 4.0 | 3.6–4.7 | 2.4–6.0 |
+| Stella | 111 | 3.6 | 3.3–4.4 | 2.2–5.9 |
+| Yingshan | 86 | 3.9 | 3.4–4.7 | 2.4–6.0 |
+
+All three sets have the same shape: one peak near 4 µm, falling away below 2.5 and above 5.5 µm. The 6 µm cut-off removes 62 of Qinwen's 492 vessels, 5 of Stella's 116 and 22 of Yingshan's 108; above it the distributions are flat and reach 24–32 µm, which is a different kind of vessel, not the tail of the capillaries.
+
+### Raw line measurements
+
+Each diameter is the average of 5–64 lines drawn across the capillary ([background](../background.md#the-microscope)). The right panel of Figure 1 shows how much those lines disagree within a stack, over the baseline stacks:
+
+| Over the baseline stacks | Qinwen | Stella | Yingshan |
+|---|---|---|---|
+| Lines per capillary, median | 10 | 11 | 24 |
+| Spread of the lines within a stack (SD / mean), median | 8.4% | 6.0% | 8.7% |
+| Lines more than 50% from their stack's median | 0.35% | 0.08% | 0.53% |
+| Stacks with such a line | 2.7% | 0.8% | 8.9% |
+| Missing line measurements | 0.01% | 0.51% | 0.29% |
+| Stack-to-stack noise of the mean (baseline SD), median | 3.1% | 2.5% | 2.4% |
+
+- **The lines disagree by 6–9%, and the stack-to-stack noise is 2.4–3.1%.** A capillary is not a perfect cylinder, so part of that 6–9% is real variation in width along the segment, and it averages out: with 10 lines, 8% spread gives about 2.5% noise on the mean, which is what the last row shows.
+- **Stray lines are rare.** Qinwen has one capillary where they are common (0921M7 v3, 22% of lines; one of the ROIs under question), Stella one and Yingshan four, all with few capillaries' worth of effect.
+- **The widest spread, 43%,** is 0921M7 v3; next come 24% (Yingshan, a redosed deep-KX session) and 20% (two control capillaries of Qinwen's 0831M3).
+- **Three capillaries lose more than 10% of their lines:** two of Stella's (23% and 33%) and one of Yingshan's (11%). Where a line is missing, the mean uses the rest.
+
 ### Each mouse over time
 
-Figure 1, in the [Summary](#summary), shows every capillary's relative diameter per mouse. Figure 2 shows the same data as heatmaps.
+Every mouse is plotted, as traces and as a heatmap. In each CO2 mouse the capillaries widen while the gas is on; in the controls they only drift.
+
+<details>
+<summary><b>Qinwen's 17 sessions</b> (2 figures: traces and heatmaps)</summary>
+
+![Relative diameter traces](../figures/traces_relative_diameter.png)
+
+*Figure 5. Diameter ÷ the vessel's baseline mean, per mouse (left axis): grey = single capillaries, black = median. Blue, right axis (CO2 mice only): the CO2 sensor. Time 0 is each session's CO2 rise start (Qinwen's suggestion), so the mice line up on when the gas arrived; controls have their 0 at the CO2 sessions' typical rise start (grey dashed). The baseline run ends at a slightly different time before 0 in each session. Vertical lines: the [four CO2 times](feature_definitions.md#the-four-co2-times) (orange dashed = rise start, orange solid = CO2 on, violet solid = CO2 off, violet dashed = mostly cleared). Grey columns: breaks between imaging runs. Nothing is imaged there, so the lines stop.*
 
 ![Heatmaps](../figures/heatmaps_relative_diameter.png)
 
-*Figure 2. Every capillary, per mouse, sorted by its response at the end of CO2. Red = wider than baseline, blue = narrower; blank columns = breaks between runs. The strip above each mouse is the CO2 sensor, with the same time axis (0 = CO2 rise start) and vertical lines as Figure 1.*
+*Figure 6. Every capillary, per mouse, sorted by its response at the end of CO2. Red = wider than baseline, blue = narrower; blank columns = breaks between runs. The strip above each mouse is the CO2 sensor, with the same time axis (0 = CO2 rise start) and vertical lines as Figure 5.*
+
+</details>
+
+<details>
+<summary><b>Yingshan's 13 sessions</b> (1 figure)</summary>
+
+![Yingshan's sessions](../figures/traces_yingshan.png)
+
+*Figure 7. Yingshan's sessions, in the same form as Figure 5: grey = single capillaries, black = their median. Time is from the first CO2-labelled stack (dashed), using Yingshan's 30 s per stack (25 s on 25 Apr). Blue band: the labelled CO2 rows. No sensor was logged.*
+
+</details>
+
+**Stella's sessions are not plotted yet:** without the stack interval there is no time axis to put them on. The figure will be added when Mike sends the frame times ([question 12](#questions)).
 
 ### The CO2 sensor
 
@@ -57,11 +140,11 @@ A CO2 sensor in the gas line logs the concentration twice a second (raw value ÷
 - **When the gas is switched off**, around the time recovery imaging starts, the reading starts to fall 0–4 s before its last reading ≥ 9% (8 s in redose 0930M6, which sits at 13.4%). It drops below 1% after another 46–58 s, then tails off slowly: below 0.1% only after 3–4 min, and back at room air (~0.05%) after 5–6 min. So, unlike the rise, the return to room air has no sharp moment.
 - **Gas in the line is not CO2 in the blood.** Capillaries start widening only some time after the rise start; onset times by group are in the [capillary report](capillary_diam_response.md#summary).
 
-The four CO2 times read off this trace are defined in the [supplement](feature_definitions.md#the-four-co2-times). Sessions that don't fit cleanly get a footnote in the figures and in [`co2_timing.csv`](../results/co2_timing.csv): a peak under 10%, a plateau outside 9–11%, or a slow climb. The redose session that never reached 9% has a rise start but no ~10% period. Figure 3 shows all 13 sensor logs, including the 7 sessions without diameter data yet and the excluded 0903M9.
+The four CO2 times read off this trace are defined in the [supplement](feature_definitions.md#the-four-co2-times). Sessions that don't fit cleanly get a footnote in the figures and in [`co2_timing.csv`](../results/co2_timing.csv): a peak under 10%, a plateau outside 9–11%, or a slow climb. The redose session that never reached 9% has a rise start but no ~10% period. Figure 8 shows how the sensor falls at the end of CO2 in all 13 sessions, including the 7 without diameter data yet and the excluded 0903M9. The fall has the same shape everywhere, and what it does and doesn't say about when the mouse stopped breathing CO2 is in the [supplement](feature_definitions.md#recovery-is-timed-from-the-recovery-recording).
 
-![CO2 sensor](../figures/co2_sensor.png)
+![CO2 fall](../figures/co2_fall.png)
 
-*Figure 3. The CO2 sensor log of every session that has one.*
+*Figure 8. The end of CO2 in every session with a sensor log, lined up on the start of the recovery recording (left) and on the start of the fall itself (right).*
 
 ### Stella's and Yingshan's sessions
 
@@ -99,6 +182,7 @@ For Stella's sessions, Stella confirmed that the first CO2 row marks the gas swi
 
 ### Data problems
 
+- **Single shifted rows in 4 of Stella's vessel tables.** In one row of each (always the last), the values sit one column to the left, so the recorded mean holds the SD and the first line sits in the SD column. Left alone, the row's diameter would be 0.2–0.5 µm instead of 3–6. The script spots a recorded mean that lies outside its own line measurements and rebuilds the row from the lines; the four are listed in the [numbers file](../results/imagers_summary.txt). All four rows are in the recovery period.
 - **Shifted headers in 4 of Yingshan's vessel tables.** In 4 of Yingshan's 263 vessel tables in the `.mat` files, the column headers don't line up with the data: Shallow kx #1 v4 and #2 v5 and Deep KX #4 v1 have one index column too many, and Shallow kx #8 v16 is missing one. Left alone, Shallow kx #2 v5 would have scored as a 4.4× dilation, because its "baseline" was the frame numbers 1, 2, 3, …. The script finds the mean diameter by content instead: it is the column equal to the average of that row's individual line measurements (to within 0.0006 µm; in the other columns the mismatch is thousands of times larger). It lists the four tables in the [numbers file](../results/imagers_summary.txt). Yingshan has since sent corrected spreadsheets for all four. Their mean diameters equal the ones the script found, row for row, so no number changes.
 - **0921M6: the gas started 46 s before the CO2 imaging run,** during the break. The sensor already read 9.7% at the run's first stack, so the dilation started while nothing was imaged. Its onset times are left out; its peak, recovery and baseline are unaffected ([assumption 1](capillary_diam_response.md#assumptions-made-to-run-the-analysis) of the capillary report; [question 3](#questions)).
 - **0921M8's depth-band folders are single numbers** (45, 75, 105, 135, 151) instead of slice ranges (`1-30`, `31-60`, …). Each is taken as the middle slice of its band ([assumption 2](capillary_diam_response.md#assumptions-made-to-run-the-analysis); [question 2](#questions)).

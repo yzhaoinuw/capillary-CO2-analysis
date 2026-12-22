@@ -150,24 +150,28 @@ def test_fit_onset_recovers_synthetic_response():
     assert abs(r["fit_peak"] - 0.15 * (1 - np.exp(-5))) < 0.02 and abs(r["onset_fit_s"] - true_onset) < 15
 
 
-def test_chosen_features_need_two_stacks_and_average_three():
+def test_single_noisy_stack_and_undershoot():
     import feature_definitions as fd
 
     t = np.arange(-286.0, 900.0, 22.0)  # one row every 22 s (0, 22, 44, ...); CO2 rise start 0, CO2 off 300
-    rel = np.ones_like(t)
-    rel[t == 22] = 1.1  # one stack above 2 SD: not an onset
-    rel[(t >= 66) & (t <= 286)] = 1.2  # response; onset = first of 2 stacks in a row
+    rel, base = np.ones_like(t), t < 0
+    rel[(t >= 66) & (t <= 286)] = 1.2
     rel[t == 154] = 1.0  # one low stack during CO2: not a recovery
-    rel[(t >= 506) & (t <= 550)] = 0.94  # 3 low stacks after CO2 off
-    f = fd.vessel_features(t, rel, 0.02, 0.0, 300.0)
-    assert f["responds"] and f["onset_s"] == 66 and f["peak_t_s"] == 88 and abs(f["peak_rel"] - 1.2) < 1e-9
-    assert f["recovery_s"] == 308 - 300 and f["dilated_s"] == 308 - 66
-    assert abs(f["undershoot_rel"] - 0.94) < 1e-9 and f["undershoot_t_s"] == 528 - 300
-    quiet = fd.vessel_features(t, np.where(t == 22, 1.1, 1.0), 0.02, 0.0, 300.0)
-    assert (
-        not quiet["responds"]
-        and np.isnan(quiet["peak_t_s"])
-        and abs(quiet["peak_rel"] - 1.1 / 3 - 2 / 3) < 1e-9
+    rel[(t >= 506) & (t <= 550)] = 0.94  # 3 low stacks in the recovery recording
+    f = fd.vessel_features(t, rel, base, 0.0, 300.0, 310.0)
+    assert f["responds"] and f["responds_2sd"] and f["onset_s"] == 44 and f["peak_t_s"] == 88
+    assert f["recovery_s"] == 330 - 310  # first average with no dilated stack
+    assert abs(f["undershoot_rel"] - 0.94) < 1e-9 and f["undershoot_t_s"] == 528 - 310
+
+
+def test_time_features_empty_without_a_response():
+    import feature_definitions as fd
+
+    t = np.arange(-286.0, 900.0, 22.0)
+    rel, base = np.where(t < 0, 1.0, 0.99), t < 0
+    f = fd.vessel_features(t, rel, base, 0.0, 300.0, 310.0)
+    assert not f["responds"] and all(
+        np.isnan(f[k]) for k in ("onset_s", "peak_t_s", "recovery_s", "dilated_s")
     )
 
 
@@ -251,3 +255,45 @@ def test_stella_corrections_and_shared_mouse():
     m236 = s[(s.file == im.STELLA_100_200) & (s.mouse_idx == 3)].iloc[0]
     assert (m236.group, m236.left_out) == ("Light KX", "")  # a Dura On CO2 session, not a control
     assert s[y131].animal.iloc[0] == "Stella 131 (born 09-Feb-2026)"
+
+
+def test_onset_is_the_first_average_above_every_baseline_average():
+    import feature_definitions as fd
+
+    t = np.arange(40) * 20.0
+    base = np.arange(40) < 13
+    rel = np.where(np.arange(40) % 2, 1.01, 0.99)
+    rel[4] = 1.10  # one noisy baseline stack lifts the line, but only as part of its 3-stack average
+    rel[15:28] = 1.20
+    f = fd.vessel_features(t, rel, base, rise=260.0, off=530.0, rec=540.0)
+    assert np.isclose(f["line_rel"], (1.01 + 1.10 + 1.01) / 3)
+    assert f["responds"] and f["onset_s"] == t[14] - 260  # its average already holds one dilated stack
+    assert np.isclose(f["peak_rel"], 1.20)
+    assert f["recovery_s"] == t[29] - 540 and f["dilated_s"] == t[29] - t[14]
+
+
+def test_flat_vessel_has_no_onset():
+    import feature_definitions as fd
+
+    n = np.arange(40)
+    rel = 1 + 0.01 * np.where(n < 13, np.sin(n), 0)
+    f = fd.vessel_features(n * 20.0, rel, n < 13, rise=260.0, off=530.0, rec=540.0)
+    assert not f["responds"] and np.isnan(f["recovery_s"]) and np.isfinite(f["peak_rel"])
+
+
+def test_row_shifted_left_gets_its_mean_back():
+    import imagers as im
+
+    x = pd.DataFrame(dict(Var1="AIR", Frame=[1, 2, 3], Mean_UM_=[3.0, 3.1, 0.2], SD=[0.1, 0.1, 2.9],
+                          Line1=[2.9, 3.0, 3.1], Line2=[3.0, 3.1, 3.3], Line3=[3.1, 3.2, np.nan]))  # fmt: skip
+    y, rows = im.unshift_rows(x, "Mean_UM_")
+    assert list(rows) == [2] and np.isclose(y.Mean_UM_[2], 3.1)
+    assert y.loc[2, ["Line1", "Line2", "Line3"]].tolist() == [2.9, 3.1, 3.3]
+    assert np.isclose(cc.row_diameter(y, "Mean_UM_", "median")[2], 3.1)
+
+
+def test_plane_fraction_from_folder_or_depth():
+    import imagers as im
+
+    assert np.isclose(im.plane_fraction(r"D:\x\16-30-02062026\Results_ROI1.xlsx", 0), 22.5 / 51)
+    assert np.isclose(im.plane_fraction(r"D:\x\Measurements\Results_ROI1.xlsx", 50), 25.5 / 51)

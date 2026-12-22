@@ -41,6 +41,8 @@ The mouse breathes a gas mix in which **10% of the gas, by volume, is CO2**. It 
 
 **Gas in the line is not CO2 in the blood.** The mouse's blood CO2, and then the tissue's, lag behind the inhaled gas, so capillaries start widening some tens of seconds after the gas arrives.
 
+**The end of the CO2.** Per Qinwen, the nose cone is taken off when the CO2 recording ends, so the mouse breathes no more added CO2 from that moment. The sensor still shows the gas in the line draining away over about a minute, which is the line emptying rather than the mouse's exposure ([supplement](reports/feature_definitions.md#recovery-is-timed-from-the-recovery-recording)).
+
 ## The Microscope
 
 **2-photon microscopy.** An infrared laser is focused to a tiny spot, and the dye glows only at that spot, so the microscope sees one thin plane at a time, even a few hundred µm into tissue. To make the vessels visible, a fluorescent dye is put into the blood (which dye isn't recorded here). The blood-filled inside of each vessel then shows up bright, and the vessel's width is the width of that bright tube. The set-up here: a Bruker resonant-galvo microscope with a 25× objective at zoom 2, 0.35 µm per pixel, imaging a 360 × 180 µm field.
@@ -85,7 +87,7 @@ The runs are recording starts and stops, not gas events. The gas goes on as run 
 | 5:49 | first stack where the median capillary is wider (+3.6%) |
 | 5:49–9:37 | diameter keeps creeping up, with no early plateau, to +10% |
 | 9:37–10:08 | break 2; gas still on |
-| 10:08 | recovery run starts; gas switched off; **CO2 off** (last reading ≥ 9%) |
+| 10:08 | recovery run starts; gas switched off and, per Qinwen, the nose cone taken off; **CO2 off** (last reading ≥ 9%) |
 | 10:17 | first recovery stack still +10% |
 | 11:01 | sensor below 1% (**CO2 mostly cleared**); median capillary back at baseline |
 | 11–20 min | slightly below baseline (0.96–0.97), about the size of the drift in controls |
@@ -94,11 +96,11 @@ The runs are recording starts and stops, not gas events. The gas goes on as run 
 
 1. **Diameter per capillary per stack:** Vasometrics' mean over its measuring lines.
 2. **Relative diameter:** divided by that capillary's own mean over the 13 baseline stacks. 1.00 = at rest, 1.10 = 10% wider. Each capillary is its own reference, so capillaries of different sizes can be compared.
-3. **Noise yardstick:** each capillary's baseline standard deviation (SD), typically 2–3% of its diameter. The *z-score* says how many baseline SDs a value is above rest. A capillary counts as responding when it is ≥ 2 SD above rest for 2 stacks in a row: one stack alone often happens by chance ([supplement](reports/feature_definitions.md#onset-2-stacks-in-a-row)).
+3. **Smoothing and the dilation line:** each capillary's trace is averaged over 3 stacks at a time, and the highest such average within its baseline is its *dilation line*. The capillary counts as dilated while its 3-stack average is above that line (Mike's rule, 2026-12-22). Its baseline standard deviation (SD), typically 2–3% of its diameter, is the older yardstick and is still used as a stricter check ([supplement](reports/feature_definitions.md#onset-above-every-baseline-average)).
 4. **Response features**, following Mike's list, as fixed in the [supplement](reports/feature_definitions.md):
-   - **Onset:** when it first clearly widens (2 stacks in a row ≥ 2 SD), measured from the CO2 rise start.
+   - **Onset:** when its 3-stack average first rises above the dilation line, measured from the CO2 rise start.
    - **Peak:** how wide (the highest 3-stack average) and when.
-   - **Recovery:** when it is back below 2 SD for 2 stacks in a row, measured from CO2 off.
+   - **Recovery:** when its 3-stack average is back at or below the dilation line, measured from the start of the recovery recording (Qinwen's suggestion, 2026-12-22).
    - **Time dilated:** from onset to recovery.
    - **Undershoot:** how far and when it dips below rest afterwards.
 5. **Controls as a check:** every rule is also run on the control capillaries, using the CO2 sessions' typical timing. How often a rule "finds" a response in controls is its false-positive rate.
@@ -118,6 +120,7 @@ We checked whether detrending would help with this data. It doesn't: the baselin
 - **Line:** a Vasometrics measuring line across a vessel (`Line1…LineN`), drawn in the x-y plane of the flattened image. In the figures, "lines" are the vertical time markers.
 - **Depth:** the bottom of a capillary's depth band, in µm. "Deep" / "light" refer to anesthesia, not imaging depth.
 - **CO2 on / off:** first / last sensor reading ≥ 9%, not when the valve was switched (that isn't recorded).
+- **Dilation line:** the highest 3-stack average within a capillary's own baseline; it decides whether and when the capillary is dilated.
 - **Baseline:** the 13 stacks of run 1, per capillary.
 
 ## What We Don't Know Yet

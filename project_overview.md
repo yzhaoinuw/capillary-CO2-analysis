@@ -6,7 +6,7 @@ This document orients a new agent (or human collaborator) to the codebase. It's 
 
 Analysis of 2-photon capillary diameter time series under inhaled CO2, for Mike G. (collaborator), started December 2026. Mice under light or deep ketamine/xylazine breathe ~10% CO2 for 5 min between a 5-min baseline and a 10-min recovery. Diameters were measured per z-stack with the Vasometrics plugin in FIJI and collated by Mike into MATLAB `ImagerStruct` files.
 
-Two steps: [`export_mat.m`](export_mat.m) (MATLAB) flattens the `.mat` files into CSVs in `data/export/`. [`capillary_co2.py`](capillary_co2.py) (Python 3.11: numpy, pandas, matplotlib) computes relative diameter, CO2 timing from the sensor, per-vessel and per-mouse summaries, and the figures. [`features.py`](features.py) then computes the per-vessel response features Mike asked for (onset, peak, recovery, time dilated, matched-time constriction). This is a first pass at his proposed definitions; it backs the 2026-12-11 report. [`feature_definitions.py`](feature_definitions.py) holds the definitions chosen on 2026-12-13, which later analyses use.
+Two steps: [`export_mat.m`](export_mat.m) (MATLAB) flattens the `.mat` files into CSVs in `data/export/`. [`capillary_co2.py`](capillary_co2.py) (Python 3.11: numpy, pandas, matplotlib) computes relative diameter, CO2 timing from the sensor, per-vessel and per-mouse summaries, and the figures. [`features.py`](features.py) then computes the per-vessel response features Mike asked for (onset, peak, recovery, time dilated, matched-time constriction). This is a first pass at his proposed definitions; it backs the 2026-12-11 report. [`feature_definitions.py`](feature_definitions.py) holds the definitions in use, with Mike's onset rule of 2026-12-22. [`measurements.py`](measurements.py) checks what each imager measured, against the raw Vasometrics line measurements.
 
 ## Data Conventions
 
@@ -42,21 +42,21 @@ Describe the path from "user invokes the app" to "result". List each layer brief
 [`features.py`](features.py), `main()`; same options. Imports the loading from `capillary_co2.py`.
 
 - `add_vessel_times`: times each vessel at its depth band within the stack. `event_times` is `capillary_co2.event_times`. Onsets and fits are timed from the rise start.
-- `vessel_features`: threshold onsets (z ≥ 2, one stack or two in a row), fitted onset (`response_model`/`fit_onset`), peak, recovery, time dilated.
+- `vessel_features` (first pass, not the current definitions): threshold onsets (z ≥ 2, one stack or two in a row), fitted onset (`response_model`/`fit_onset`), peak, recovery, time dilated.
 - `detection_rates` (controls = false positives), `mouse_medians`, `normalization_table`, `matched_bins`/`constriction_table` (mixed model per 2-min bin, light KX).
 - First pass (2026-12-09); it backs the archived capillary reports. Later analyses use `feature_definitions.py` instead. `plot_group_traces`, `plot_constriction` take a `fig_name` so `light_deep.py` can reuse them.
 
 [`feature_definitions.py`](feature_definitions.py), `main()`; `--export`, and `--others` for the other imagers' export. Imports `capillary_co2.py` and `features.py`.
 
-- `vessel_features(t, rel, sd, rise, off)`: **the chosen definitions** (2026-12-13, [report](reports/feature_definitions.md)): onset = first of 2 rows at z ≥ 2; peak and undershoot = extremes of a 3-row running mean of relative diameter; recovery = first of 2 rows back below 2 SD; time dilated. Works on any imager's rows once they have times.
+- `vessel_features(t, rel, base, rise, off, rec)`: **the definitions in use** ([report](reports/feature_definitions.md)): every feature reads a 3-row running mean of relative diameter. `dilation_line` = its highest value within the baseline; onset = the first value above it (Mike, 2026-12-22), recovery = the first back at or below it, timed from `rec`, the recovery recording's start (Qinwen, 2026-12-22). Peak and undershoot = the extremes. `responds_2sd` keeps the previous rule (2 rows at ≥ 2 SD) as a stricter check; `onset_rules` lists every rule compared. Works on any imager's rows once they have times.
 - `literal_features`: Mike's proposals as written, for comparison only. The `*_check` functions produce the report's tables; `plot_examples` its figure.
 
-[`light_deep.py`](light_deep.py), `main()`; `--export`. Light vs. deep KX in Qinwen's sessions with the chosen definitions ([report](reports/capillary_diam_response.md)): per-mouse features (`feature_definitions.mouse_medians`), group medians and Mann-Whitney over mice, the animals in both groups, `features.py`'s group traces, and constriction as each mouse after CO2 off against the control mice's range (`after_off_by_mouse`, `control_range`, `prediction_interval`, `plot_after_off`; `features.constriction_table` kept as a check).
+[`light_deep.py`](light_deep.py), `main()`; `--export`, `--others`. Light vs. deep KX ([report](reports/capillary_diam_response.md)), with Stella's and Yingshan's animals beside Qinwen's (`other_imagers`, `other_groups`, `other_recovery`): per-mouse features (`feature_definitions.mouse_medians`), group medians and Mann-Whitney over mice, the animals in both groups, `features.py`'s group traces, and constriction as each mouse after CO2 off against the control mice's range (`after_off_by_mouse`, `control_range`, `prediction_interval`, `plot_after_off`; `features.constriction_table` kept as a check).
 
 [`imagers.py`](imagers.py), `main()`; `--export` and `--others`. Imports all three above. Qinwen vs. Stella vs. Yingshan ([report](reports/imager_comparison.md)).
 
 - `session_table`/`session_group`: Mike's four groups from each session's metadata, Dura On only, with the reason a session is left out. `animal`: imager + name + birth date; names are not matched across imagers, except 131 (`SAME_ANIMAL`).
-- `other_vessels`: the other imagers' rows, timed by `row_seconds` (window lengths only; Yingshan's 30 s / 25 s are Yingshan's own, Stella's assumed). `fix_metadata` applies the imagers' corrections (`OTHERS_FIX`); `PEAK_ONLY` sessions get no undershoot; `woke_recording` marks capillaries from recordings in which the mouse woke up (`OTHERS_WOKE`), which `load_all` drops unless `keep_woke`. `mean_column` finds the mean diameter by content, because 4 of Yingshan's tables have shifted headers. `band_middle`: Stella's depth is the bottom of the session's band.
+- `other_vessels`: the other imagers' rows, timed by `row_seconds` (Yingshan's 30 s / 25 s are Yingshan's own, so Yingshan's `TIMES` are reported, each capillary timed within its stack by `plane_fraction`; Stella's 30 s is assumed and sets window lengths only, so Stella's `TIMES` are left empty). `unshift_rows` rebuilds rows whose values sit one column left of their headers. `fix_metadata` applies the imagers' corrections (`OTHERS_FIX`); `PEAK_ONLY` sessions get no undershoot; `woke_recording` marks capillaries from recordings in which the mouse woke up (`OTHERS_WOKE`), which `load_all` drops unless `keep_woke`. `mean_column` finds the mean diameter by content, because 4 of Yingshan's tables have shifted headers. `band_middle`: Stella's depth is the bottom of the session's band.
 
 [`correlations.py`](correlations.py), `main()`; same options. Imports `imagers.py`.
 
@@ -67,8 +67,8 @@ Describe the path from "user invokes the app" to "result". List each layer brief
 
 ### 3. Outputs
 
-- `results/summary.txt`: every number in one text file. `vessel_summary.csv`, `mouse_summary.csv`, `co2_timing.csv` and `response_latencies.csv` hold the tables. From `features.py`: `features_summary.txt`, `vessel_features.csv`, `constriction_matched.csv`. From `feature_definitions.py`: `feature_definitions.txt`. From `light_deep.py`: `light_deep_summary.txt`. From `imagers.py`: `imagers_summary.txt`, `imagers_animals.csv`, `imagers_sessions.csv`. From `correlations.py`: `correlations_summary.txt`, `correlations_slopes.csv`.
-- `figures/heatmaps_relative_diameter`, `traces_relative_diameter`, `co2_sensor`; from `features.py`: `features_group_traces`, `features_example_fits`, `features_normalization`, `features_constriction`; from `feature_definitions.py`: `feature_definitions_example`; from `light_deep.py`: `light_deep_group_traces`, `light_deep_constriction`; from `imagers.py`: `imagers_peak_per_animal`, `imagers_traces`; from `correlations.py`: `correlations_slopes` (`.png`, `.pdf`).
+- `results/summary.txt`: every number in one text file; `measurements.txt` and `measurements.csv` from `measurements.py`. `vessel_summary.csv`, `mouse_summary.csv`, `co2_timing.csv` and `response_latencies.csv` hold the tables. From `features.py`: `features_summary.txt`, `vessel_features.csv`, `constriction_matched.csv`. From `feature_definitions.py`: `feature_definitions.txt`. From `light_deep.py`: `light_deep_summary.txt`. From `imagers.py`: `imagers_summary.txt`, `imagers_animals.csv`, `imagers_sessions.csv`. From `correlations.py`: `correlations_summary.txt`, `correlations_slopes.csv`.
+- `figures/heatmaps_relative_diameter`, `traces_relative_diameter`, `co2_fall`; from `features.py`: `features_group_traces`, `features_example_fits`, `features_normalization`, `features_constriction`; from `feature_definitions.py`: `feature_definitions_example`; from `light_deep.py`: `light_deep_group_traces`, `light_deep_constriction`; from `imagers.py`: `imagers_peak_per_animal`, `imagers_traces`; from `correlations.py`: `correlations_slopes`; from `measurements.py`: `measurements_qinwen` / `_stella` / `_yingshan` / `_light_kx` and `traces_yingshan` (`.png`, `.pdf`).
 - `reports/`: living write-ups, written by hand from `results/` and `figures/`.
 
 ## Repo Structure Map
@@ -87,6 +87,7 @@ capillary-CO2-analysis/
 |- light_deep.py             # light vs. deep KX with the chosen definitions
 |- imagers.py                # Qinwen vs. Stella vs. Yingshan
 |- correlations.py           # response features vs. vessel and mouse properties
+|- measurements.py           # what each imager measured: diameters and raw line measurements
 |- tests/test_capillary_co2.py
 |- data/export/              # CSV export (git-ignored, regenerate)
 |- results/                  # tables + summary.txt (tracked)

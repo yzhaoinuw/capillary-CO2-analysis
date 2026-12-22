@@ -6,6 +6,8 @@ Use this checklist alongside `work_log.md`.
 
 Active threads — read these first to know what work is in flight:
 
+- Meeting follow-ups (claude-opus-5-6, effort low): on branch `restructure`, 2026-12-22, **not merged to `main` yet**. Mike's onset rule and Qinwen's recovery reference applied to every report; `measurements.py` answers their question about capillary widths and raw lines (neither explains the imager gaps); Yingshan's time features now in seconds. Next: the user's review, then merge; Mike's answer to the reworded onset question (supplement question 5), since the new rule fires in 30-61% of control capillaries.
+
 - Reports restructure (claude-opus-5-5, effort low): merged into `main` 2026-12-21 (branch `restructure` kept). The docs follow the updated `analysis-reports` skill: new `reports/data_overview.md`, `background.md`, CO2 times in the supplement; the skill's gaps are posted as minimalistic-writing-skills#2. Both follow-ups done the same day: the capillary report is rerun with the fixed definitions (`light_deep.py`; first-pass version archived), and the unsourced onset line is gone. Next: Mike's answer on the onset rule (supplement question 5), which would move every report's onsets.
 
 - [Other imagers' data](#other-imagers-data-claude-opus-5-5-effort-low): Stella's and Yingshan's files compared with Qinwen's on 2026-12-10. Yingshan answered on 2026-12-18 (timing confirmed, five sessions regrouped, waking recordings dropped; applied). Yingshan answered the follow-ups on 2026-12-21 (plane pacing even; wake times not recorded, all five waking recordings stay out). Stella answered on 2026-12-22 (all 12 sessions in, 131 is one mouse; applied), except the stack interval. Next: Mike's TIFF times for Stella, then the five time features in seconds for both in one pass.
@@ -40,7 +42,8 @@ Remaining work:
 - [x] Stella's answers (2026-12-22): dura on and light KX in all 12 sessions, 236 got CO2, first CO2 row = switch, same gas set-up as Yingshan, gas off in the three sessions that end high (mice perhaps close to waking; peak only, the user's call), Yingshan's 131 = Stella's 131. Applied; imager and correlations reports updated.
 - [ ] Waiting on Stella (asked 2026-12-22): birth dates of 738 (1 May 2026 in the file; 5 Jan with day and month swapped?) and 131 (9 Feb / ~8 Mar / 28 Mar). When answered: `DateOfBirth` in `OTHERS_FIX` (for 131 in both files, and update `SAME_ANIMAL`, whose keys hold the dates), rerun `imagers.py`, update data overview question 13 and the ages in the imager report.
 - [x] Undershoot also drops Stella's 736 (12 Jun) and 130 (10 Jun) and Yingshan's M8 (the user, 2026-12-22). Apply the same `PEAK_ONLY` to recovery once Stella's and Yingshan's times are computed, with the same selection note.
-- [ ] Compute Yingshan's five time features in seconds (`row_seconds`, CO2 on = first labelled row, each capillary timed within its stack from its plane range) and add them to the imager comparison and correlations next to Qinwen's. Yingshan's side is unblocked (plane pacing confirmed 2026-12-21); on hold (user, 2026-12-18) until Stella's intervals arrive (Mike, from the TIFFs), then code and reports in one pass.
+- [x] Yingshan's five time features in seconds (2026-12-22): in `imagers.py` (`plane_fraction`), in the imager comparison and in the capillary report. Not in `correlations.py` yet.
+- [ ] Stella's time features and per-session traces, once Mike sends the TIFF times. Then the time features in `correlations.py` for all three.
 - [ ] Ask Qinwen about his five April light-KX CO2 sessions (0422-0429) in the roster: not in our data.
 - [ ] Once timing is settled: load the label-only format in `capillary_co2.py` (row labels instead of `_cycles.csv` datasets, per-vessel diameter column names), with unique animal IDs across imagers and imager as a factor.
 
@@ -67,7 +70,9 @@ Remaining work:
 
 - [ ] Send the imager report's [question](../reports/imager_comparison.md#questions) and the data overview's [questions 12–15](../reports/data_overview.md#questions). The one that blocks the rest: Stella's stack interval per session. Also tell Yingshan about the 4 vessel tables with shifted headers.
 - [ ] Decide with Mike whether to pool. Recommendation in the report: not yet; when pooling, imager as a random effect. Light KX is the only group with all three imagers.
-- [ ] Mike's reply on the onset rule (sent 2026-12-16; suggested a 3-stack mean crossing 2 SD, interpolated). If he agrees: change `feature_definitions.vessel_features`, update its report's onset section and rerun everything.
+- [x] Onset rule settled with Mike (2026-12-22): the first 3-stack average above the highest one in the baseline. Applied everywhere, with the previous 2-SD rule kept as `responds_2sd`.
+- [ ] Mike to choose again now that the false-alarm rate is known (30% light KX, 61% deep KX control capillaries): keep his rule, or the 3-stack mean above 2 SD ([supplement question 5](../reports/feature_definitions.md#questions)).
+- [ ] Qinwen: where does the CO2 sensor sit, and did the nose cone come off as the gas was turned off? ([supplement question 4](../reports/feature_definitions.md#questions))
 - [ ] Waiting on Mike: Experiment.xml + first-plane TIFFs per session (Stella only; Yingshan's timing is settled) under Mike_G/, with a folder → `.mat` session mapping. Mike says he knows how (2026-12-22). The `.mat` paths put 6 of the 12 sessions on the lab drive (`N:\SUN-CTN-LAB\TwoPhoton_data\Stella`) and 6 on a `D:` drive (all 0-100 µm, both 1h recordings); BOX has only Stella's dura-off data. Then read each TIFF's OME `DeltaT` for the stack interval.
 - [ ] Once the stack interval is known: time features for Stella's and Yingshan's sessions, then redo the imager comparison with onset, time to peak and recovery.
 - [x] First correlation slice done 2026-12-13 (`correlations.py`, `reports/correlations.md`): nothing established, imagers do not disagree.

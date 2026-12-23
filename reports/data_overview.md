@@ -25,7 +25,7 @@ This report describes the data before the other reports use it: what each imager
   | Sessions in the files / analysed | 20 / 17 | 12 / 12 | 16 / 13 |
   | Animals (of them with CO2) | 9 (7) | 6 (6) | 9 (9) |
   | Vessels measured / capillaries ≤ 6 µm | 492 / 430 | 116 / 111 | 108 / 86 |
-  | Resting diameter, median | 4.0 µm | 3.6 µm | 3.9 µm |
+  | Resting diameter (a vessel's average over the baseline stacks, before any CO2), median | 4.0 µm | 3.6 µm | 3.9 µm |
   | Measuring lines per capillary, median | 10 | 11 | 24 |
   | Depth | 30–161 µm | 3 band values, 50–250 | 0–200 µm |
   | Age at imaging | 74–99 d | 42–491 d | 115–243 d |
@@ -34,14 +34,14 @@ This report describes the data before the other reports use it: what each imager
 
 - **(1) Stella and Yingshan: sorted from each session's own metadata,** after both imagers' corrections. All of Stella's 12 sessions are Dura On, light KX, with CO2 ([Stella's and Yingshan's sessions](#stellas-and-yingshans-sessions)).
 - **(1) Only Qinwen's sessions carry a clock.** Qinwen's files hold a frame clock and the CO2 sensor log; Stella's and Yingshan's hold no timestamp at all. Yingshan has given the timing of Yingshan's sessions (30 s per stack, 25 s on 25 Apr); Stella's stack interval is still unknown ([What timing information exists](#what-timing-information-exists)).
-- **(2) All three imagers measured capillaries of the same kind.** Resting diameters run from about 2 to 6 µm with a single peak near 4 µm for each (Figure 1). Stella's are 0.4 µm narrower than Qinwen's at the median, the largest gap, and over the animals the difference is not clear ([imager comparison](imager_comparison.md#the-capillaries-each-imager-measured)).
+- **(2) All three imagers measured capillaries of the same kind.** Resting diameters run from about 2 to 6 µm with a single peak near 4 µm for each (Figure 1). In light KX, Stella's are 0.6 µm narrower than Qinwen's at the median, the largest gap, and over the animals the difference is not clear ([imager comparison](imager_comparison.md#the-capillaries-each-imager-measured)).
 - **(2) The raw line measurements are clean.** The individual lines across a capillary scatter by 6% (Stella), 8% (Qinwen) and 9% (Yingshan) within a stack; under 0.6% of lines fall more than 50% from their stack's median, and under 0.6% are missing. Only 6 of 627 capillaries have a stray line in more than half their stacks ([Raw line measurements](#raw-line-measurements)).
 - **(2) In every CO2 mouse, capillaries widen while the gas is on and come back after it goes off** ([per-mouse figures](#each-mouse-over-time)). In Qinwen's mice the median capillary sits 2% to 16% above baseline at the end of CO2; in 0921M8 it is only +2%. Control capillaries drift by a few percent but show no such rise. How large the response is and when, by group: [capillary report](capillary_diam_response.md).
 - **(3) Eight problems, each handled:** shifted headers in 4 of Yingshan's vessel tables and single shifted rows in 4 of Stella's, 0921M6's gas coming on during a break, 0921M8's band folders, 6 vessels of 0901M4 one stack short, two suspicious ROIs in 0921M7, mice that woke up (Qinwen's 0903M9, five of Yingshan's recordings), and late widening in five of Stella's sessions. See [Data problems](#data-problems).
 
 ![Capillary diameter per imager](../figures/measurements_light_kx.png)
 
-*Figure 1. What each imager measured, light KX, the group all three have. Left: resting diameter of every vessel (coloured = the capillaries analysed, grey = vessels over 6 µm, left out). Middle: the single line measurements behind those diameters, over the baseline stacks. Right: one dot per capillary, how much its lines disagree within a stack. Vertical lines: medians. The same figures for each imager's whole data set are in [The capillaries each imager measured](#the-capillaries-each-imager-measured).*
+*Figure 1. What each imager measured, light KX, the group all three have. Left: resting diameter of every vessel (coloured = the capillaries analysed, grey = vessels over 6 µm, left out). Middle: the single line measurements behind the analysed capillaries' diameters, over the baseline stacks, each capillary weighted equally. Anything wider than 8 µm is counted in the last bar. Right: one dot per capillary, how much its lines disagree within a stack (SD as % of their mean, median over the baseline stacks). Vertical lines: medians over the analysed capillaries. The same figures for each imager's whole data set are in [The capillaries each imager measured](#the-capillaries-each-imager-measured).*
 
 ## Results
 
@@ -50,7 +50,7 @@ This report describes the data before the other reports use it: what each imager
 - Qinwen's files: 20 sessions, all female, wild type. Imaging dates run from 31 Aug to 30 Sep 2026, when the mice were about 11–15 weeks old.
 - Each animal had surgery 2–7 weeks before imaging (`DateOfSurgery`). This is most likely a *cranial window*; the data don't say ([question 9](#questions)).
 - Per Qinwen, the same "Mx" in the light- and deep-KX files is the same animal. The light-KX sessions mostly come first (`ImageSession` 1) and the deep-KX ones later (2–3), so anesthesia depth may be tangled up with session order and time since surgery.
-- 18 of the 20 sessions have measured vessels (537 vessels). 0903M9 is left out because the mouse woke up at ~17.5 min (on Qinwen's advice), which leaves the 17 sessions above. Vessels over 6 µm at baseline are not capillaries (Mike's cut-off): 56 of 486 vessels are left out for that. The median capillary's resting diameter is 4.3 µm.
+- 18 of the 20 sessions have measured vessels (537 vessels). 0903M9 is left out because the mouse woke up at ~17.5 min (on Qinwen's advice), which leaves the 17 sessions above. Vessels over 6 µm at baseline are not capillaries (Mike's cut-off): 56 of 486 vessels are left out for that. The median capillary's resting diameter is 4.0 µm.
 - Heart and breathing rate are logged for every stack. Heart rate is about 190–210 beats/min in every group, against roughly 500–700 in an awake mouse, so all sessions are deeply slowed. The light and deep labels barely differ on this measure. Breathing rate rises with CO2: in 0920M1, from about 179 to 210 breaths per minute.
 
 ### The capillaries each imager measured
@@ -62,7 +62,7 @@ Figure 1 shows the light-KX capillaries, the group all three imagers have. Each 
 
 ![Qinwen's measurements](../figures/measurements_qinwen.png)
 
-*Figure 2. Qinwen, all 430 capillaries. Panels as in Figure 1; the few vessels over 12 µm are in the last bar.*
+*Figure 2. Qinwen, all 430 capillaries. Panels as in Figure 1.*
 
 ![Stella's measurements](../figures/measurements_stella.png)
 

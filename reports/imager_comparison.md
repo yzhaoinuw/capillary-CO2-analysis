@@ -17,7 +17,7 @@ This report answers, for Dura On mice sorted by anesthesia:
 - **(1) Qinwen's capillaries dilate more than both others'.** They peak 6.6 points above Stella's (p = 0.002) and 10.4 above Yingshan's (p < 0.001), with capillaries nested in animals. With the animal as the unit, the gap to Yingshan holds (p = 0.010; the two sets of animals don't overlap) and the gap to Stella doesn't (p = 0.11). That split falls on the microscope line: Stella and Yingshan share a scope, Qinwen uses another.
 - **(1) Onset and time of peak agree between Qinwen and Yingshan,** the two whose stacks can be timed: onsets 27 s and 20 s after the CO2 rise start in light KX, peaks at 258 s and 263 s (p = 0.92 and 1.00, animals as the unit). Recovery is longer in Qinwen's (93 s against 50 s, p = 0.19). Stella's times wait for the stack interval.
 - **(2) The measurements are not the explanation.** All three measured capillaries of the same widths, and their raw lines are equally clean ([Measurements](#the-capillaries-each-imager-measured-and-how-clean-the-lines-are)):
-  - **Capillary width.** Median resting diameter 4.2 µm (Qinwen), 3.8 (Stella), 4.1 (Yingshan) in light KX; over the animals the three don't differ (p = 0.14). Adding baseline diameter to the model leaves the gaps at 6.3 and 10.3 points, and within each diameter band Qinwen is still above both.
+  - **Capillary width.** Median resting diameter (a vessel's average over the baseline stacks, before any CO2) 4.2 µm (Qinwen), 3.6 (Stella), 4.1 (Yingshan) in light KX; over the animals the three don't differ (p = 0.14). Adding baseline diameter to the model leaves the gaps at 6.3 and 10.3 points, and within each diameter band Qinwen is still above both.
   - **Raw lines.** No imager has a problem with stray or missing lines. Recomputing every peak from the **median** line instead of the mean, which no single bad line can move, leaves the gaps at 6.3 and 10.0 points.
   - **One difference is real but small:** Stella's lines agree with each other better than the other two's (6.0% spread against 8.3% and 8.4%, p = 0.01 and 0.03 over animals), and Yingshan draws twice as many lines (24 against 10–11). Adding either to the model changes the gaps by at most 0.8 points.
 - **(3) Two further explanations are ruled out; two are not.** Sampling rate is ruled out: Qinwen's capillaries scored at half his rate still peak at +15%. So is depth: adding it to the model changes nothing. The two that remain go with the imager: the animals (Qinwen's are wild-type females, 74–82 days old; Yingshan's are wild-type, 115–164 days, 2 of 6 male; Stella's are Prox1 and THY1 females) and the microscope. A late gas arrival in Stella's sessions is unlikely: Stella used the same gas set-up as Yingshan.
@@ -77,19 +77,19 @@ Two things could make the same dilation come out different sizes: the imagers ch
 
 ![Measurements per imager](../figures/measurements_light_kx.png)
 
-*Figure 3. Light KX, one row per imager. Left: resting diameter of every vessel (coloured = the capillaries analysed, grey = vessels over 6 µm, left out). Middle: the single line measurements behind those diameters, over the baseline stacks, each capillary weighted equally. Right: one dot per capillary, how much its lines disagree within a stack (SD as % of their mean). Vertical lines: medians.*
+*Figure 3. Light KX, one row per imager. Left: resting diameter of every vessel (coloured = the capillaries analysed, grey = vessels over 6 µm, left out). Middle: the single line measurements behind the analysed capillaries' diameters, over the baseline stacks, each capillary weighted equally. Anything wider than 8 µm is counted in the last bar. Right: one dot per capillary, how much its lines disagree within a stack (SD as % of their mean). Vertical lines: medians over the analysed capillaries.*
 
 **The capillaries are the same width.** In light KX:
 
 | | Qinwen | Stella | Yingshan | Over the animals |
 |---|---|---|---|---|
 | Capillaries | 110 | 111 | 41 | |
-| Resting diameter, median | 4.2 µm | 3.8 µm | 4.1 µm | p = 0.14 |
+| Resting diameter, median | 4.2 µm | 3.6 µm | 4.1 µm | p = 0.14 |
 | Quartiles | 3.6–4.7 | 3.3–4.4 | 3.4–4.5 | |
 
-Stella's are the narrowest, by 0.4 µm at the median against Qinwen's, and that gap doesn't hold up over the 4 and 6 animals (p = 0.07). Yingshan's and Qinwen's are the same (p = 0.61), and those two are the pair with the largest difference in the peak, so diameter cannot be driving it.
+Stella's are the narrowest, by 0.6 µm at the median against Qinwen's, and that gap doesn't hold up over the 4 and 6 animals (p = 0.07). Yingshan's and Qinwen's are the same (p = 0.61), and those two are the pair with the largest difference in the peak, so diameter cannot be driving it.
 
-**Nor would it matter much if they did differ.** Within Qinwen's and Stella's data, a capillary's peak hardly depends on its resting diameter (Spearman r = −0.01 and −0.06; [correlations](correlations.md#baseline-diameter-and-depth)), so a 0.4 µm shift moves the group's peak by a fraction of a point. The model says the same, and the comparison at matched widths says it directly:
+**Nor would it matter much if they did differ.** Within Qinwen's and Stella's data, a capillary's peak hardly depends on its resting diameter (Spearman r = −0.01 and −0.06; [correlations](correlations.md#baseline-diameter-and-depth)), so a 0.6 µm shift moves the group's peak by a fraction of a point. The model says the same, and the comparison at matched widths says it directly:
 
 | | Stella − Qinwen | Yingshan − Qinwen | Yingshan − Stella |
 |---|---|---|---|

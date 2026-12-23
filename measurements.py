@@ -37,6 +37,7 @@ import imagers as im
 STRAY = 0.5  # a stray line is this far (relative) from its stack's median line
 BINS_UM = [0, 3.5, 4.5, 6.0]  # diameter bands for the matched comparison
 GREY = "#c9c9c9"
+MAX_UM = 8  # the diameter axes end here; anything wider is counted in the last bar
 
 
 def vessel_lines(folder, v, qinwen):
@@ -77,6 +78,7 @@ def load_lines(export, others, F):
     """Line statistics per vessel (joined to F, the analysed capillaries), the baseline line measurements themselves,
     and the resting diameter of every vessel in F's sessions, wider ones included."""
     stat, raw, wide = [], [], []
+    group = F.drop_duplicates("mouse").set_index("mouse").group
     for folder, qinwen in ((export, True), (others, False)):
         mice = pd.read_csv(folder / "_mice.csv").set_index(["file", "mouse_idx"]).imager
         for v in pd.read_csv(folder / "_meta.csv").itertuples():
@@ -90,7 +92,7 @@ def load_lines(export, others, F):
             if mouse not in set(F.mouse) or (not qinwen and im.woke_recording(v.file, v.mouse_idx, v.path)):
                 continue
             L, mean, n = vessel_lines(folder, v, qinwen)
-            wide.append(dict(id=vid, imager=imager, base_um=np.nanmean(mean[:n])))
+            wide.append(dict(id=vid, imager=imager, group=group[mouse], base_um=np.nanmean(mean[:n])))
             stat.append(dict(id=vid, **line_stats(L, mean, n)))
             b = L[:n][np.isfinite(L[:n])]
             raw.append(pd.DataFrame(dict(id=vid, imager=imager, um=b, weight=1 / len(b))))
@@ -222,20 +224,21 @@ def swarm_x(y, width=0.38, bins=40):
 def plot_measurements(F, raw, W, who, fig_dir, name):
     """One row per imager: resting diameters, the raw line measurements, and the line spread of each capillary."""
     fig, axs = plt.subplots(len(who), 3, figsize=(10, 2.3 * len(who) + 0.5), squeeze=False, sharex="col")
-    um = np.arange(0, 12.01, 0.5)
+    um = np.arange(0, MAX_UM + 0.01, 0.5)
     for ax, i in zip(axs, who):
         f, r, w, c = F[F.imager == i], raw[raw.imager == i], W[W.imager == i], im.IMAGER_C[i]
-        ax[0].hist(w.base_um[w.base_um > cc.MAX_CAPILLARY_UM].clip(upper=11.9), bins=um, color=GREY)
+        ax[0].hist(w.base_um[w.base_um > cc.MAX_CAPILLARY_UM].clip(upper=MAX_UM - 0.1), bins=um, color=GREY,
+                   edgecolor="white", lw=0.5)  # fmt: skip
         ax[0].hist(f.base_um, bins=um, color=c, edgecolor="white", lw=0.5)
         ax[0].axvline(f.base_um.median(), color=cc.TEXT, lw=1)
         ax[0].set_ylabel("vessels")
         ax[0].set_title(
             f"{i} · {len(f)} capillaries, median {f.base_um.median():.1f} µm", loc="left", fontsize=8.5
         )
-        ax[1].hist(r.um.clip(upper=11.9), bins=um, weights=r.weight / r.weight.sum() * 100, color=c,
+        ax[1].hist(r.um.clip(upper=MAX_UM - 0.1), bins=um, weights=r.weight / r.weight.sum() * 100, color=c,
                    edgecolor="white", lw=0.5)  # fmt: skip
         ax[1].set_ylabel("% of lines")
-        ax[1].set_title(f"{len(r):,} lines, {(r.um > 9).mean():.1%} over 9 µm", loc="left", fontsize=8.5)
+        ax[1].set_title(f"{len(r):,} lines", loc="left", fontsize=8.5)
         s = f.line_spread.to_numpy() * 100
         ax[2].scatter(s, swarm_x(s), s=9, color=c, alpha=0.7, lw=0)
         ax[2].plot([np.median(s)] * 2, [-0.42, 0.42], color=cc.TEXT, lw=1)
@@ -247,8 +250,8 @@ def plot_measurements(F, raw, W, who, fig_dir, name):
                                "spread of the lines within a stack (SD, % of mean)")):  # fmt: skip
         ax.set_xlabel(x)
     for ax in axs[:, :2].flat:
-        ax.set_xlim(0, 12)
-        ax.set_xticks(range(0, 13, 2))
+        ax.set_xlim(0, MAX_UM)
+        ax.set_xticks(range(0, MAX_UM + 1, 2))
     axs[0, 2].set_xlim(0, F.line_spread.max() * 105)
     fig.tight_layout()
     cc._save(fig, fig_dir, name)
@@ -332,8 +335,8 @@ def main():
     (res_dir / "measurements.txt").write_text("\n".join(s))
     for i in im.IMAGERS:
         plot_measurements(F, raw, W, [i], fig_dir, f"measurements_{i.lower()}")
-    plot_measurements(F[F.group == "Light KX"], raw[raw.id.isin(L.id)], W[W.id.isin(L.id)], im.IMAGERS, fig_dir,
-                      "measurements_light_kx")  # fmt: skip
+    plot_measurements(F[F.group == "Light KX"], raw[raw.id.isin(L.id)], W[W.group == "Light KX"], im.IMAGERS,
+                      fig_dir, "measurements_light_kx")  # fmt: skip
     plot_sessions(T, S, "Yingshan", fig_dir, "traces_yingshan")
     print(f"Wrote {res_dir / 'measurements.txt'}, measurements.csv and the measurements_* figures")
 

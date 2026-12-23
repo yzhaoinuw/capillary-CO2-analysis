@@ -10,6 +10,17 @@ Update this log at the end of any substantive work session unless the user expli
 
 ## 2026-12-23
 
+### Measurement figures: the wide vessels were never drawn (claude-opus-5-6, effort low)
+
+Branch `restructure`, pushed to `origin`. From the user's reading of the data overview's Figure 1.
+
+- **The light-KX figure filtered the vessels over 6 um out before drawing them,** so the grey bars its caption promised were missing (15 Qinwen, 5 Stella, 14 Yingshan). It now selects them by the session's group. The per-imager figures were never affected.
+- **The diameter axes stop at 8 um** (the user's call: almost no capillary line is wider), with anything wider counted in the last bar; the "over 9 um" label is dropped. Resting diameter is defined where each of the two reports first uses it.
+- `results/measurements.csv` also moved: its peaks had not been rerun since the CO2 period was changed to end at the nose cone. The summary, `measurements.txt`, is unchanged.
+- **Two resting-diameter medians in the reports were wrong, now corrected to `measurements.txt`:** Stella light KX is 3.6 um (3.8 was the mean), so the gap to Qinwen is 0.6, not 0.4; Qinwen overall is 4.0, not 4.3. The tests used the right numbers, and at 0.78 points of peak per um the wider gap still explains only about half a point.
+- Verification:
+  - `python measurements.py`, the four figures inspected; `python -m pytest -q tests` (26 passed); `black -l 110 --check *.py tests`; `~/.local/venvs/treaty/bin/treaty validate .`
+
 ### The nose cone ends the CO2, and Mike keeps his onset rule (claude-opus-5, effort low)
 
 Branch `restructure`, pushed to `origin` for the user's review (still unmerged). Two decisions from the user, both correcting yesterday's reading of Qinwen.

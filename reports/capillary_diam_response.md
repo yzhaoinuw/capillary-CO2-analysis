@@ -1,6 +1,6 @@
 # Capillary diameter under CO2: light vs. deep KX
 
-*Last revised 2026-12-22. Code: [`light_deep.py`](../light_deep.py). Numbers: [`results/light_deep_summary.txt`](../results/light_deep_summary.txt). Features as defined in the [supplement](feature_definitions.md), with Mike's onset rule and recovery timed from the recovery recording. Preliminary for Stella: the time features wait for the stack interval ([data overview, question 12](data_overview.md#questions)).*
+*Last revised 2026-12-23. Code: [`light_deep.py`](../light_deep.py). Numbers: [`results/light_deep_summary.txt`](../results/light_deep_summary.txt). Features as defined in the [supplement](feature_definitions.md), with Mike's onset rule and recovery timed from the recovery recording. Preliminary for Stella: the time features wait for the stack interval ([data overview, question 12](data_overview.md#questions)).*
 
 This report compares the CO2 response of capillaries under light and deep ketamine/xylazine (KX). Qinwen's sessions carry the comparison, because they have the most animals and matched controls. Yingshan's and Stella's are shown beside them, not pooled, because the imagers differ ([imager comparison](imager_comparison.md)). What the measurements look like, mouse by mouse, is in the [data overview](data_overview.md#each-mouse-over-time). It answers:
 
@@ -27,9 +27,11 @@ This report compares the CO2 response of capillaries under light and deep ketami
 - **(3) Yingshan's mice show no light–deep difference in the peak** (+7.8% in 6 light-KX animals, +8.8% in 3 deep-KX ones, p = 0.91). Their onsets are as early as Qinwen's (20 s and 27 s). With 6 and 3 animals and 5–7 capillaries in most, this neither supports nor contradicts Qinwen's trend.
 - **(3) Stella's light-KX capillaries peak at +11.4%** (6 animals). Stella has no deep-KX sessions, and the time features are pending.
 
+> **The share of capillaries "responding" is not a usable number under the onset rule in use.** Mike's rule (first 3-stack average above the highest one in the vessel's own baseline) catches dilation early, which is its purpose, but it also fires in 30% of light-KX and 61% of deep-KX **control** capillaries, which breathed no CO2. Nearly every capillary therefore counts as responding, in every group and for every imager. Onset *times* are unaffected. Where a share is given here, the stricter previous rule (2 stacks in a row at ≥ 2 SD) is given beside it. Whether to keep Mike's rule is [his to decide](feature_definitions.md#questions).
+
 ![Group traces](../figures/light_deep_group_traces.png)
 
-*Figure 1. Qinwen's sessions: mean over mice of each mouse's median capillary, aligned to the CO2 rise start (band: ± SEM over mice). Left: relative diameter; right: z-score, the distance from baseline in baseline SDs (dashed: z = 2). Grey: when the sensor reads ≥ 9% (median over sessions). The light-KX CO2 trace peaks at +14.0%, the deep-KX one at +10.9%.*
+*Figure 1. Qinwen's sessions: mean over mice of each mouse's median capillary, aligned to the CO2 rise start (band: ± SEM over mice). Left: relative diameter; right: z-score, the distance from baseline in baseline SDs (dashed: z = 2). Grey: the mice are breathing ~10% CO2, from the sensor reaching 9% to the nose cone coming off (median over sessions). The light-KX CO2 trace peaks at +14.0%, the deep-KX one at +10.9%.*
 
 ## Results
 

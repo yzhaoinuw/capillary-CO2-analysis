@@ -9,7 +9,7 @@ Onsets left out (onset not imaged): ['20260921M6']
  deep/CO2 20260920M4       18          17             0.944   35.256     1.102   254.103      59.826    342.824           0.944
  deep/CO2 20260921M6       33          33             1.000      NaN     1.177   292.601     102.662        NaN           0.994
  deep/CO2 20260921M7        9           9             1.000   27.425     1.245   236.302     128.147    415.872           0.958
- deep/CO2 20260921M8       50          38             0.760   82.410     1.042   260.359      29.001    269.442           0.949
+ deep/CO2 20260921M8       50          38             0.760   82.410     1.042   255.655      17.552    255.411           0.949
  deep/CO2 20260921M9       20          19             0.950   74.672     1.111   203.082      41.419    309.813           0.941
 light/CO2 20260831M2       46          44             0.957   45.062     1.126   282.726      62.363    365.908           0.924
 light/CO2 20260901M4       15          15             1.000    5.681     1.128   168.014     103.139    428.701           0.964
@@ -30,9 +30,9 @@ light/CO2                      undershoot (% vs. baseline)     4    -5.2  -7.6  
  deep/CO2                                 share responding     6    97.5  76.0 100.0
  deep/CO2                        onset (s from rise start)     5    48.7  27.4  82.4
  deep/CO2                          peak (% above baseline)     6    10.7   4.2  24.5
- deep/CO2                 time of peak (s from rise start)     6   257.2 203.1 292.6
- deep/CO2 recovery (s from the recovery recording's start)     6    56.6  29.0 128.1
- deep/CO2                                 time dilated (s)     5   312.3 269.4 415.9
+ deep/CO2                 time of peak (s from rise start)     6   254.9 203.1 292.6
+ deep/CO2 recovery (s from the recovery recording's start)     6    56.6  17.6 128.1
+ deep/CO2                                 time dilated (s)     5   312.3 255.4 415.9
  deep/CO2                      undershoot (% vs. baseline)     6    -5.4  -6.0  -0.6
 
 
@@ -75,8 +75,8 @@ light/control      1.019 967.5
 ## Peak (3-stack average) vs. baseline, CO2 capillaries (Spearman)
 
             against  spearman_r     p  capillaries
-  baseline diameter       0.135 0.029          262
-baseline noise (SD)       0.353 0.000          262
+  baseline diameter       0.132 0.033          262
+baseline noise (SD)       0.362 0.000          262
 
 
 ## Recovery recording, per mouse: median relative diameter per 2-min bin

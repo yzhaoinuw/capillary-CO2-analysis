@@ -1,6 +1,6 @@
 # Supplement: how each CO2 response feature is measured
 
-*Last revised 2026-12-22. Code: [`feature_definitions.py`](../feature_definitions.py), [`capillary_co2.py`](../capillary_co2.py) (the CO2 times). Numbers: [`results/feature_definitions.txt`](../results/feature_definitions.txt), per-session CO2 times [`results/co2_timing.csv`](../results/co2_timing.csv). Later reports use these definitions and link here, without repeating the comparisons.*
+*Last revised 2026-12-23. Code: [`feature_definitions.py`](../feature_definitions.py), [`capillary_co2.py`](../capillary_co2.py) (the CO2 times). Numbers: [`results/feature_definitions.txt`](../results/feature_definitions.txt), per-session CO2 times [`results/co2_timing.csv`](../results/co2_timing.csv). Later reports use these definitions and link here, without repeating the comparisons.*
 
 This report fixes the reference times and the seven response features that every later report uses. The onset rule is Mike's, and the reference for recovery is Qinwen's suggestion (both 2026-12-22). The checks use Qinwen's data, the only set with a CO2 sensor and controls on the same clock. It answers:
 
@@ -10,23 +10,23 @@ This report fixes the reference times and the seven response features that every
 
 ## Summary
 
-- **(1) Onsets are timed from the CO2 rise start, and recovery from the start of the recovery recording.** The recovery recording starts within about 16 s of CO2 off in every session with diameter data ([why this reference](#recovery-is-timed-from-the-recovery-recording)). The four CO2 times are read off each session's CO2 sensor. They are our choices; Mike has not defined any of them. Why the sensor, and why these cut-offs: [appendix](#the-four-co2-times).
+- **(1) Onsets are timed from the CO2 rise start, and recovery from the start of the recovery recording** ([why this reference](#recovery-is-timed-from-the-recovery-recording)). The CO2 the mouse breathes starts and ends at these times:
 
-  | CO2 time | Definition | In the figures | Used for |
+  | Time | Definition | In the per-mouse figures | Used for |
   |---|---|---|---|
   | **Rise start** | the sensor leaves room air (first reading ≥ 0.1%) | orange, dashed | onset times are measured from here |
   | **CO2 on** | first reading ≥ 9% | orange, solid | start of the ~10% CO2 period |
-  | **CO2 off** | last reading ≥ 9% | violet, solid | end of the search for an onset; the peak is searched to 2 min after it |
-  | **Mostly cleared** | first reading < 1% after CO2 off | violet, dashed | figures only |
+  | **Nose cone off** | the CO2 recording's last frame (the frame clock, not the sensor) | violet, solid | end of the search for an onset; the peak is searched to 2 min after it |
+  | **Recovery recording starts** | its first frame; 22–61 s after the cone comes off | dash-dotted (example figure) | recovery and the undershoot are timed from here |
 
-  In a typical session the rise starts 5–6 min into imaging, the sensor reaches 9% typically 30–40 s later, stays there for 4–6 min, and drops below 1% about 50 s after CO2 off. Control sessions get no gas; they are given the CO2 sessions' typical times, so the two can be compared at matched times.
+  The rise start and CO2 on are read off each session's CO2 sensor; they are our choices, and Mike has not defined them ([appendix](#the-four-co2-times)). The last two are on the microscope's frame clock. The sensor's own end-of-CO2 times (last reading ≥ 9%, first reading < 1%) are not used for any feature: the cone is already off by then ([when the mouse stops breathing CO2](#when-the-mouse-stops-breathing-co2)). In a typical session the rise starts 5–6 min into imaging, the sensor reaches 9% some 30–40 s later, and the mouse breathes ~10% CO2 for 4–6 min. Control sessions get no gas; they are given the CO2 sessions' typical times, so the two can be compared at matched times.
 - **(2) The seven features:**
 
   | # | Feature | How we measure it | Mike's proposal | |
   |---|---|---|---|---|
-  | 1 | Onset time | First **3-stack average above the dilation line**, between the CO2 rise start and CO2 off. Timed from the CO2 rise start. | First 3-stack average above the highest one in the baseline | [same](#onset-above-every-baseline-average) |
+  | 1 | Onset time | First **3-stack average above the dilation line**, between the CO2 rise start and the nose cone coming off. Timed from the CO2 rise start. | First 3-stack average above the highest one in the baseline | [same](#onset-above-every-baseline-average) |
   | 2 | Time of maximum dilation | Time of the peak (feature 3), from the CO2 rise start | Time of the maximum | same |
-  | 3 | Size of maximum dilation | Highest **3-stack average** of relative diameter, from the CO2 rise start to 2 min after CO2 off | Maximum of the trace | [changed](#peak-size-3-stack-average-in-relative-diameter) |
+  | 3 | Size of maximum dilation | Highest **3-stack average** of relative diameter, from the CO2 rise start to 2 min after the cone comes off | Maximum of the trace | [changed](#peak-size-3-stack-average-in-relative-diameter) |
   | 4 | Time spent dilated | From onset to recovery | Time above 2 SD | [changed](#recovery-back-at-the-dilation-line) |
   | 5 | Time to recover to baseline | First 3-stack average back at or below the dilation line, after the peak. Timed from the start of the recovery recording (negative = recovered before it). | Back within 2 SD | [changed](#recovery-back-at-the-dilation-line) |
   | 6 | Time of undershoot | Time of the lowest 3-stack average in the first 10 min of the recovery recording, from its start | none per vessel | [new](#undershoot-only-meaningful-against-controls) |
@@ -38,12 +38,14 @@ This report fixes the reference times and the seven response features that every
   - **The dilation line** = the highest 3-stack average within the vessel's own baseline. A vessel is dilated while its 3-stack average is above this line.
   - **A vessel "responds" if it has an onset.** The timing features (1, 2, 4, 5) are given only for responding vessels. Peak and undershoot (3, 6, 7) are given for every vessel, controls included, so they can be compared.
   - **Everything is counted in stacks, not seconds,** so the same rules apply to Stella's and Yingshan's slower sampling. Their times are just coarser.
-  - **Reference times:** for Qinwen's sessions the rise start and CO2 off come from the CO2 sensor, and controls get the CO2 sessions' typical times. For Yingshan's, the first CO2-labelled row is the rise start and the first row after CO2 is both CO2 off and the start of recovery. Stella's have no times yet.
+  - **Reference times:** for Qinwen's sessions the rise start comes from the CO2 sensor and the other times from the frame clock; controls get the CO2 sessions' typical times. For Yingshan's, the first CO2-labelled row is the rise start and the first row after CO2 is both the end of CO2 and the start of recovery. Stella's have no times yet.
 - **(3) The new onset rule finds dilation earlier, but it also finds it in many capillaries that got no CO2.**
   - **Onset:** the median light-KX onset is 27 s after the rise start, against 64 s with the previous rule (2 stacks in a row at ≥ 2 SD); in deep KX, 49 s against 92 s. The cost: it fires in **30% of light-KX and 61% of deep-KX control capillaries**, against 4% and 14%. So the *time* of an onset is usable, but the *share of capillaries responding* no longer separates CO2 from no CO2.
   - **Recovery uses the onset's line,** so that "time dilated" is the time above one line. This is our choice; Mike's rule covers the onset only.
   - **The peak is a 3-stack average, in relative diameter:** the maximum is pushed up by noise (+12.0% in the noisiest third of controls), and averaging halves that (+6.6%).
   - **The undershoot is only meaningful against controls:** per vessel, it is about as deep in controls as in CO2 capillaries.
+
+> **Please read before using any "share responding" number.** Mike's onset rule is in use throughout these reports, and it catches dilation early, as intended. The price is that it also fires in 30% of light-KX and 61% of deep-KX **control** capillaries, which breathed no CO2. With that many false alarms the share of capillaries that respond is ~100% in every group and for every imager: it no longer separates CO2 from no CO2, nor one imager from another, and it should not be quoted on its own. Every table that gives it also gives the share under the previous rule (2 stacks in a row at ≥ 2 SD), which keeps controls at 4% and 14%. The onset *times* are unaffected by this and are the reason for the rule. The choice is Mike's: if he would rather keep a usable share, the 3-stack average above 2 SD finds onsets nearly as early with few false alarms ([table](#onset-above-every-baseline-average), [question 5](#questions)).
 
 ![Example vessels](../figures/feature_definitions_example.png)
 
@@ -61,8 +63,8 @@ Control capillaries had no CO2, so any onset found in them is a false alarm. The
 |---|---|---|---|---|---|---|
 | **3-stack average above every baseline average (chosen)** | 97% | **30%** | 91% | **61%** | 27 s | 49 s |
 | The same, 2 in a row | 97% | 20% | 86% | 54% | 27 s | 53 s |
-| Single stack above every baseline average | 98% | 62% | 98% | 89% | 22 s | 53 s |
-| Single stack above the highest baseline stack | 95% | 29% | 89% | 59% | 41 s | 72 s |
+| Single stack above every baseline average | 98% | 61% | 98% | 89% | 22 s | 53 s |
+| Single stack above the highest baseline stack | 95% | 29% | 89% | 57% | 41 s | 72 s |
 | 3-stack average above 2 SD | 93% | 4% | 69% | 18% | 49 s | 117 s |
 | 2 stacks in a row above 2 SD (previous) | 86% | 4% | 61% | 14% | 64 s | 92 s |
 
@@ -104,21 +106,27 @@ The same +10% dilation is z ≈ 3.2 for Qinwen's typical capillary but z ≈ 4 f
 
 Recovery is the first 3-stack average back at or below the line that defined the onset. With two different lines, a capillary that peaks between them would count as dilated and recovered at the same moment. In 0921M8, half the capillaries with an onset peak below 2 SD.
 
-### Recovery is timed from the recovery recording
+### When the mouse stops breathing CO2
 
-Recovery and the undershoot are timed from the first frame of the recovery recording, as Qinwen suggested, and not from the sensor's CO2 off. Three things speak for it: every session has it, controls included; it is on the microscope's own clock; and it is the same event for all three imagers.
+Per Qinwen, the nose cone comes off when the CO2 recording stops, so from that frame on the mouse breathes room air. The CO2 period therefore ends at the CO2 recording's last frame, and nothing the sensor does afterwards is part of it. Two consequences run through every figure and every feature:
 
-It is close to CO2 off, but not the same moment. In the 10 CO2 sessions with diameter data, the sensor's last reading ≥ 9% falls between 14 s before and 16 s after it (median 1 s after). So a mouse's recovery time can be off by up to ~16 s, less than one stack.
+- **The sensor trace stops there in the per-mouse figures** (data overview, Figures 5 and 6). What follows is the sampling line emptying, not the air at the mouse, and drawing it beside the diameters would invite reading a 5% sensor value as 5% inhaled CO2.
+- **Onsets are searched up to that frame, and the peak up to 2 min after it,** rather than up to the sensor's last reading ≥ 9%. The two differ by 15–53 s, about one to two stacks.
 
-**Does the CO2 stop the same way in every session?** Per Qinwen, the nose cone was taken off at the end of the CO2, so the mouse breathed no added CO2 from then on. The sensor agrees on the consistency, but it can't show the removal itself:
+The sensor still shows that the gas behaves the same way in every session:
 
 ![CO2 fall](../figures/co2_fall.png)
 
-*Figure 2. The CO2 sensor at the end of CO2 in all 13 sessions with a log. Left: lined up on the start of the recovery recording. Right: lined up on the start of the fall (last reading ≥ 97% of the plateau).*
+*Figure 2. The CO2 sensor at the end of CO2 in all 13 sessions with a log. Left: lined up on the start of the recovery recording. Right: lined up on the start of the fall (last reading ≥ 97% of the plateau). The cone is already off everywhere in this figure.*
 
-- **The shape of the fall is the same in all 13 sessions** (right). The sensor drops to half in 13–16 s and below 1% in 37–66 s, whatever the plateau was. After 5 min it reads at most 0.07%. No session shows CO2 coming back.
-- **The moment varies** (left). The fall starts between 27 s before and 15 s after the recovery recording starts (median 7 s before).
-- **The decline on the sensor doesn't contradict Qinwen.** The sensor reads the gas around itself, and that gas takes time to clear. If the cone came off as the fall began, the mouse was back on room air at once while the sensor still showed 5% some 15 s later. The sensor can't tell this apart from a mouse that breathed the falling gas for about a minute ([question 4](#questions)).
+- **The fall has the same shape in all 13 sessions** (right). The sensor drops to half in 13–16 s and below 1% in 37–66 s, whatever the plateau was. After 5 min it reads at most 0.07%, and no session shows CO2 coming back. Qinwen's "consistent across all sessions" holds.
+- **The sensor lags the cone.** It is still at its plateau for 13–52 s after the CO2 recording ends, and only then falls. That fits a sensor downstream of the mouse in the gas line, which keeps reading the gas already in the line; it would also fit the gas being turned off a little after the cone came off. The sensor cannot tell these apart, and neither can the diameters ([question 4](#questions)).
+
+### Recovery is timed from the recovery recording
+
+Recovery and the undershoot are timed from the first frame of the recovery recording, as Qinwen suggested. Three things speak for it: every session has it, controls included; it is on the microscope's own clock; and it is the same event for all three imagers.
+
+It is not the moment the CO2 stops: the recovery recording starts 22–61 s after the cone comes off (median 36 s), the break during which nothing is imaged. So a recovery time of 0 s means "already recovered by the first recovery stack", which includes recovering during that break.
 
 ### Undershoot: only meaningful against controls
 
@@ -148,14 +156,16 @@ To confirm with Mike: the CO2 times, which are our choices (1–3), and the onse
 1. **Onset reference:** should dilation onset be measured from the rise start (CO2 starts to arrive), or from when CO2 reaches its target level?
 2. **0831M2** got CO2 in two steps (~7%, then 10–13%). Keep it in the onset comparisons, or flag it?
 3. **The 9% floor:** is 9% an acceptable floor for "10% CO2"? Four sessions plateau at 9.5–9.9%. Redose 0930M6 sits at 13.4%: same question at the top.
-4. **The end of CO2:** did the nose cone come off at the moment the gas was turned off, and is the sensor in the cone or upstream in the gas line? If the cone came off as the sensor began to fall, the mouse's exposure ends at the start of the fall, which we can read to the second in every session.
-5. **Onset rule:** the new rule fires in 30% (light KX) and 61% (deep KX) of the control capillaries. Is that acceptable for timing onsets? The alternative with few false alarms is the 3-stack average above 2 SD ([table](#onset-above-every-baseline-average)).
+4. **Where is the CO2 sensor, and when was the gas turned off?** We now end the CO2 period at the CO2 recording's last frame, where the cone comes off. The sensor stays at its plateau for another 13–52 s and only then falls, which fits a sensor sitting downstream in the gas line — but also fits the gas running on for a few seconds after the cone came off. Knowing which moves the end of CO2 by up to a stack.
+5. **Onset rule, for Mike:** your rule fires in 30% (light KX) and 61% (deep KX) of the control capillaries, so the share of capillaries responding stops being usable (see the note in the summary). It is in use, and the onset times it gives are the earliest of the rules we compared. Keep it, or switch to the 3-stack average above 2 SD, which finds onsets at 49 s instead of 27 s in light KX with 4% false alarms ([table](#onset-above-every-baseline-average))?
 
 ## Appendix
 
 ### The four CO2 times
 
 The valve times aren't recorded, so all four times are read off the CO2 sensor in the gas line (what it shows: [data overview](data_overview.md#the-co2-sensor)). They are our choices (the first three decided 2026-12-11, the fourth 2026-12-12), and things the sensor directly shows, not modelled times. Per-session times are in [`co2_timing.csv`](../results/co2_timing.csv), where `co2_clear_s` is the mostly-cleared time and `washout_s` = clear − off.
+
+Only the first two, the rise start and CO2 on, are used for the features. The last two, CO2 off (last reading ≥ 9%) and mostly cleared (first reading < 1%), describe the sensor after the nose cone is already off, so they are kept as a record of the gas and are not drawn in the per-mouse figures ([when the mouse stops breathing CO2](#when-the-mouse-stops-breathing-co2)).
 
 - **Why the sensor and not the imaging runs.** The gas goes on as the CO2 imaging run starts (within 5 s in 12 of 13 sessions; 0921M6 46 s early) and off around when recovery imaging starts, but the sensor shows when it actually reached the line. Per Qinwen, the sensor log and the microscope start within 2–3 s of each other.
 - **Rise start.** The climb from room air (0.04%) is sharp: any cut-off from 0.1% to 0.2% gives the same time within ~1 s. Onsets are measured from here rather than from CO2 on, because capillaries often start widening while CO2 is still climbing, before it reaches 9%. In 0831M2, measured from 9%, the onsets looked like 12 s, but its capillaries were already widening during the minute at ~7%.

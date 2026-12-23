@@ -82,15 +82,16 @@ RUN = 3  # consecutive stacks needed for "sustained"
 UNDERSHOOT_FROM_STACK = 5  # recovery stacks before this still carry residual CO2 / dilation
 
 TEXT, TEXT2, BLUE = "#191919", "#666666", "#257de0"
-RISE_C, FALL_C = "#f47230", "#6a4ce2"  # CO2 time lines: orange for the rise, violet for the fall
-# The four CO2 times in every figure: (timing column, line style, colour). Dashed = leaves room air / back below 1%;
-# solid = reaches / leaves 9% (the ~10% CO2 period).
+RISE_C, FALL_C = "#f47230", "#6a4ce2"  # CO2 time lines: orange for the rise, violet for the cone coming off
+# The CO2 times drawn in the per-mouse figures: (timing column, line style, colour). Dashed = leaves room air;
+# solid = reaches 9% (the ~10% CO2 period starts). The end is the nose cone instead (CONE_MARK): per Qinwen
+# (2026-12-22) it comes off when the CO2 recording stops, so the sensor's own off/cleared times say nothing about
+# what the mouse breathed and are left to results/co2_timing.csv and the co2_fall figure.
 CO2_MARKS = (
     ("co2_rise_s", "--", RISE_C),
     ("co2_on_s", "-", RISE_C),
-    ("co2_off_s", "-", FALL_C),
-    ("co2_clear_s", "--", FALL_C),
 )
+CONE_MARK = ("ds2_end_s", "-", FALL_C)
 CO2_MARK_ALPHA = 0.75
 DIVERGING = LinearSegmentedColormap.from_list("div", ["#1757ac", "#84b9f3", "#efefef", "#f18a59", "#c0301f"])
 
@@ -335,7 +336,8 @@ def fall_table(cycles, timing, export_dir):
 
 def event_times(cycles, timing):
     """CO2 rise start and ~10% period (on/off) per session: the sensor for CO2 sessions; run boundaries + the
-    CO2 sessions' median offsets for controls ("pseudo" times). rec_s = start of the recovery recording, for all.
+    CO2 sessions' median offsets for controls ("pseudo" times). rec_s = start of the recovery recording and
+    cone_s = the CO2 recording's last frame, where the nose cone comes off (cone_off_s), for all.
     """
     tim = timing.set_index("mouse")[["co2_rise_s", "co2_on_s", "co2_off_s"]]
     d_rise, d_on = timing.rise_after_ds2_start_s.median(), timing.on_after_ds2_start_s.median()
@@ -349,7 +351,9 @@ def event_times(cycles, timing):
             t0, t1 = ds2.t_start_s.min(), ds2.t_end_s.max()
             rise, on, off, src = t0 + d_rise, t0 + d_on, t1 + d_off, "pseudo"
         rec = c[c.dataset == 3].t_start_s.min()
-        out.append(dict(mouse=m, rise_s=rise, on_s=on, off_s=off, rec_s=rec, source=src))
+        out.append(
+            dict(mouse=m, rise_s=rise, on_s=on, off_s=off, cone_s=cone_off_s(c), rec_s=rec, source=src)
+        )
     return pd.DataFrame(out)
 
 
@@ -481,14 +485,27 @@ def _mouse_panels(n, width, main_h, strip_h=0.5):
     return fig, [(fig.add_subplot(gs[4 * k]), fig.add_subplot(gs[4 * k + 2])) for k in range(n)]
 
 
+def cone_off_s(c):
+    """When the mouse stops breathing CO2: the last frame of the CO2 recording, where per Qinwen (2026-12-22) the
+    nose cone comes off. c = the session's stacks. inf for a session without a CO2 run."""
+    ds2 = c[c.dataset == 2]
+    return ds2.t_end_s.max() if len(ds2) else np.inf
+
+
+def breathed(S, c):
+    """The part of the sensor log that tracks what the mouse breathed: up to the nose cone coming off. Afterwards
+    the sensor is reading the sampling line emptying (figures/co2_fall), not the air at the mouse."""
+    return S[S.t_s <= cone_off_s(c)]
+
+
 def _mark_co2(axes, tr, t0=0.0):
-    """The four CO2 times (CO2_MARKS) as vertical lines; tr = timing row (None for a control: a grey dashed
-    line at its pseudo rise start, which is then t0)."""
+    """The CO2 times as vertical lines: CO2_MARKS from the sensor, plus the nose cone coming off (CONE_MARK).
+    tr = timing row (None for a control: a grey dashed line at its pseudo rise start, which is then t0)."""
     if tr is None:
         for ax in axes:
             ax.axvline(0, color=TEXT2, lw=1.0, ls="--", alpha=CO2_MARK_ALPHA, zorder=4)
         return
-    for col, ls, color in CO2_MARKS:
+    for col, ls, color in (*CO2_MARKS, CONE_MARK):
         if np.isfinite(tr[col]):
             for ax in axes:
                 ax.axvline((tr[col] - t0) / 60, color=color, lw=1.3, ls=ls, alpha=CO2_MARK_ALPHA, zorder=4)
@@ -500,6 +517,7 @@ def _sensor_strip(ax, S, c, t0=0.0):
         ax.text(0.5, 0.45, "no CO2 sensor log (control)", transform=ax.transAxes, ha="center", va="center",
                 fontsize=8, color=TEXT2)  # fmt: skip
     else:
+        S = breathed(S, c)
         ax.axhline(CO2_LO_PCT, color=TEXT2, lw=0.6, ls=":")
         ax.plot((S.t_s - t0) / 60, S.pct, color=BLUE, lw=1.3)
     ax.set_ylim(-1, 14.5)
@@ -530,11 +548,15 @@ TIME_AXIS = (
 
 CO2_LINES = (
     f"orange = CO2 rising: dashed = rise start (leaves room air), solid = reaches {CO2_LO_PCT:g}%; "
-    f"violet = CO2 falling: solid = last reading ≥ {CO2_LO_PCT:g}%, dashed = below {CO2_CLEAR_PCT:g}%.\n"
-    f"Between the solid lines: the ~10% CO2 period"
+    "violet = the CO2 recording's last frame, where the nose cone comes off.\n"
+    "Between the solid lines: the mouse is breathing ~10% CO2"
+)
+SENSOR_CLIP = (
+    "The sensor stops at the violet line: after the cone comes off it reads the sampling line emptying "
+    "(see the co2_fall figure), not the air at the mouse"
 )
 CO2_LEGEND = (
-    f"Top strips: CO2 sensor (dotted: {CO2_LO_PCT:g}%). Vertical lines: {CO2_LINES}.\n"
+    f"Top strips: CO2 sensor (dotted: {CO2_LO_PCT:g}%). {SENSOR_CLIP}. Vertical lines: {CO2_LINES}.\n"
     "Grey columns in the strips = breaks between the 3 imaging runs (not imaged; blank in the heatmaps)."
 )
 
@@ -608,14 +630,15 @@ def plot_traces(D, cycles, timing, events, export_dir, fig_dir):
             tx.tick_params(axis="y", colors=BLUE, labelsize=7)
             tx.set_ylabel("CO2 %", fontsize=8, color=BLUE)
             tx.axhline(CO2_LO_PCT, color=BLUE, lw=0.6, ls=":", alpha=0.4)
-            tx.plot((S.t_s - t0) / 60, S.pct, color=BLUE, lw=0.9, alpha=0.55, zorder=2)
+            B = breathed(S, c)
+            tx.plot((B.t_s - t0) / 60, B.pct, color=BLUE, lw=0.9, alpha=0.55, zorder=2)
         ax.set_xlim(*xlim)
         note = f" · {tr.note}" if tr is not None and tr.note else ""
         ax.set_title(f"{r.mouse} · {r.group} · {d.id.nunique()} vessels{note}", loc="left", fontsize=9,
                      color=TEXT)  # fmt: skip
     axs[-1].set_xlabel(
         TIME_AXIS + ".\nLeft axis: diameter / baseline mean, grey = vessels, black = median. "
-        f"Right axis (blue, CO2 sessions only): CO2 sensor, dotted at {CO2_LO_PCT:g}%.\n"
+        f"Right axis (blue, CO2 sessions only): CO2 sensor, dotted at {CO2_LO_PCT:g}%. {SENSOR_CLIP}.\n"
         f"Vertical lines: {CO2_LINES}.\nGrey columns = breaks between the 3 imaging runs (not imaged), "
         "so the lines stop there.",
         fontsize=8,

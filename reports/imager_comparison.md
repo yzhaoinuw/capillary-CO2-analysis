@@ -1,6 +1,6 @@
 # Does the imager change the CO2 response? Qinwen vs. Stella vs. Yingshan
 
-*Last revised 2026-12-22. Code: [`imagers.py`](../imagers.py), [`measurements.py`](../measurements.py) (the measurement checks). Numbers: [`results/imagers_summary.txt`](../results/imagers_summary.txt) and [`measurements.txt`](../results/measurements.txt), per animal [`imagers_animals.csv`](../results/imagers_animals.csv), per session [`imagers_sessions.csv`](../results/imagers_sessions.csv). Features as defined in the [supplement](feature_definitions.md). The data organization follows Mike's slides; Yingshan's and Stella's sessions follow their own corrections (2026-12-18 and 2026-12-22).*
+*Last revised 2026-12-23. Code: [`imagers.py`](../imagers.py), [`measurements.py`](../measurements.py) (the measurement checks). Numbers: [`results/imagers_summary.txt`](../results/imagers_summary.txt) and [`measurements.txt`](../results/measurements.txt), per animal [`imagers_animals.csv`](../results/imagers_animals.csv), per session [`imagers_sessions.csv`](../results/imagers_sessions.csv). Features as defined in the [supplement](feature_definitions.md). The data organization follows Mike's slides; Yingshan's and Stella's sessions follow their own corrections (2026-12-18 and 2026-12-22).*
 
 This report answers, for Dura On mice sorted by anesthesia:
 
@@ -41,7 +41,7 @@ How the sessions were sorted into groups, the imagers' corrections and the sessi
 | Stella | 6 | 111 | **+11.4%** | +7 to +14% | 100% | 93% | 2.6% |
 | Yingshan | 6 | 41 | **+7.8%** | +4 to +11% | 100% | 62% | 2.6% |
 
-"With an onset" is the rule in use; it fires in a third to two thirds of control capillaries, so the column is shown for completeness. The "2-SD rule" column is the stricter previous rule, which does separate the imagers.
+> **The share of capillaries "responding" is not a usable number under the onset rule in use.** Mike's rule (first 3-stack average above the highest one in the vessel's own baseline) catches dilation early, which is its purpose, but it also fires in 30% of light-KX and 61% of deep-KX **control** capillaries, which breathed no CO2. Nearly every capillary therefore counts as responding, in every group and for every imager. Onset *times* are unaffected. The "2-SD rule" column is that stricter previous rule (2 stacks in a row at ≥ 2 SD), and it does separate the imagers. Whether to keep Mike's rule is [his to decide](feature_definitions.md#questions).
 
 All three pairs, with capillaries nested in animals (mixed model, animal intercept):
 

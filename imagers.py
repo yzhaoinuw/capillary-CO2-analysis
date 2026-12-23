@@ -217,7 +217,7 @@ def half_rate(D, events):
     for i, g in D.sort_values("t_v").groupby("id"):
         e, t, r = ev.loc[g.mouse.iloc[0]], g.t_v.to_numpy(), g.rel.to_numpy()
         b = g.dataset.to_numpy() == 1
-        h = [fd.vessel_features(t[k::2], r[k::2], b[k::2], e.rise_s, e.off_s, e.rec_s) for k in (0, 1)]
+        h = [fd.vessel_features(t[k::2], r[k::2], b[k::2], e.rise_s, e.cone_s, e.rec_s) for k in (0, 1)]
         out.append(dict(id=i, peak_half=np.mean([x["peak_rel"] for x in h]),
                         responds_half=np.mean([x["responds"] for x in h])))  # fmt: skip
     return pd.DataFrame(out)

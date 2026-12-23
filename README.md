@@ -27,7 +27,7 @@ Superseded write-ups are in [`reports/archived/`](reports/archived/).
 |---|---|
 | Relative diameter, every vessel, per mouse, with the CO2 sensor above | `figures/heatmaps_relative_diameter.{png,pdf}` |
 | Relative diameter traces and per-mouse median | `figures/traces_relative_diameter.{png,pdf}` |
-| The end of CO2 on the sensor, every session | `figures/co2_fall.{png,pdf}` |
+| The end of CO2 on the sensor (after the nose cone is off), every session | `figures/co2_fall.{png,pdf}` |
 | Mean response per group, relative and z-score | `figures/features_group_traces.{png,pdf}` |
 | Example vessels with the model fit and onsets | `figures/features_example_fits.{png,pdf}` |
 | Peak vs. baseline diameter and noise | `figures/features_normalization.{png,pdf}` |

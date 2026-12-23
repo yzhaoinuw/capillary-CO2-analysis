@@ -37,7 +37,7 @@ Yingshan Light KX Yingshan M7 (born 31-Dec-2025) Yingshan Shallow kx summary #4 
 ## Per group and imager (medians over animals; peak, responding share and baseline SD)
 
             group   imager  animals  sessions  capillaries  peak  peak_lo  peak_hi  responding  responding_2sd  baseline_sd  depth_min  depth_median  depth_max
-Baseline (no CO2)   Qinwen        5         7          168 1.034    1.001    1.072       0.455           0.050        0.038       30.0          90.0      151.0
+Baseline (no CO2)   Qinwen        5         7          168 1.034    1.001    1.054       0.455           0.050        0.038       30.0          90.0      151.0
 Baseline (no CO2) Yingshan        1         1           10 0.994    0.994    0.994       0.200           0.000        0.021        0.0          30.0       80.0
          Light KX   Qinwen        4         4          110 1.157    1.126    1.223       0.981           0.895        0.033       30.0          90.0      161.0
          Light KX   Stella        6        12          111 1.114    1.072    1.144       1.000           0.934        0.026       50.0         150.0      250.0
@@ -84,8 +84,8 @@ share responding, 2-SD rule Stella vs Yingshan (Mann-Whitney)   6/6 0.172
 ## Deep KX, Qinwen vs. Yingshan (Stella has none): capillaries nested in animals (mixed model)
 
                     measure                          pair   diff  ci_lo  ci_hi     p
-            peak (relative)             Yingshan - Qinwen -0.103 -0.303  0.098 0.315
-            peak (relative) overall (imager in the model)    NaN    NaN    NaN 0.274
+            peak (relative)             Yingshan - Qinwen -0.102 -0.303  0.098 0.317
+            peak (relative) overall (imager in the model)    NaN    NaN    NaN 0.276
            share responding             Yingshan - Qinwen  0.015 -0.159  0.190 0.862
            share responding overall (imager in the model)    NaN    NaN    NaN 0.842
 share responding, 2-SD rule             Yingshan - Qinwen  0.049 -0.324  0.423 0.795
@@ -103,8 +103,8 @@ share responding, 2-SD rule Qinwen vs Yingshan (Mann-Whitney) 6/3 0.897
 ## Check 6, deep KX without 20260921M7 (v2, v4 widen 1.9x and 2.9x; ROIs under question)
 
                     measure                          pair   diff  ci_lo  ci_hi     p
-            peak (relative)             Yingshan - Qinwen -0.042 -0.125  0.041 0.321
-            peak (relative) overall (imager in the model)    NaN    NaN    NaN 0.278
+            peak (relative)             Yingshan - Qinwen -0.042 -0.125  0.042 0.329
+            peak (relative) overall (imager in the model)    NaN    NaN    NaN 0.286
            share responding             Yingshan - Qinwen  0.024 -0.159  0.207 0.797
            share responding overall (imager in the model)    NaN    NaN    NaN 0.774
 share responding, 2-SD rule             Yingshan - Qinwen  0.101 -0.270  0.472 0.594
@@ -115,9 +115,9 @@ share responding, 2-SD rule overall (imager in the model)    NaN    NaN    NaN 0
 
    group   imager        feature  animals  median   low  high
  Deep KX   Qinwen        onset_s        5    49.0  27.0  82.0
- Deep KX   Qinwen       peak_t_s        6   257.0 203.0 293.0
- Deep KX   Qinwen     recovery_s        6    57.0  29.0 128.0
- Deep KX   Qinwen      dilated_s        5   312.0 269.0 416.0
+ Deep KX   Qinwen       peak_t_s        6   255.0 203.0 293.0
+ Deep KX   Qinwen     recovery_s        6    57.0  18.0 128.0
+ Deep KX   Qinwen      dilated_s        5   312.0 255.0 416.0
  Deep KX   Qinwen undershoot_t_s        6   347.0 313.0 379.0
  Deep KX Yingshan        onset_s        3    27.0  24.0  65.0
  Deep KX Yingshan       peak_t_s        3   267.0 215.0 311.0
@@ -168,7 +168,7 @@ Baseline (no CO2) Yingshan        1       1          Wild Type 1    174.0       
 
           qinwen_sampling  peak_median_animal  responding_median_animal
       every stack (~22 s)               1.157                     0.981
-every other stack (~44 s)               1.152                     0.964
+every other stack (~44 s)               1.152                     0.954
 
 
 ## Check 2, depth: light-KX peak model with depth (per 100 um) added
@@ -317,17 +317,17 @@ Stella Capillary Imaging in Depth 100-200um #5   Stella         Light KX  Stella
 ## Per animal
 
             group   imager                         animal  sessions  capillaries  peak_median  responding  responding_2sd  onset_s  peak_t_s  recovery_s  dilated_s  undershoot_t_s  baseline_sd  baseline_um  depth_median    sex  genotype  age_days
-Baseline (no CO2)   Qinwen                      Qinwen M2         1           22        1.072       0.636           0.182   34.932   166.044    -114.660    130.730         270.078        0.047        4.116          90.0 Female Wild Type      94.0
+Baseline (no CO2)   Qinwen                      Qinwen M2         1           22        1.054       0.636           0.182   34.932   144.077    -160.307    108.860         270.078        0.047        4.116          90.0 Female Wild Type      94.0
 Baseline (no CO2)   Qinwen                      Qinwen M3         2           55        1.047       0.455           0.109   83.157   236.174     -47.548     95.077         403.738        0.046        3.940          90.0 Female Wild Type      78.0
 Baseline (no CO2)   Qinwen                      Qinwen M5         2           20        1.034       0.500           0.050   18.567   140.063    -107.562    168.419         101.658        0.038        4.053         100.0 Female Wild Type      79.0
 Baseline (no CO2)   Qinwen                      Qinwen M7         1           32        1.011       0.344           0.031   34.903   157.231     -74.866    184.047         501.153        0.020        4.058          90.0 Female Wild Type      80.0
-Baseline (no CO2)   Qinwen                      Qinwen M8         1           39        1.001       0.205           0.000  122.979   196.784    -152.872     23.211         203.484        0.018        4.081          90.0 Female Wild Type      81.0
+Baseline (no CO2)   Qinwen                      Qinwen M8         1           39        1.001       0.205           0.000  122.979   196.784    -102.271     35.052         203.484        0.018        4.081          90.0 Female Wild Type      81.0
 Baseline (no CO2) Yingshan Yingshan F6 (born 01-Jan-2026)         1           10        0.994       0.200           0.000  104.706   239.706     -15.294    180.000         389.706        0.021        3.638          30.0 Female Wild Type     174.0
           Deep KX   Qinwen                      Qinwen M1         1           22        1.098       1.000           0.727   48.735   270.906      53.461    312.316         335.276        0.029        3.720          75.0 Female Wild Type      94.0
           Deep KX   Qinwen                      Qinwen M4         1           18        1.102       0.944           0.611   35.256   254.103      59.826    342.824         358.709        0.033        4.107          90.0 Female Wild Type      98.0
           Deep KX   Qinwen                      Qinwen M6         1           33        1.177       1.000           0.939      NaN   292.601     102.662        NaN         320.323        0.042        3.837          90.0 Female Wild Type      99.0
           Deep KX   Qinwen                      Qinwen M7         1            9        1.245       1.000           1.000   27.425   236.302     128.147    415.872         366.517        0.026        4.088          90.0 Female Wild Type      99.0
-          Deep KX   Qinwen                      Qinwen M8         1           50        1.042       0.760           0.240   82.410   260.359      29.001    269.442         379.362        0.026        3.690          60.0 Female Wild Type      99.0
+          Deep KX   Qinwen                      Qinwen M8         1           50        1.042       0.760           0.240   82.410   255.655      17.552    255.411         379.362        0.026        3.690          60.0 Female Wild Type      99.0
           Deep KX   Qinwen                      Qinwen M9         1           20        1.111       0.950           0.700   74.672   203.082      41.419    309.813         313.018        0.035        4.512          90.0 Female Wild Type      99.0
           Deep KX Yingshan Yingshan F6 (born 01-Jan-2026)         1            7        1.101       1.000           0.714   27.353   267.353     129.706    360.000         147.941        0.030        4.247          52.0 Female Wild Type     231.0
           Deep KX Yingshan Yingshan M2 (born 12-Feb-2026)         1            5        1.088       1.000           0.800   23.824   310.882     235.882    495.000         460.882        0.028        4.313          50.0   Male Wild Type     189.0

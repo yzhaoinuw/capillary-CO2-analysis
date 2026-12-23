@@ -8,6 +8,20 @@ If today's date already has a `## YYYY-MM-DD` header at the top, add a new `###`
 
 Update this log at the end of any substantive work session unless the user explicitly asks not to document it. **The log records decisions about the project, not the content of the work produced** — the diff already says what changed. See [Work Log Discipline](treaty_conventions.md#work-log-discipline) for what counts as substantive and what to skip.
 
+## 2026-12-23
+
+### The nose cone ends the CO2, and Mike keeps his onset rule (claude-opus-5, effort low)
+
+Branch `restructure`, pushed to `origin` for the user's review (still unmerged). Two decisions from the user, both correcting yesterday's reading of Qinwen.
+
+- **Qinwen meant the cone comes off when the CO2 *recording* stops,** not when the sensor starts to fall. The user settled this; yesterday's note guessed the fall instead. So the CO2 the mouse breathes ends at the CO2 recording's last frame (`events.cone_s`, `cone_off_s`), a frame-clock time that exists in every session. Consequences taken as far as they go, not only in the figures the user asked about: the per-mouse sensor traces and heatmap strips stop there (`breathed`), the violet CO2-off / mostly-cleared lines are replaced by one line at the cone, onsets are searched up to it and the peak to 2 min after it (was the sensor's last reading >= 9%, 15-53 s later). The sensor's own end-of-CO2 times stay in `co2_timing.csv` as a record of the gas but drive nothing. Only `co2_fall` still shows the fall, captioned as the line emptying.
+- **Why not clip at the recovery recording's start** (my first suggestion to the user): the break between the two recordings is 22-61 s, not the "few minutes" the user assumed, but the cone is off throughout it either way, so clipping at the cone drops the break too and matches Qinwen's account exactly.
+- **The sensor lags the cone by 13-52 s** (it holds the plateau that long, then falls). Fits a sensor downstream in the line, and equally fits the gas running on a few seconds after the cone came off; question 4 to Qinwen now asks which, since it moves the end of CO2 by up to a stack.
+- **Mike's onset rule stays, with a warning.** The user's call: Mike cares about catching dilation on time and less about control false alarms, so give him what he asked for, say plainly that the share responding is no longer meaningful, and leave the choice to him. An identical blockquote now sits in the supplement, the capillary report and the imager comparison; supplement question 5 asks him to keep it or switch to the 3-stack mean above 2 SD. Be ready to switch.
+- Verification:
+  - All six live scripts rerun (`features.py` too, since its group-trace figure is the capillary report's). Only 0921M8's peak window moved enough to change numbers (peak time 255 -> 260 s, recovery 18 -> 29 s); two control false-alarm shares moved a point. Report numbers updated to match.
+  - `python -m pytest -q tests`: 26 passed (new: the sensor is cut at the cone). `black -l 110 --check *.py tests`; `~/.local/venvs/treaty/bin/treaty validate .`; the two changed figures inspected.
+
 ## 2026-12-22
 
 ### Mike's onset rule, recovery from the recovery recording, and the measurement checks (claude-opus-5-6, effort low)
@@ -25,8 +39,6 @@ Branch `restructure`, brought up to date with `main` first (fast-forward). From 
 - Verification:
   - All seven scripts rerun; every changed number in the five reports checked against the summaries.
   - `python -m pytest -q tests`: 25 passed (new: the onset rule, no-response case, shifted rows, plane fraction; the old 2-SD onset test replaced). `black -l 110 --check *.py tests`; `~/.local/venvs/treaty/bin/treaty validate .`
-
-## 2026-12-22
 
 ### Stella's answers applied: all 12 sessions in, high-ending ones for the peak only (claude-opus-5-6, effort low)
 

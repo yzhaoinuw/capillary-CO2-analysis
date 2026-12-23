@@ -4,24 +4,24 @@ Threshold z >= 2.0; fitted onset = 10% of fitted peak; peak window = CO2 on to o
 
 ## CO2 times used (s from first baseline frame; pseudo = controls): rise = climb from room air starts (onsets are timed from it); on / off = first / last reading >= 9%
 
-     mouse  rise_s  on_s  off_s  rec_s source
-20260831M2   373.6 467.6  697.6  711.1 sensor
-20260831M3   306.7 337.7  618.0  608.0 pseudo
-20260901M4   323.5 366.5  670.5  654.8 sensor
-20260901M5   289.1 320.0  600.0  638.1 pseudo
-20260902M6   305.6 337.6  627.6  622.8 sensor
-20260902M7   343.0 373.9  688.2  673.0 pseudo
-20260903M8   305.9 336.8  634.3  630.1 pseudo
-20260908M1   332.6 371.6  634.6  641.8 sensor
-20260920M1   296.6 326.6  607.6  608.0 sensor
-20260920M2   297.8 328.7  609.2  646.0 pseudo
-20260920M3   316.6 347.5  644.4  632.0 pseudo
-20260920M4   315.6 343.6  643.6  633.8 sensor
-20260921M5   327.0 358.0  655.1  640.2 pseudo
-20260921M6   330.6 365.6  725.6  719.9 sensor
-20260921M7   315.8 348.8  638.8  637.3 sensor
-20260921M8   330.5 360.5  657.5  668.9 sensor
-20260921M9   315.6 345.6  644.6  648.0 sensor
+     mouse  rise_s  on_s  off_s  cone_s  rec_s source
+20260831M2   373.6 467.6  697.6   667.5  711.1 sensor
+20260831M3   306.7 337.7  618.0   587.9  608.0 pseudo
+20260901M4   323.5 366.5  670.5   617.8  654.8 sensor
+20260901M5   289.1 320.0  600.0   569.9  638.1 pseudo
+20260902M6   305.6 337.6  627.6   586.7  622.8 sensor
+20260902M7   343.0 373.9  688.2   658.1  673.0 pseudo
+20260903M8   305.9 336.8  634.3   604.2  630.1 pseudo
+20260908M1   332.6 371.6  634.6   613.0  641.8 sensor
+20260920M1   296.6 326.6  607.6   577.4  608.0 sensor
+20260920M2   297.8 328.7  609.2   579.1  646.0 pseudo
+20260920M3   316.6 347.5  644.4   614.3  632.0 pseudo
+20260920M4   315.6 343.6  643.6   611.7  633.8 sensor
+20260921M5   327.0 358.0  655.1   625.0  640.2 pseudo
+20260921M6   330.6 365.6  725.6   677.1  719.9 sensor
+20260921M7   315.8 348.8  638.8   613.7  637.3 sensor
+20260921M8   330.5 360.5  657.5   629.3  668.9 sensor
+20260921M9   315.6 345.6  644.6   614.0  648.0 sensor
 
 
 ## Fraction of vessels in which each definition finds a response (controls = false positives)

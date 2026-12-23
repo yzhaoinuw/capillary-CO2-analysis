@@ -1,6 +1,6 @@
 # The data: what was recorded, and whether it matches what we were told
 
-*Last revised 2026-12-22. Code: [`capillary_co2.py`](../capillary_co2.py) (Qinwen's sessions), [`imagers.py`](../imagers.py) (Stella's and Yingshan's), [`measurements.py`](../measurements.py) (the diameter and line figures). Numbers: [`results/summary.txt`](../results/summary.txt), [`results/measurements.txt`](../results/measurements.txt), per-session CO2 times [`results/co2_timing.csv`](../results/co2_timing.csv), the other imagers' sessions [`results/imagers_sessions.csv`](../results/imagers_sessions.csv) and [`results/imagers_summary.txt`](../results/imagers_summary.txt).*
+*Last revised 2026-12-23. Code: [`capillary_co2.py`](../capillary_co2.py) (Qinwen's sessions), [`imagers.py`](../imagers.py) (Stella's and Yingshan's), [`measurements.py`](../measurements.py) (the diameter and line figures). Numbers: [`results/summary.txt`](../results/summary.txt), [`results/measurements.txt`](../results/measurements.txt), per-session CO2 times [`results/co2_timing.csv`](../results/co2_timing.csv), the other imagers' sessions [`results/imagers_sessions.csv`](../results/imagers_sessions.csv) and [`results/imagers_summary.txt`](../results/imagers_summary.txt).*
 
 This report describes the data before the other reports use it: what each imager's files hold, how the sessions were sorted into groups, what the measurements look like, and the problems found on the way. It compares nothing; each comparison is in the report that owns its question. The experiment as designed is explained in [`background.md`](../background.md), and the reference times and features in the [supplement](feature_definitions.md). It answers:
 
@@ -109,11 +109,11 @@ Every mouse is plotted, as traces and as a heatmap. In each CO2 mouse the capill
 
 ![Relative diameter traces](../figures/traces_relative_diameter.png)
 
-*Figure 5. Diameter ÷ the vessel's baseline mean, per mouse (left axis): grey = single capillaries, black = median. Blue, right axis (CO2 mice only): the CO2 sensor. Time 0 is each session's CO2 rise start (Qinwen's suggestion), so the mice line up on when the gas arrived; controls have their 0 at the CO2 sessions' typical rise start (grey dashed). The baseline run ends at a slightly different time before 0 in each session. Vertical lines: the [four CO2 times](feature_definitions.md#the-four-co2-times) (orange dashed = rise start, orange solid = CO2 on, violet solid = CO2 off, violet dashed = mostly cleared). Grey columns: breaks between imaging runs. Nothing is imaged there, so the lines stop.*
+*Figure 5. Diameter ÷ the vessel's baseline mean, per mouse (left axis): grey = single capillaries, black = median. Blue, right axis (CO2 mice only): the CO2 sensor, drawn only while the mouse was breathing it — the trace stops at the violet line, where the nose cone comes off, because after that the sensor is reading the sampling line emptying ([why](feature_definitions.md#when-the-mouse-stops-breathing-co2)). Time 0 is each session's CO2 rise start (Qinwen's suggestion), so the mice line up on when the gas arrived; controls have their 0 at the CO2 sessions' typical rise start (grey dashed). The baseline run ends at a slightly different time before 0 in each session. Vertical lines: orange dashed = rise start, orange solid = CO2 on, violet solid = the CO2 recording's last frame, where the cone comes off ([definitions](feature_definitions.md#summary)). Grey columns: breaks between imaging runs. Nothing is imaged there, so the lines stop.*
 
 ![Heatmaps](../figures/heatmaps_relative_diameter.png)
 
-*Figure 6. Every capillary, per mouse, sorted by its response at the end of CO2. Red = wider than baseline, blue = narrower; blank columns = breaks between runs. The strip above each mouse is the CO2 sensor, with the same time axis (0 = CO2 rise start) and vertical lines as Figure 5.*
+*Figure 6. Every capillary, per mouse, sorted by its response at the end of CO2. Red = wider than baseline, blue = narrower; blank columns = breaks between runs. The strip above each mouse is the CO2 sensor, cut off where the nose cone comes off, with the same time axis (0 = CO2 rise start) and vertical lines as Figure 5.*
 
 </details>
 
@@ -137,14 +137,14 @@ A CO2 sensor in the gas line logs the concentration twice a second (raw value ÷
   - 0831M2 sat at ~7% for a minute first, then overshot to 13%.
   - Redose 0930M6 sits at 13.4%.
   - Redose 0930M4 only reached 6.9%.
-- **When the gas is switched off**, around the time recovery imaging starts, the reading starts to fall 0–4 s before its last reading ≥ 9% (8 s in redose 0930M6, which sits at 13.4%). It drops below 1% after another 46–58 s, then tails off slowly: below 0.1% only after 3–4 min, and back at room air (~0.05%) after 5–6 min. So, unlike the rise, the return to room air has no sharp moment.
+- **After the CO2 recording ends** the reading holds its plateau for another 13–52 s, then falls below 1% in a further 46–58 s and tails off slowly: below 0.1% only after 3–4 min, and back at room air (~0.05%) after 5–6 min. So, unlike the rise, the fall has no sharp moment. **This whole fall happens after the mouse has stopped breathing CO2:** per Qinwen the nose cone comes off when the CO2 recording stops, so the sensor is then reading the gas left in the line, not the air at the mouse. It is left out of the per-mouse figures for that reason ([supplement](feature_definitions.md#when-the-mouse-stops-breathing-co2)).
 - **Gas in the line is not CO2 in the blood.** Capillaries start widening only some time after the rise start; onset times by group are in the [capillary report](capillary_diam_response.md#summary).
 
-The four CO2 times read off this trace are defined in the [supplement](feature_definitions.md#the-four-co2-times). Sessions that don't fit cleanly get a footnote in the figures and in [`co2_timing.csv`](../results/co2_timing.csv): a peak under 10%, a plateau outside 9–11%, or a slow climb. The redose session that never reached 9% has a rise start but no ~10% period. Figure 8 shows how the sensor falls at the end of CO2 in all 13 sessions, including the 7 without diameter data yet and the excluded 0903M9. The fall has the same shape everywhere, and what it does and doesn't say about when the mouse stopped breathing CO2 is in the [supplement](feature_definitions.md#recovery-is-timed-from-the-recovery-recording).
+The CO2 times read off this trace are defined in the [supplement](feature_definitions.md#the-four-co2-times). Sessions that don't fit cleanly get a footnote in the figures and in [`co2_timing.csv`](../results/co2_timing.csv): a peak under 10%, a plateau outside 9–11%, or a slow climb. The redose session that never reached 9% has a rise start but no ~10% period. Figure 8 shows the fall at the end of CO2 in all 13 sessions, including the 7 without diameter data yet and the excluded 0903M9. It is the same everywhere, which confirms Qinwen's "consistent across all sessions"; what it does and doesn't say about the mouse is in the [supplement](feature_definitions.md#when-the-mouse-stops-breathing-co2).
 
 ![CO2 fall](../figures/co2_fall.png)
 
-*Figure 8. The end of CO2 in every session with a sensor log, lined up on the start of the recovery recording (left) and on the start of the fall itself (right).*
+*Figure 8. The end of CO2 in every session with a sensor log, lined up on the start of the recovery recording (left) and on the start of the fall itself (right). The nose cone is already off throughout this figure, so these curves show the gas line emptying, not what the mouse breathed.*
 
 ### Stella's and Yingshan's sessions
 

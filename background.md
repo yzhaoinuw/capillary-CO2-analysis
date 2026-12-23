@@ -41,7 +41,7 @@ The mouse breathes a gas mix in which **10% of the gas, by volume, is CO2**. It 
 
 **Gas in the line is not CO2 in the blood.** The mouse's blood CO2, and then the tissue's, lag behind the inhaled gas, so capillaries start widening some tens of seconds after the gas arrives.
 
-**The end of the CO2.** Per Qinwen, the nose cone is taken off when the CO2 recording ends, so the mouse breathes no more added CO2 from that moment. The sensor still shows the gas in the line draining away over about a minute, which is the line emptying rather than the mouse's exposure ([supplement](reports/feature_definitions.md#recovery-is-timed-from-the-recovery-recording)).
+**The end of the CO2.** Per Qinwen, the nose cone is taken off when the CO2 recording ends, so the mouse breathes no more added CO2 from that moment — a good half-minute before the recovery recording starts. The sensor holds its plateau for another 13–52 s and then drains away over about a minute, which is the gas line emptying rather than the mouse's exposure; the figures stop the sensor trace where the cone comes off ([supplement](reports/feature_definitions.md#when-the-mouse-stops-breathing-co2)).
 
 ## The Microscope
 

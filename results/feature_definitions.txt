@@ -6,8 +6,8 @@
                                          rule  light/CO2  light/control  deep/CO2  deep/control  onset_s deep/CO2  onset_s light/CO2
                                        chosen       0.97           0.30      0.91          0.61              49.0               27.0
                            chosen, 2 in a row       0.97           0.20      0.86          0.54              53.0               27.0
-                  single stack above the line       0.98           0.62      0.98          0.89              53.0               22.0
-single stack above the highest baseline stack       0.95           0.29      0.89          0.59              72.0               41.0
+                  single stack above the line       0.98           0.61      0.98          0.89              53.0               22.0
+single stack above the highest baseline stack       0.95           0.29      0.89          0.57              72.0               41.0
                       3-stack mean above 2 SD       0.93           0.04      0.69          0.18             117.0               49.0
                  2 stacks in a row above 2 SD       0.86           0.04      0.61          0.14              92.0               64.0
                            1 stack above 2 SD       0.95           0.22      0.85          0.55              74.0               41.0
@@ -26,23 +26,23 @@ light/control       2.1         4.6
 
          noise  vessels  baseline_sd  raw_max  running_mean_max
 quietest third       56        0.018    1.019             1.007
-        middle       56        0.030    1.055             1.026
-      noisiest       56        0.055    1.120             1.066
+        middle       56        0.030    1.055             1.025
+      noisiest       56        0.055    1.120             1.060
 
 
-## CO2 off (last sensor reading >= 9%) against the start of the recovery recording, s
+## The end of CO2 against the start of the recovery recording: the nose cone coming off (the CO2 recording's last frame) and the sensor's CO2 off (last reading >= 9%), s
 
-     mouse  off_vs_recovery_s
-20260831M2              -13.5
-20260901M4               15.8
-20260902M6                4.8
-20260908M1               -7.2
-20260920M1               -0.4
-20260920M4                9.7
-20260921M6                5.6
-20260921M7                1.5
-20260921M8              -11.4
-20260921M9               -3.4
+     mouse  cone_vs_recovery_s  off_vs_recovery_s
+20260831M2               -43.6              -13.5
+20260901M4               -36.9               15.8
+20260902M6               -36.1                4.8
+20260908M1               -28.8               -7.2
+20260920M1               -30.6               -0.4
+20260920M4               -22.1                9.7
+20260921M6               -42.9                5.6
+20260921M7               -23.6                1.5
+20260921M8               -39.6              -11.4
+20260921M9               -34.0               -3.4
 
 
 ## Scale: baseline noise (SD / mean) per imager, capillaries
@@ -69,7 +69,7 @@ light/control      112              0.950             0.913             0.967   
  deep/CO2 20260920M4       18          17   35.256   254.103      59.826    342.824     1.102           0.944         358.709
  deep/CO2 20260921M6       33          33      NaN   292.601     102.662        NaN     1.177           0.994         320.323
  deep/CO2 20260921M7        9           9   27.425   236.302     128.147    415.872     1.245           0.958         366.517
- deep/CO2 20260921M8       50          38   82.410   260.359      29.001    269.442     1.042           0.949         379.362
+ deep/CO2 20260921M8       50          38   82.410   255.655      17.552    255.411     1.042           0.949         379.362
  deep/CO2 20260921M9       20          19   74.672   203.082      41.419    309.813     1.111           0.941         313.018
 light/CO2 20260831M2       46          44   45.062   282.726      62.363    365.908     1.126           0.924         282.298
 light/CO2 20260901M4       15          15    5.681   168.014     103.139    428.701     1.128           0.964         335.130

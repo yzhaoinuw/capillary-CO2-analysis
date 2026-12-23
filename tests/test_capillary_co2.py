@@ -265,7 +265,7 @@ def test_onset_is_the_first_average_above_every_baseline_average():
     rel = np.where(np.arange(40) % 2, 1.01, 0.99)
     rel[4] = 1.10  # one noisy baseline stack lifts the line, but only as part of its 3-stack average
     rel[15:28] = 1.20
-    f = fd.vessel_features(t, rel, base, rise=260.0, off=530.0, rec=540.0)
+    f = fd.vessel_features(t, rel, base, rise=260.0, end=530.0, rec=540.0)
     assert np.isclose(f["line_rel"], (1.01 + 1.10 + 1.01) / 3)
     assert f["responds"] and f["onset_s"] == t[14] - 260  # its average already holds one dilated stack
     assert np.isclose(f["peak_rel"], 1.20)
@@ -277,7 +277,7 @@ def test_flat_vessel_has_no_onset():
 
     n = np.arange(40)
     rel = 1 + 0.01 * np.where(n < 13, np.sin(n), 0)
-    f = fd.vessel_features(n * 20.0, rel, n < 13, rise=260.0, off=530.0, rec=540.0)
+    f = fd.vessel_features(n * 20.0, rel, n < 13, rise=260.0, end=530.0, rec=540.0)
     assert not f["responds"] and np.isnan(f["recovery_s"]) and np.isfinite(f["peak_rel"])
 
 
@@ -297,3 +297,20 @@ def test_plane_fraction_from_folder_or_depth():
 
     assert np.isclose(im.plane_fraction(r"D:\x\16-30-02062026\Results_ROI1.xlsx", 0), 22.5 / 51)
     assert np.isclose(im.plane_fraction(r"D:\x\Measurements\Results_ROI1.xlsx", 50), 25.5 / 51)
+
+
+def test_sensor_is_cut_where_the_nose_cone_comes_off():
+    """The sensor trace in the per-mouse figures stops at the CO2 recording's last frame: after that the mouse is
+    breathing room air (Qinwen, 2026-12-22) whatever the sensor still reads."""
+    c = pd.DataFrame(
+        dict(
+            dataset=[1, 2, 3],
+            t_start_s=[0.0, 300.0, 650.0],
+            t_end_s=[290.0, 600.0, 1200.0],
+        )
+    )
+    assert cc.cone_off_s(c) == 600.0
+    S = pd.DataFrame(dict(t_s=np.arange(0, 1200.0, 10), pct=1.0))
+    B = cc.breathed(S, c)
+    assert B.t_s.max() == 600.0 and len(B) == 61
+    assert cc.cone_off_s(c[c.dataset != 2]) == np.inf

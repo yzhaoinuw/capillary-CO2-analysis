@@ -10,9 +10,11 @@ to any imager's data once each row has a time. For one vessel:
 - baseline: its rows before CO2 (Qinwen: the 13 baseline-run stacks); rel = diameter / baseline mean;
   sm = 3-row running mean of rel.
 - dilation line: the highest sm within the baseline (Mike, 2026-12-22). "Dilated" = sm above this line.
-- onset: the first sm above the line, from the CO2 rise start to CO2 off; timed from the rise start.
+- onset: the first sm above the line, between the CO2 rise start and the nose cone coming off (the CO2
+  recording's last frame); timed from the rise start.
   A vessel with an onset "responds". The timing features below are given for responding vessels only.
-- peak (size, time): the highest sm from the rise start to 2 min after CO2 off; its time from the rise start.
+- peak (size, time): the highest sm from the rise start to 2 min after the cone comes off; its time from the
+  rise start.
   The size is given for every vessel.
 - recovery: the first sm back at or below the line after the peak; timed from the start of the recovery recording
   (Qinwen, 2026-12-22; negative = during CO2).
@@ -22,9 +24,10 @@ to any imager's data once each row has a time. For one vessel:
 
 responds_2sd is the previous onset rule (2 rows in a row >= 2 baseline SDs), kept as a stricter check.
 
-Reference times: CO2 rise start / off come from the sensor for Qinwen's CO2 sessions (capillary_co2.co2_timing)
-and are "pseudo" times for controls (capillary_co2.event_times). The recovery recording's start is on the frame clock
-for every session.
+Reference times: the CO2 rise start comes from the sensor for Qinwen's CO2 sessions (capillary_co2.co2_timing)
+and is a "pseudo" time for controls (capillary_co2.event_times). The nose cone coming off and the recovery
+recording's start are on the frame clock for every session. The sensor's own CO2 off is not used as the end of
+the CO2 the mouse breathed: the cone is already off by then (reports/feature_definitions.md).
 
 Usage: python feature_definitions.py [--export DIR] [--others DIR]
 """
@@ -41,8 +44,8 @@ import features as fx
 Z_THR = 2.0  # the previous onset rule and the undershoot crossing check: 2 baseline SDs ...
 N_ROWS = 2  # ... for this many rows in a row
 SMOOTH_ROWS = 3  # running mean for every feature
-PEAK_AFTER_OFF_S = 120  # the peak is searched up to this long after CO2 off
-UNDERSHOOT_WINDOW_S = 600  # the undershoot is searched this long after CO2 off
+PEAK_AFTER_OFF_S = 120  # the peak is searched up to this long after the nose cone comes off
+UNDERSHOOT_WINDOW_S = 600  # the undershoot is searched this long into the recovery recording
 EXAMPLES = ("20260902M6_v12", "20260902M7_v10")  # vessels in the example figure: CO2, control
 CO2_C, CTRL_C = fx.CO2_C, fx.CTRL_C
 
@@ -66,15 +69,16 @@ def dilation_line(rel, base):
     return np.nanmax(m) if np.isfinite(m).any() else np.nan
 
 
-def vessel_features(t, rel, base, rise, off, rec):
+def vessel_features(t, rel, base, rise, end, rec):
     """Features of one vessel. t: row times (s), rel: diameter / baseline mean, base: mask of the baseline rows,
-    rise / off: CO2 rise start and CO2 off, rec: start of the recovery recording (s, same clock as t)."""
+    rise: the CO2 rise start, end: where the mouse stops breathing CO2 (the nose cone coming off, events.cone_s),
+    rec: start of the recovery recording (s, same clock as t)."""
     ok = ~np.isnan(rel)
     t, rel, base = np.asarray(t, float)[ok], np.asarray(rel, float)[ok], np.asarray(base, bool)[ok]
     sm, line = running_mean(rel), dilation_line(rel, base)
-    co2 = (t >= rise) & (t <= off)
+    co2 = (t >= rise) & (t <= end)
     onset = fx.first_run(t[co2], sm[co2] > line)
-    peak, t_peak = _extreme(t, sm, rise, off + PEAK_AFTER_OFF_S, np.argmax)
+    peak, t_peak = _extreme(t, sm, rise, end + PEAK_AFTER_OFF_S, np.argmax)
     under, t_under = _extreme(t, sm, rec, rec + UNDERSHOOT_WINDOW_S, np.argmin)
     after = t > t_peak
     recovery = fx.first_run(t[after], sm[after] <= line)
@@ -94,12 +98,12 @@ def vessel_features(t, rel, base, rise, off, rec):
     )
 
 
-def onset_rules(t, rel, base, rise, off):
+def onset_rules(t, rel, base, rise, end):
     """Onset (s from the rise start) under each rule considered, for the comparison in the report."""
     ok = ~np.isnan(rel)
     t, rel, base = np.asarray(t, float)[ok], np.asarray(rel, float)[ok], np.asarray(base, bool)[ok]
     sm, line = running_mean(rel), dilation_line(rel, base)
-    sd, c = np.std(rel[base], ddof=1), (t >= rise) & (t <= off)
+    sd, c = np.std(rel[base], ddof=1), (t >= rise) & (t <= end)
     rules = {
         "chosen": (sm > line, 1),
         "chosen, 2 in a row": (sm > line, 2),
@@ -139,7 +143,7 @@ def feature_table(D, events):
                 group=g.group.iloc[0],
                 co2=bool(g.co2.iloc[0]),
                 base_cv=sd,
-                **vessel_features(t, rel, base, e.rise_s, e.off_s, e.rec_s),
+                **vessel_features(t, rel, base, e.rise_s, e.cone_s, e.rec_s),
                 **literal_features(t, rel, sd, e.rise_s, e.off_s),
             )
         )
@@ -155,7 +159,7 @@ def onset_check(D, events):
     ev, rows = events.set_index("mouse"), []
     for _, g in D.sort_values("t_v").groupby("id"):
         e, m = ev.loc[g.mouse.iloc[0]], g.mouse.iloc[0]
-        r = onset_rules(g.t_v.to_numpy(), g.rel.to_numpy(), g.dataset.to_numpy() == 1, e.rise_s, e.off_s)
+        r = onset_rules(g.t_v.to_numpy(), g.rel.to_numpy(), g.dataset.to_numpy() == 1, e.rise_s, e.cone_s)
         rows += [dict(group=g.group.iloc[0], mouse=m, rule=k, onset=v) for k, v in r.items()]
     R = pd.DataFrame(rows)
     share = R.groupby(["rule", "group"], sort=False).onset.apply(lambda x: x.notna().mean()).unstack()
@@ -174,9 +178,13 @@ def line_check(F):
 
 
 def recovery_reference(events, cycles):
-    """CO2 off on the sensor against the start of the recovery recording, CO2 sessions (s; positive = CO2 off later)."""
+    """The two candidate ends of CO2 against the start of the recovery recording, CO2 sessions (s; negative = before
+    that start): the nose cone coming off (the CO2 recording's last frame) and the sensor's CO2 off."""
     e = events[events.source == "sensor"]
-    return e.assign(off_vs_recovery_s=(e.off_s - e.rec_s).round(1))[["mouse", "off_vs_recovery_s"]]
+    e = e.assign(
+        cone_vs_recovery_s=(e.cone_s - e.rec_s).round(1), off_vs_recovery_s=(e.off_s - e.rec_s).round(1)
+    )
+    return e[["mouse", "cone_vs_recovery_s", "off_vs_recovery_s"]]
 
 
 def peak_check(F):
@@ -214,7 +222,8 @@ def scale_check(F, others):
 
 
 def undershoot_check(F):
-    """Undershoot size (lowest 3-row mean after CO2 off) and a crossing rule (2 rows at z <= -2), CO2 vs. control."""
+    """Undershoot size (lowest 3-row mean in the recovery recording) and a crossing rule (2 rows at z <= -2), CO2 vs.
+    control."""
     g = F.groupby("group")
     m = F.groupby(["group", "mouse"]).undershoot_rel.median().groupby("group")
     out = pd.DataFrame(
@@ -252,9 +261,9 @@ def plot_examples(D, F, events, fig_dir):
     for ax, vid, col in zip(axs, EXAMPLES, (CO2_C, CTRL_C)):
         g = D[D.id == vid].sort_values("t_v").dropna(subset=["rel"])
         f = F.set_index("id").loc[vid]
-        rise, on, off, rec = ev.loc[f.mouse, ["rise_s", "on_s", "off_s", "rec_s"]]
+        rise, on, cone, rec = ev.loc[f.mouse, ["rise_s", "on_s", "cone_s", "rec_s"]]
         t = (g.t_v.to_numpy() - rise) / 60
-        ax.axvspan((on - rise) / 60, (off - rise) / 60, color="#efefef", lw=0, zorder=0)
+        ax.axvspan((on - rise) / 60, (cone - rise) / 60, color="#efefef", lw=0, zorder=0)
         ax.axvline(0, color=cc.TEXT2, lw=0.8, ls=":")
         ax.axhline(f.line_rel, color=cc.TEXT2, lw=0.8, ls="--")
         ax.axhline(1, color=cc.TEXT2, lw=0.6)
@@ -319,7 +328,8 @@ def plot_examples(D, F, events, fig_dir):
         0.01,
         -0.04,
         "Dots: each z-stack; line: 3-stack running mean; dashed: the dilation line (highest baseline "
-        "average); dotted: CO2 rise start; dash-dotted: recovery recording starts; grey: CO2 sensor ≥ 9% (CO2 on to CO2 off).",
+        "average); dotted: CO2 rise start; dash-dotted: recovery recording starts; grey: the mouse is breathing "
+        "~10% CO2 (sensor ≥ 9% to the nose cone coming off).",
         fontsize=8,
         color=cc.TEXT2,
     )
@@ -365,7 +375,8 @@ def main():
             "Peak: control vessels by baseline noise, median 'peak' (no response, so noise)", peak_check(F)
         ),
         block(
-            "CO2 off (last sensor reading >= 9%) against the start of the recovery recording, s",
+            "The end of CO2 against the start of the recovery recording: the nose cone coming off (the CO2 "
+            "recording's last frame) and the sensor's CO2 off (last reading >= 9%), s",
             recovery_reference(events, cycles),
         ),
         block("Scale: baseline noise (SD / mean) per imager, capillaries", scale_check(F, a.others)),

@@ -286,7 +286,10 @@ def plot_group_traces(D, events, fig_dir, fig_name="features_group_traces"):
                 mu, se, n = m.mean(), m.sem(), m.size()
                 ax.plot(mu.index / 60, mu, color=col, lw=2, ls=ls, label=f"{anes} KX {name} ({n.max()} mice)")
                 ax.fill_between(mu.index / 60, mu - se, mu + se, color=col, alpha=0.15, lw=0)
-        ax.axvspan(ev.on_s.sub(ev.rise_s).median() / 60, ev.off_s.sub(ev.rise_s).median() / 60, color="#efefef",
+        end = (
+            ev.cone_s if "cone_s" in ev else ev.off_s
+        )  # the mouse breathes CO2 until the nose cone comes off
+        ax.axvspan(ev.on_s.sub(ev.rise_s).median() / 60, end.sub(ev.rise_s).median() / 60, color="#efefef",
                    zorder=0, lw=0)  # fmt: skip
         ax.axvline(0, color=cc.TEXT, lw=1, ls=":")
         ax.axhline(ref, color=cc.TEXT2, lw=0.8, ls=":")
@@ -298,7 +301,8 @@ def plot_group_traces(D, events, fig_dir, fig_name="features_group_traces"):
     axs[0].set_title("Relative diameter", loc="left", fontsize=9, color=cc.TEXT)
     axs[1].set_title("z-score (dashed: z = 2)", loc="left", fontsize=9, color=cc.TEXT)
     fig.text(0.01, -0.04, "Line: mean over mice of each mouse's median capillary; band: ± SEM over mice. Dotted: CO2 rise start "
-             "(sensor leaves room air); grey: CO2 sensor ≥ 9% (median times over CO2 sessions).",
+             "(sensor leaves room air); grey: the mice are breathing ~10% CO2, from the sensor reaching 9% to the "
+             "nose cone coming off (median times over CO2 sessions).",
              fontsize=8, color=cc.TEXT2)  # fmt: skip
     cc._save(fig, fig_dir, fig_name)
 

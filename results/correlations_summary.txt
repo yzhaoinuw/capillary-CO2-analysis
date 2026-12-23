@@ -66,7 +66,7 @@ peak dilation      baseline diameter (um)   Light KX        4          110  1.04
 peak dilation depth from the surface (um)   Light KX        4          110  1.178 0.555
    undershoot      baseline diameter (um)   Light KX        4          110 -0.839 0.185
    undershoot depth from the surface (um)   Light KX        4          110  1.693 0.094
-peak dilation      baseline diameter (um)    Deep KX        6          152  0.562 0.727
-peak dilation depth from the surface (um)    Deep KX        6          152 -1.831 0.568
+peak dilation      baseline diameter (um)    Deep KX        6          152  0.512 0.751
+peak dilation depth from the surface (um)    Deep KX        6          152 -1.910 0.551
    undershoot      baseline diameter (um)    Deep KX        6          152 -0.358 0.404
    undershoot depth from the surface (um)    Deep KX        6          152  1.343 0.113

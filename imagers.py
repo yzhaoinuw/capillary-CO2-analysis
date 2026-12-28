@@ -12,8 +12,9 @@ as Qinwen's waking mouse is; the summary repeats the light-KX comparison with th
 Stella's and Yingshan's rows have no times, only an Air / CO2_10 label (the gas switch, noted by hand; Mike's
 ppt). Their rows are given an interval (row_seconds): Yingshan's are confirmed by Yingshan (2026-12-18: 30 s, 25 s on
 25 Apr 2026), so Yingshan's time features are in seconds, each capillary timed at its planes within the stack
-(plane_fraction). Stella's are assumed 30 s, which only sets the length of the peak and undershoot windows: Stella's
-time features are left empty until the interval is known.
+(plane_fraction). Stella's vary by session between 30 and 45 s (Stella, 2026-12-27), exact values pending from the
+TIFFs. They are taken as 30 s, which only sets the length of the peak and undershoot windows (check 8 repeats the
+comparison at 45 s); Stella's time features are left empty until each session's interval is known.
 
 An animal can have several sessions in a group (same name and birth date, same imager); its vessels are pooled.
 Names are not matched across imagers, except where the imagers confirmed one mouse (SAME_ANIMAL).
@@ -38,6 +39,7 @@ import features as fx
 OTHERS_ROW_S = (
     30.0  # s per row: Yingshan's 10 / 10 / 20 rows for 5 / 5 / 10 min (Yingshan confirmed); Stella assumed
 )
+STELLA_ROW_S_MAX = 45.0  # the longest interval Stella gives (2026-12-27)
 OTHERS_ROW_S_DATE = {
     ("Yingshan", "25-Apr-2026"): 25.0
 }  # 12 / 12 / 26-27 rows; more averaging elsewhere (Yingshan)
@@ -46,15 +48,17 @@ STELLA_0_100, STELLA_100_200, STELLA_200_300 = (
 )
 # Metadata corrections from the imagers, keyed by (file, mouse_idx). Yingshan (2026-12-18): the five sessions labelled
 # "No Anesthesia" got KX, and "F6 redose" is the same female F6. Stella (2026-12-22): every session was Dura On and
-# light KX, and 236 got CO2.
+# light KX, and 236 got CO2; 738 was born on 5 Jan and 131 on 9 Feb (2026-12-27).
 OTHERS_FIX = {
     ("Shallow kx summary.mat", 1): {"AnesthesiaClassification": "Light KX"},  # F6, 2 Jun 2026
     ("Shallow kx summary.mat", 7): {"AnesthesiaClassification": "Light KX"},  # F5, 14 Jun 2026
     ("Shallow kx summary.mat", 10): {"AnesthesiaClassification": "Light KX"},  # F4, 27 Apr 2026
     ("Deep KX summary.mat", 4): {"AnesthesiaClassification": "Deep KX"},  # M2, 20 Aug 2026, not redosed
     ("Deep KX summary.mat", 5): {"AnesthesiaClassification": "Deep KX"},  # M4, 20 Aug 2026, not redosed
+    ("Deep KX summary.mat", 1): {"DateOfBirth": "09-Feb-2026"},  # 131 redose, 7 Sep 2026: 28 Mar in the file
     ("Deep KX summary.mat", 2): {"Sex": "Female"},  # F6 redose, 1 Sep 2026
     (STELLA_0_100, 4): {"Dura": "Yes"},  # 742, 19 Jul 2026
+    (STELLA_100_200, 1): {"DateOfBirth": "05-Jan-2026"},  # 738, 12 Jun 2026: 1 May in the file
     (STELLA_100_200, 2): {"AnesthesiaClassification": "Light KX"},  # 736, 12 Jun 2026
     (STELLA_100_200, 3): {"Dura": "Yes", "CO2Determination": "Written CO2 in Vasometric Files"},  # 236
     (STELLA_100_200, 4): {"Dura": "Yes"},  # 130, 10 Jun 2026
@@ -62,8 +66,8 @@ OTHERS_FIX = {
     (STELLA_200_300, 1): {"Dura": "Yes"},  # 131, 22 Jun 2026
     (STELLA_200_300, 2): {"AnesthesiaClassification": "Light KX"},  # 131, 23 Jul 2026
 }
-# One mouse imaged by two imagers: Yingshan's 131 is Stella's (Stella, 2026-12-22). The files' birth dates disagree.
-SAME_ANIMAL = {"Yingshan 131 (born 28-Mar-2026)": "Stella 131 (born 09-Feb-2026)"}
+# One mouse imaged by two imagers: Yingshan's 131 is Stella's (Stella, 2026-12-22).
+SAME_ANIMAL = {"Yingshan 131 (born 09-Feb-2026)": "Stella 131 (born 09-Feb-2026)"}
 # Recordings in which the mouse woke up (Yingshan's animal roster, 2026-12-18), keyed by (file, mouse_idx): the
 # whole session, or only the recording of one depth band (named in the vessel's folder). When they woke wasn't
 # recorded; M7 25 Apr and F3 1 Jun stayed stable throughout (Yingshan, 2026-12-21) but stay out too (the user's call).
@@ -253,9 +257,10 @@ def woke_recording(file, idx, path):
     return band is None or f"-{band}" in str(path).split("\\")[-2]
 
 
-def other_vessels(others, stat="mean"):
+def other_vessels(others, stat="mean", stella_s=OTHERS_ROW_S):
     """The same for Stella's and Yingshan's capillaries: rows timed by row_seconds from their CO2 label. The recovery
     starts with the first row after CO2, and CO2 off is taken as the same moment (one continuous recording).
+    stella_s: seconds per row for Stella's sessions.
     """
     mice, meta = fix_metadata(pd.read_csv(others / "_mice.csv")), pd.read_csv(others / "_meta.csv")
     S = session_table(mice, lambda x: x)
@@ -280,7 +285,7 @@ def other_vessels(others, stat="mean"):
         sd = np.std(base, ddof=1) / base.mean()
         rows = np.arange(len(x))
         sess = S[(S.file == v.file) & (S.mouse_idx == v.mouse_idx)].iloc[0]
-        dt = row_seconds(sess.imager, sess.DateOfImaging)
+        dt = stella_s if sess.imager == "Stella" else row_seconds(sess.imager, sess.DateOfImaging)
         timed = sess.imager in TIMED
         t = (rows + (plane_fraction(v.path, v.depth) if timed else 0.5)) * dt
         rise, rec = k0 * dt, (k1 + 1) * dt
@@ -303,12 +308,12 @@ def other_vessels(others, stat="mean"):
     return S, pd.DataFrame(feats), pd.concat(traces, ignore_index=True)
 
 
-def load_all(export, others, keep_woke=False, stat="mean"):
+def load_all(export, others, keep_woke=False, stat="mean", stella_s=OTHERS_ROW_S):
     """Sessions, per-capillary features and per-row traces of all three imagers. Recordings in which the mouse
     woke up are dropped unless keep_woke (then a 'woke' column marks them). stat: each stack's diameter is the mean
-    over the measuring lines, or their median."""
+    over the measuring lines, or their median. stella_s: seconds per row for Stella's sessions."""
     S1, F1, T1 = qinwen_vessels(export, stat)
-    S2, F2, T2 = other_vessels(others, stat)
+    S2, F2, T2 = other_vessels(others, stat, stella_s)
     S = pd.concat([S1, S2], ignore_index=True)
     S.attrs.update(S2.attrs)
     keep = S[S.left_out == ""].set_index("mouse")[
@@ -506,6 +511,21 @@ def animal_level_tests(A, group="Light KX"):
     return pd.DataFrame(rows).round(3)
 
 
+def interval_check(F, F_other):
+    """Stella's peak and undershoot sizes under two stack intervals: the interval sets how many rows the windows
+    after CO2 hold, so a longer one can only move an extreme that falls in the rows cut off."""
+    a, b = (f[f.imager == "Stella"].set_index("id") for f in (F, F_other))
+    med = [f.groupby("animal")[["peak_rel", "undershoot_rel"]].median() for f in (a, b)]
+    rows = []
+    for col in ("peak_rel", "undershoot_rel"):
+        d = (b[col] - a[col]).abs().dropna() * 100
+        lo, hi = ((m[col].median() - 1) * 100 for m in med)
+        rows.append(dict(feature=col, capillaries=len(d), changed=(d > 1e-9).sum(), largest_change=round(d.max(), 1),
+                         largest_animal_change=round((med[1][col] - med[0][col]).abs().max() * 100, 1),
+                         median_animal=round(lo, 1), median_animal_other=round(hi, 1)))  # fmt: skip
+    return pd.DataFrame(rows)
+
+
 def times_table(A):
     """The time features in seconds, for the imagers whose stack times are known: median and range over animals."""
     rows = []
@@ -619,6 +639,8 @@ def main():
     ].mouse
     F_flat = F[~F.mouse.isin(rising)]
     K_flat, P_flat = imager_model(F_flat), animal_level_tests(animal_table(F_flat))
+    _, F_45, _ = load_all(a.export, a.others, stella_s=STELLA_ROW_S_MAX)
+    K_45, P_45, D_45 = imager_model(F_45), animal_level_tests(animal_table(F_45)), interval_check(F, F_45)
     W = who_table(A)
     C1, C2 = checks(F)
     C3, C4 = responding_checks(F)
@@ -637,8 +659,8 @@ def main():
 
     s = [
         "# imagers.py summary (capillaries <= 6 um, Dura On; definitions: feature_definitions.py)\n",
-        f"Rows {OTHERS_ROW_S:.0f} s apart (Yingshan's confirmed, Stella's assumed; 25 Apr 2026: 25 s). "
-        "Window lengths only.",
+        f"Rows {OTHERS_ROW_S:.0f} s apart (Yingshan's confirmed, Stella's vary, 30-45 s, and are "
+        "taken as 30; 25 Apr 2026: 25 s). For Stella it sets window lengths only (check 8).",
         "\nPeak only, undershoot left out (end 8-17% above baseline): "
         + "; ".join(f"{f.replace('.mat', '')} #{i}" for f, i in sorted(PEAK_ONLY)),
         "\nVessel tables with shifted headers (mean diameter located by content):\n  "
@@ -675,6 +697,13 @@ def main():
         block("Check 5, waking recordings kept: light KX, animal as the unit", P_all),
         block("Check 7, Stella's five late-rising sessions left out: light KX, every imager pair", K_flat),
         block("Check 7, Stella's five late-rising sessions left out: light KX, animal as the unit", P_flat),
+        block(
+            f"Check 8, Stella's rows {STELLA_ROW_S_MAX:.0f} s apart instead of {OTHERS_ROW_S:.0f}: what changes, over "
+            "Stella's capillaries (points of baseline)",
+            D_45,
+        ),
+        block(f"Check 8, Stella's rows {STELLA_ROW_S_MAX:.0f} s apart: light KX, every imager pair", K_45),
+        block(f"Check 8, Stella's rows {STELLA_ROW_S_MAX:.0f} s apart: light KX, animal as the unit", P_45),
         block(
             "CO2 sessions, waking recordings included: median capillary over the last 10 stacks, over the "
             "last 3, and at its lowest after CO2 (relative to baseline); woke = share of its capillaries from a waking recording",

@@ -1,6 +1,6 @@
 # The data: what was recorded, and whether it matches what we were told
 
-*Last revised 2026-12-23. Code: [`capillary_co2.py`](../capillary_co2.py) (Qinwen's sessions), [`imagers.py`](../imagers.py) (Stella's and Yingshan's), [`measurements.py`](../measurements.py) (the diameter and line figures). Numbers: [`results/summary.txt`](../results/summary.txt), [`results/measurements.txt`](../results/measurements.txt), per-session CO2 times [`results/co2_timing.csv`](../results/co2_timing.csv), the other imagers' sessions [`results/imagers_sessions.csv`](../results/imagers_sessions.csv) and [`results/imagers_summary.txt`](../results/imagers_summary.txt).*
+*Last revised 2026-12-27. Code: [`capillary_co2.py`](../capillary_co2.py) (Qinwen's sessions), [`imagers.py`](../imagers.py) (Stella's and Yingshan's), [`measurements.py`](../measurements.py) (the diameter and line figures). Numbers: [`results/summary.txt`](../results/summary.txt), [`results/measurements.txt`](../results/measurements.txt), per-session CO2 times [`results/co2_timing.csv`](../results/co2_timing.csv), the other imagers' sessions [`results/imagers_sessions.csv`](../results/imagers_sessions.csv) and [`results/imagers_summary.txt`](../results/imagers_summary.txt).*
 
 This report describes the data before the other reports use it: what each imager's files hold, how the sessions were sorted into groups, what the measurements look like, and the problems found on the way. It compares nothing; each comparison is in the report that owns its question. The experiment as designed is explained in [`background.md`](../background.md), and the reference times and features in the [supplement](feature_definitions.md). It answers:
 
@@ -28,12 +28,12 @@ This report describes the data before the other reports use it: what each imager
   | Resting diameter (a vessel's average over the baseline stacks, before any CO2), median | 4.0 µm | 3.6 µm | 3.9 µm |
   | Measuring lines per capillary, median | 10 | 11 | 24 |
   | Depth | 30–161 µm | 3 band values, 50–250 | 0–200 µm |
-  | Age at imaging | 74–99 d | 42–491 d | 115–243 d |
-  | Stack interval | ~22 s, from the frame clock | **unknown** | 30 s (25 s on 25 Apr) |
+  | Age at imaging | 74–99 d | 121–491 d | 115–243 d |
+  | Stack interval | ~22 s, from the frame clock | 30–45 s, varies by session; **exact values pending** | 30 s (25 s on 25 Apr) |
   | CO2 timing | sensor log | first labelled row | first labelled row |
 
 - **(1) Stella and Yingshan: sorted from each session's own metadata,** after both imagers' corrections. All of Stella's 12 sessions are Dura On, light KX, with CO2 ([Stella's and Yingshan's sessions](#stellas-and-yingshans-sessions)).
-- **(1) Only Qinwen's sessions carry a clock.** Qinwen's files hold a frame clock and the CO2 sensor log; Stella's and Yingshan's hold no timestamp at all. Yingshan has given the timing of Yingshan's sessions (30 s per stack, 25 s on 25 Apr); Stella's stack interval is still unknown ([What timing information exists](#what-timing-information-exists)).
+- **(1) Only Qinwen's sessions carry a clock.** Qinwen's files hold a frame clock and the CO2 sensor log; Stella's and Yingshan's hold no timestamp at all. Yingshan has given the timing of Yingshan's sessions (30 s per stack, 25 s on 25 Apr); Stella's stacks are 30 to 45 s apart, varying by session, with the exact values still to come ([What timing information exists](#what-timing-information-exists)).
 - **(2) All three imagers measured capillaries of the same kind.** Resting diameters run from about 2 to 6 µm with a single peak near 4 µm for each (Figure 1). In light KX, Stella's are 0.6 µm narrower than Qinwen's at the median, the largest gap, and over the animals the difference is not clear ([imager comparison](imager_comparison.md#the-capillaries-each-imager-measured)).
 - **(2) The raw line measurements are clean.** The individual lines across a capillary scatter by 6% (Stella), 8% (Qinwen) and 9% (Yingshan) within a stack; under 0.6% of lines fall more than 50% from their stack's median, and under 0.6% are missing. Only 6 of 627 capillaries have a stray line in more than half their stacks ([Raw line measurements](#raw-line-measurements)).
 - **(2) In every CO2 mouse, capillaries widen while the gas is on and come back after it goes off** ([per-mouse figures](#each-mouse-over-time)). In Qinwen's mice the median capillary sits 2% to 16% above baseline at the end of CO2; in 0921M8 it is only +2%. Control capillaries drift by a few percent but show no such rise. How large the response is and when, by group: [capillary report](capillary_diam_response.md).
@@ -126,7 +126,7 @@ Every mouse is plotted, as traces and as a heatmap. In each CO2 mouse the capill
 
 </details>
 
-**Stella's sessions are not plotted yet:** without the stack interval there is no time axis to put them on. The figure will be added when Mike sends the frame times ([question 12](#questions)).
+**Stella's sessions are not plotted yet:** without each session's exact stack interval there is no time axis to put them on. The figure will be added when Mike sends the frame times ([question 12](#questions)).
 
 ### The CO2 sensor
 
@@ -175,9 +175,9 @@ We checked every field of the `.mat` files, not only what our export reads. For 
 
 **Yingshan has filled the gap for Yingshan's sessions** (2026-12-18). Each row is one complete z-stack, with the same image size and z-stack settings in every session. Each session is one continuous recording from baseline through CO2 to recovery. Stacks are 30 s apart (10 / 10 / 20 rows for the 5 / 5 / 10-min protocol), and 25 s on 25 Apr (12 / 12 / 26–27 rows), where fewer averages were used per image. Within a stack the planes are taken one after another at a constant rate, with no pause between stacks, so a capillary's time within its stack follows from its planes, as for Qinwen's.
 
-For Stella's sessions, Stella confirmed that the first CO2 row marks the gas switch, that the CO2 level was read close to the nose, and that the gas set-up was the same as Yingshan's. The time between stacks is still missing, and only indirect clues exist:
+For Stella's sessions, Stella confirmed that the first CO2 row marks the gas switch, that the CO2 level was read close to the nose, and that the gas set-up was the same as Yingshan's. Stella puts the time between stacks at 30 to 45 s, depending on the day and the session. The exact value per session is still missing, and the other clues don't supply it:
 
-- **Stella's folder names state the protocol**, e.g. `20260612_M738THY1_5minsair_5minsco2_10minsreco_100-200`. One session fits it exactly: 738 has 10 air / 10 CO2 / 20 recovery rows for 5 / 5 / 10 min, which is **30 s per row**. The others don't: 736 (100-200 µm) has 6 / 7 / 11 rows, 236 has 11 / 11 / 8, 130 has 11 / 8 / 11. In those the recovery is far too short for 10 min at any interval that fits the CO2 period. So one interval for all of Stella's sessions won't do. Over the 12 sessions the CO2 phase has 6 to 14 rows; if it always lasted 5 min, that is 21 to 50 s per row.
+- **Stella's folder names state the protocol**, e.g. `20260612_M738THY1_5minsair_5minsco2_10minsreco_100-200`. One session fits it exactly: 738 has 10 air / 10 CO2 / 20 recovery rows for 5 / 5 / 10 min, which is **30 s per row**. The others don't: 736 (100-200 µm) has 6 / 7 / 11 rows, 236 has 11 / 11 / 8, 130 has 11 / 8 / 11. In those the recovery is far too short for 10 min at any interval that fits the CO2 period. So one interval for all of Stella's sessions won't do. Over the 12 sessions the CO2 phase has 6 to 14 rows; if it always lasted 5 min, that is 21 to 50 s per row. That is wider than Stella's 30 to 45 s, so the CO2 period can't have been 5 min in every session: 131's 14 CO2 rows on 22 Jun last at least 7 min, and 736's 6 rows on 23 Jul at most 4.5.
 - The original microscope files carry frame times. Mike is getting them.
 
 ### Data problems
@@ -214,7 +214,7 @@ Open facts about the data set. Each is listed only here; the reports link to the
 
 **Stella's and Yingshan's sessions**
 
-12. **Stack interval for Stella's sessions,** per session if it varies. Without it, none of Stella's time features (onset, time to peak, recovery) can be compared with the others. Stella's `.mat` files hold no timestamp of any kind (see [What timing information exists](#what-timing-information-exists)), so this has to come from the original microscope files (Mike is getting them).
-13. **When were 131 and 738 born?** (asked, Stella, 2026-12-22) For 131 the dates disagree: 9 Feb 2026 in Stella's file, 28 Mar in Yingshan's, and about 8 Mar from the cage card (6 weeks old on arrival, 19 Apr). For 738 the file says 1 May 2026, which makes it 25 days old at surgery and 42 days at imaging, at 25 g. The other two THY1 mice with the same surgery date, 736 and 742, were born on 5 Jan, so day and month may be swapped (5 Jan read as 1 May). Both matter once age is a covariate; no result so far uses age.
+12. **Stack interval for each of Stella's sessions.** Stella puts it at 30 to 45 s, varying with the day and the session, and suggests checking the TIFF files. The time features (onset, time to peak, recovery) need the exact value per session: over a 5-min CO2 period, 30 against 45 s moves the last stack by more than 2 min. The `.mat` files hold no timestamp of any kind (see [What timing information exists](#what-timing-information-exists)), so the values have to come from the original microscope files (Mike is getting them).
+13. **Was 236 really over a year old?** The file says born 24 Feb 2025, surgery on 1 Mar 2026, imaged on 30 Jun 2026: 16 months old at imaging. Stella recalls that the mice were generally no older than about 4 months at their first imaging. A wrong year alone can't be the explanation, since a mouse born on 24 Feb 2026 would have been 5 days old at surgery. It matters once age is a covariate; no result so far uses age.
 14. **Yingshan's artery/vein flags are almost all "vein"** (127 venous, 17 arterial, 3 unknown). Is that a real classification, or a default that was never changed? It matters because this is the only dataset where the artery/vein covariate exists at all.
 15. **Is depth measured the same way by all three?** Stella records one band per session (we use the band's middle, 50/150/250 µm), Qinwen and Yingshan record a depth per vessel. If Stella could give per-vessel depths, Stella's data would contribute to the depth question instead of being confounded with the session.

@@ -5,7 +5,7 @@
 
   imager  sessions_in_files  sessions_analysed  animals  co2_animals  vessels  capillaries weight_g   age_d depth_um  depth_median
   Qinwen                 20                 17        9            7      492          430    20-28   74-99   30-161          90.0
-  Stella                 12                 12        6            6      116          111    21-26  42-491   50-250         150.0
+  Stella                 12                 12        6            6      116          111    21-26 121-491   50-250         150.0
 Yingshan                 16                 13        9            9      108           86    20-35 115-243    0-200          67.0
 
 
@@ -36,7 +36,7 @@ Yingshan           41  4.00 0.74    4.09 3.43 4.53 2.42 5.61
   Stella  Stella 131 (born 09-Feb-2026)           37  3.80 0.81    3.62 3.25 4.30 2.34 5.56
   Stella  Stella 236 (born 24-Feb-2025)            9  3.61 0.42    3.49 3.33 3.70 3.26 4.58
   Stella  Stella 736 (born 05-Jan-2026)           26  3.71 0.87    3.55 3.00 4.37 2.22 5.84
-  Stella  Stella 738 (born 01-May-2026)           10  3.91 0.76    3.79 3.26 4.50 3.06 5.28
+  Stella  Stella 738 (born 05-Jan-2026)           10  3.91 0.76    3.79 3.26 4.50 3.06 5.28
   Stella  Stella 742 (born 05-Jan-2026)            7  4.24 0.97    4.12 3.67 4.70 2.95 5.85
 Yingshan Yingshan F3 (born 24-Dec-2025)            6  3.71 0.80    3.30 3.17 4.35 3.05 4.80
 Yingshan Yingshan F4 (born 24-Dec-2025)            5  3.92 0.84    4.11 3.18 4.45 2.95 4.94
@@ -109,7 +109,7 @@ peak from the median line           -6.285  0.002             -9.997    0.0     
   Stella  Stella 131 (born 09-Feb-2026)       8.5              8.3
   Stella  Stella 236 (born 24-Feb-2025)       7.2              6.3
   Stella  Stella 736 (born 05-Jan-2026)      11.5             10.8
-  Stella  Stella 738 (born 01-May-2026)      14.4             14.8
+  Stella  Stella 738 (born 05-Jan-2026)      14.4             14.8
   Stella  Stella 742 (born 05-Jan-2026)      13.6             12.6
 Yingshan Yingshan F3 (born 24-Dec-2025)       3.5              3.8
 Yingshan Yingshan F4 (born 24-Dec-2025)       7.6              5.5

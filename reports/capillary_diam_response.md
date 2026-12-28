@@ -111,7 +111,7 @@ Same features, medians over each animal's capillaries. Yingshan's stacks are 25â
 - **Yingshan, light vs. deep KX:** no measure separates the groups (p = 0.14 or higher; with 6 and 3 animals, p can't go below 0.024). Recovery is the largest difference, 50 s against 130 s, in the opposite direction to Qinwen's.
 - **M8 has no recovery** because it never came back to baseline, for no known reason ([imager comparison](imager_comparison.md#return-to-baseline-after-co2)).
 - **Constriction can't be judged in Yingshan's data.** There is one control animal, so there is no range of drift to compare with. From 2 min into recovery, that control sits 1â€“5% below its baseline. The CO2 animals sit between 3% below and 6% above theirs, except deep-KX M4, which falls to 6% below.
-- **Pending for Stella:** onset, time of the peak, recovery and time dilated, until the stack interval is known.
+- **Pending for Stella:** onset, time of the peak, recovery and time dilated, until each session's exact stack interval is known (Stella: 30 to 45 s).
 
 ## Caveats
 

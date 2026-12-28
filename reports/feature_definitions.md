@@ -145,7 +145,7 @@ So in Qinwen's data, the undershoot features mostly measure slow drift and noise
 
 - **The checks use Qinwen's data only.** It is the only set with a CO2 sensor and controls on the same clock.
 - **The false alarms are not removed, only known** ([Onset](#onset-above-every-baseline-average)). Any statement about how many capillaries respond needs the controls next to it.
-- **Stella's stack interval is still missing,** so Stella's sessions have the peak and the undershoot size only.
+- **Stella's exact stack intervals are still missing** (30 to 45 s, varying by session), so Stella's sessions have the peak and the undershoot size only.
 - **Fewer baseline stacks for the other imagers.** With ~10 baseline stacks instead of 13, there are fewer averages to beat, so their line sits a little lower and is crossed by chance a little more often.
 - **The 3-stack window is a judgement call,** not tested against other sizes ([Peak size](#peak-size-3-stack-average-in-relative-diameter)).
 

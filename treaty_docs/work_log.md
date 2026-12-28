@@ -8,6 +8,20 @@ If today's date already has a `## YYYY-MM-DD` header at the top, add a new `###`
 
 Update this log at the end of any substantive work session unless the user explicitly asks not to document it. **The log records decisions about the project, not the content of the work produced** — the diff already says what changed. See [Work Log Discipline](treaty_conventions.md#work-log-discipline) for what counts as substantive and what to skip.
 
+## 2026-12-27
+
+### Stella's birth dates applied; the stack interval is a range (claude-opus-5-6, effort high)
+
+Branch `restructure`, pushed to `origin`. From Stella's email (via the user).
+
+- **Birth dates settled:** 738 on 5 Jan 2026 (day and month were swapped, as suspected), 131 on 9 Feb (the cage cards were mixed up). 131's is corrected in Yingshan's file too, where it was 28 Mar. Only ages move (738: 42 to 158 days; 131 under Yingshan: 163 to 210); no result uses age.
+- **The stack interval is 30-45 s and varies by session,** so Stella's time features stay empty until Mike's TIFF times. Not filled in with a middle value: over 5 min of CO2 the range is worth more than 2 min. The one TIFF-timed session (M5, 47.9 s) sits just above Stella's maximum.
+- **What the range could already affect is checked:** the 30 s assumption sets Stella's peak and undershoot windows. At 45 s one of 111 peaks changes and no imager conclusion does (check 8, `interval_check`).
+- **236's age now looks odd:** 16 months at imaging by the file, while Stella says the mice were generally under 4 months at the first imaging. Left as in the file, since a wrong birth year alone would put surgery at 5 days old. The THY1 mice (4.6 months at surgery) are also slightly over, which we read as Stella speaking roughly. Added as data overview question 13, in place of the answered one.
+- Verification:
+  - `python imagers.py`, `light_deep.py`, `correlations.py`, `measurements.py`; `results/` compared with the previous versions: only the two mice's birth dates and ages, the interval note and check 8 differ.
+  - `python -m pytest -q tests`: 27 passed (new: 738's date, the interval check). `black -l 110 --check *.py tests`; `~/.local/venvs/treaty/bin/treaty validate .`
+
 ## 2026-12-23
 
 ### Measurement figures: the wide vessels were never drawn (claude-opus-5-6, effort low)

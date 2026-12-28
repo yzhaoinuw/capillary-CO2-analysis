@@ -141,7 +141,7 @@ Yingshan  Deep KX Yingshan M4 (born 12-Feb-2026)         1        7           6 
   Stella Light KX  Stella 131 (born 09-Feb-2026)         4       37          37             1.000      NaN     1.085       NaN         NaN        NaN           0.948
   Stella Light KX  Stella 236 (born 24-Feb-2025)         1        9           9             1.000      NaN     1.072       NaN         NaN        NaN           0.964
   Stella Light KX  Stella 736 (born 05-Jan-2026)         3       26          26             1.000      NaN     1.115       NaN         NaN        NaN             NaN
-  Stella Light KX  Stella 738 (born 01-May-2026)         1       10          10             1.000      NaN     1.144       NaN         NaN        NaN             NaN
+  Stella Light KX  Stella 738 (born 05-Jan-2026)         1       10          10             1.000      NaN     1.144       NaN         NaN        NaN             NaN
   Stella Light KX  Stella 742 (born 05-Jan-2026)         1        7           7             1.000      NaN     1.136       NaN         NaN        NaN           0.957
 Yingshan Light KX Yingshan F3 (born 24-Dec-2025)         1        6           4             0.667  104.559     1.035   113.529      -0.441      195.0           0.951
 Yingshan Light KX Yingshan F4 (born 24-Dec-2025)         1        5           5             1.000   20.000     1.076   260.000      50.000      330.0           1.021

@@ -8,7 +8,7 @@ matched times after CO2 don't depend on the feature definitions. Constriction is
 CO2 mice leave the range the control mice drift over at the same times.
 
 Stella's and Yingshan's sessions come from imagers.load_all: Yingshan's (light and deep KX) with every feature in
-seconds, Stella's (light KX only) without the time features until the stack interval is known. The imagers are not
+seconds, Stella's (light KX only) with the time features of the five sessions that have TIFFs. The imagers are not
 pooled (reports/imager_comparison.md).
 
 Usage: python light_deep.py [--export DIR] [--others DIR]
@@ -197,7 +197,17 @@ def other_imagers(F):
         under, on=["group", "animal"]
     )
     return A[
-        ["imager", "group", "animal", "sessions", "vessels", "responding", "responding_share", *FEATURE_COLS]
+        [
+            "imager",
+            "group",
+            "animal",
+            "sessions",
+            "vessels",
+            "timed",
+            "responding",
+            "responding_share",
+            *FEATURE_COLS,
+        ]
     ]
 
 
@@ -292,7 +302,7 @@ def main():
         ),
         block("Check: CO2 - control per bin, mixed model with a mouse intercept (first-pass method)", K),
         block(
-            "Stella's and Yingshan's CO2 animals: medians over capillaries (Stella: no stack times)",
+            "Stella's and Yingshan's CO2 animals: medians over capillaries (timed: capillaries with stack times)",
             A.round(3),
         ),
         block("Stella and Yingshan per group: median and range over animals", A_groups),

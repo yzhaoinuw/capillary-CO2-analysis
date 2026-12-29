@@ -1,6 +1,6 @@
 # Capillary diameter under CO2: light vs. deep KX
 
-*Last revised 2026-12-23. Code: [`light_deep.py`](../light_deep.py). Numbers: [`results/light_deep_summary.txt`](../results/light_deep_summary.txt). Features as defined in the [supplement](feature_definitions.md), with Mike's onset rule and recovery timed from the recovery recording. Preliminary for Stella: the time features wait for the stack interval ([data overview, question 12](data_overview.md#questions)).*
+*Last revised 2026-12-29. Code: [`light_deep.py`](../light_deep.py). Numbers: [`results/light_deep_summary.txt`](../results/light_deep_summary.txt). Features as defined in the [supplement](feature_definitions.md), with Mike's onset rule and recovery timed from the recovery recording. Preliminary for Stella: the time features cover 5 of 12 sessions ([data overview, question 12](data_overview.md#questions)).*
 
 This report compares the CO2 response of capillaries under light and deep ketamine/xylazine (KX). Qinwen's sessions carry the comparison, because they have the most animals and matched controls. Yingshan's and Stella's are shown beside them, not pooled, because the imagers differ ([imager comparison](imager_comparison.md)). What the measurements look like, mouse by mouse, is in the [data overview](data_overview.md#each-mouse-over-time). It answers:
 
@@ -25,7 +25,7 @@ This report compares the CO2 response of capillaries under light and deep ketami
 - **(1) The same three animals peak lower under deep KX.** M1, M4 and M6 got CO2 under both. But deep KX always came about 2 weeks later, so anesthesia depth and time since surgery can't be told apart.
 - **(2) There may be a small constriction after CO2 in deep KX, but it is not established.** Capillaries drift on their own: 2–10 min into recovery, control mice sit anywhere from 5% below to 5% above their baseline. So a constriction has to take the CO2 mice out of the range the controls drift over ([why](#why-constriction-is-judged-against-the-controls-range)). In deep KX, 4 of the 6 CO2 mice sit up to 4% below baseline and below all 3 deep-KX controls (Figure 2). But the other 2 don't, the controls mostly drift *up*, and the dips stay within the range light-KX controls drift to. Over mice, no 2-min bin separates CO2 from controls (p = 0.17–0.26 from 2 min on). In light KX, the CO2 mice are back within or near the controls' range from 2 min on.
 - **(3) Yingshan's mice show no light–deep difference in the peak** (+7.8% in 6 light-KX animals, +8.8% in 3 deep-KX ones, p = 0.91). Their onsets are as early as Qinwen's (20 s and 27 s). With 6 and 3 animals and 5–7 capillaries in most, this neither supports nor contradicts Qinwen's trend.
-- **(3) Stella's light-KX capillaries peak at +11.4%** (6 animals). Stella has no deep-KX sessions, and the time features are pending.
+- **(3) Stella's light-KX capillaries peak at +11.4%** (6 animals). Stella has no deep-KX sessions. In the 5 sessions whose stack times are known, one per animal, capillaries start widening at 26 s and peak at 233 s, close to Qinwen's light-KX mice (27 s and 258 s).
 
 > **The share of capillaries "responding" is not a usable number under the onset rule in use.** Mike's rule (first 3-stack average above the highest one in the vessel's own baseline) catches dilation early, which is its purpose, but it also fires in 30% of light-KX and 61% of deep-KX **control** capillaries, which breathed no CO2. Nearly every capillary therefore counts as responding, in every group and for every imager. Onset *times* are unaffected. Where a share is given here, the stricter previous rule (2 stacks in a row at ≥ 2 SD) is given beside it. Whether to keep Mike's rule is [his to decide](feature_definitions.md#questions).
 
@@ -88,7 +88,7 @@ p: Mann-Whitney<sup>[1](#1-mann-whitney-test)</sup> over mice, CO2 against contr
 
 ### Yingshan's and Stella's sessions
 
-Same features, medians over each animal's capillaries. Yingshan's stacks are 25–30 s apart, against ~22 s for Qinwen, so single times are coarser.
+Same features, medians over each animal's capillaries. Yingshan's stacks are 25–30 s apart and Stella's 28–51 s, against ~22 s for Qinwen, so single times are coarser. Stella's peaks are over all of an animal's sessions, the times over the one session with known stack times.
 
 | Animal | Imager | KX | Capillaries | Onset | Peak | Recovery | Time dilated |
 |---|---|---|---|---|---|---|---|
@@ -101,17 +101,18 @@ Same features, medians over each animal's capillaries. Yingshan's stacks are 25�
 | F6 | Yingshan | deep | 7 | 27 s | +10.1% | 130 s | 360 s |
 | M2 | Yingshan | deep | 5 | 24 s | +8.8% | 236 s | 495 s |
 | M4 (Aug) | Yingshan | deep | 7 | 65 s | +3.6% | 59 s | 255 s |
-| 130 | Stella | light | 22 | pending | +11.2% | pending | pending |
-| 131 | Stella | light | 37 | pending | +8.5% | pending | pending |
-| 236 | Stella | light | 9 | pending | +7.2% | pending | pending |
-| 736 | Stella | light | 26 | pending | +11.5% | pending | pending |
-| 738 | Stella | light | 10 | pending | +14.4% | pending | pending |
+| 130 | Stella | light | 22 (9 timed) | 53 s | +11.2% | left out | left out |
+| 131 | Stella | light | 37 (12 timed) | 21 s | +8.5% | 21 s | 339 s |
+| 236 | Stella | light | 9 | 99 s | +7.2% | 14 s | 254 s |
+| 736 | Stella | light | 26 (6 timed) | 26 s | +11.5% | left out | left out |
+| 738 | Stella | light | 10 | 15 s | +14.4% | left out | left out |
 | 742 | Stella | light | 7 | pending | +13.6% | pending | pending |
 
 - **Yingshan, light vs. deep KX:** no measure separates the groups (p = 0.14 or higher; with 6 and 3 animals, p can't go below 0.024). Recovery is the largest difference, 50 s against 130 s, in the opposite direction to Qinwen's.
 - **M8 has no recovery** because it never came back to baseline, for no known reason ([imager comparison](imager_comparison.md#return-to-baseline-after-co2)).
 - **Constriction can't be judged in Yingshan's data.** There is one control animal, so there is no range of drift to compare with. From 2 min into recovery, that control sits 1–5% below its baseline. The CO2 animals sit between 3% below and 6% above theirs, except deep-KX M4, which falls to 6% below.
-- **Pending for Stella:** onset, time of the peak, recovery and time dilated, until each session's exact stack interval is known (Stella: 30 to 45 s).
+- **130, 736 and 738 have no recovery** because their capillaries widen again late, perhaps because the mice were close to waking ([imager comparison](imager_comparison.md#return-to-baseline-after-co2)).
+- **Pending for Stella:** the time features of the other 7 sessions, 742's among them, until their microscope files arrive.
 
 ## Caveats
 

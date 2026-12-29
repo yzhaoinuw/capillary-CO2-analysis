@@ -8,6 +8,22 @@ If today's date already has a `## YYYY-MM-DD` header at the top, add a new `###`
 
 Update this log at the end of any substantive work session unless the user explicitly asks not to document it. **The log records decisions about the project, not the content of the work produced** — the diff already says what changed. See [Work Log Discipline](treaty_conventions.md#work-log-discipline) for what counts as substantive and what to skip.
 
+## 2026-12-29
+
+### Stella's first stack times, from Mike's TIFFs (claude-opus-5-6, effort low)
+
+Branch `dev`, off `restructure` (the user's call, so the review of `restructure` isn't disturbed). Mike copied four TIFFs per recording for Stella and Yingshan.
+
+- **They time 5 of Stella's 12 sessions** (100-200 um, 10-12 Jun): 28-51 s per stack, wider than the 30-45 s Stella recalled. The user is asking Mike for the other 7. If they never come, the times are reported from the 5.
+- **Yingshan's 30 / 25 s stay in use.** The TIFFs agree to within 5% (15 s at most, 5 min after CO2 on), and the user considers Yingshan's timing settled, so no further request there. Four of those recordings drift 17-33 s against their first interval; the interval is therefore the mean over the recording, not the first one Mike proposed.
+- **Even spacing holds:** in 130, where Mike copied every stack, the 29 intervals span 35.1-35.4 s.
+- **Stella's folders that match no `.mat` session are ignored** (M3, M5, M6, M8, 742 on 12 Jun, the baselines). Two of M5's files are empty and M5 / M6 are partial copies.
+- **236 was imaged on 11 Jun, not 30 Jun as its file says** (the TIFF stamps and its folder name agree): corrected in `OTHERS_FIX`; its age goes from 491 to 472 days.
+- **Result:** onset and time of peak agree across all three imagers. No earlier conclusion moves; peaks and undershoot medians are unchanged. Recovery and time dilated exist for only 2 of the 5 (the other three are `PEAK_ONLY`).
+- Verification:
+  - The four scripts run on the unchanged branch first (all tables and PNGs reproduced), then after the change: only Stella's time features, 236's age and check 8's undershoot count differ. `correlations_summary.txt` identical.
+  - `python tiff_timing.py` (its row-count check passes for all 18 matched recordings); `python -m pytest -q tests`: 29 passed (2 new). `black -l 110 --check *.py tests`; `~/.local/venvs/treaty/bin/treaty validate .`; `traces_stella` inspected.
+
 ## 2026-12-27
 
 ### Stella's birth dates applied; the stack interval is a range (claude-opus-5-6, effort high)

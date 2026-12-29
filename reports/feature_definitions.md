@@ -1,6 +1,6 @@
 # Supplement: how each CO2 response feature is measured
 
-*Last revised 2026-12-23. Code: [`feature_definitions.py`](../feature_definitions.py), [`capillary_co2.py`](../capillary_co2.py) (the CO2 times). Numbers: [`results/feature_definitions.txt`](../results/feature_definitions.txt), per-session CO2 times [`results/co2_timing.csv`](../results/co2_timing.csv). Later reports use these definitions and link here, without repeating the comparisons.*
+*Last revised 2026-12-29. Code: [`feature_definitions.py`](../feature_definitions.py), [`capillary_co2.py`](../capillary_co2.py) (the CO2 times). Numbers: [`results/feature_definitions.txt`](../results/feature_definitions.txt), per-session CO2 times [`results/co2_timing.csv`](../results/co2_timing.csv). Later reports use these definitions and link here, without repeating the comparisons.*
 
 This report fixes the reference times and the seven response features that every later report uses. The onset rule is Mike's, and the reference for recovery is Qinwen's suggestion (both 2026-12-22). The checks use Qinwen's data, the only set with a CO2 sensor and controls on the same clock. It answers:
 
@@ -38,7 +38,7 @@ This report fixes the reference times and the seven response features that every
   - **The dilation line** = the highest 3-stack average within the vessel's own baseline. A vessel is dilated while its 3-stack average is above this line.
   - **A vessel "responds" if it has an onset.** The timing features (1, 2, 4, 5) are given only for responding vessels. Peak and undershoot (3, 6, 7) are given for every vessel, controls included, so they can be compared.
   - **Everything is counted in stacks, not seconds,** so the same rules apply to Stella's and Yingshan's slower sampling. Their times are just coarser.
-  - **Reference times:** for Qinwen's sessions the rise start comes from the CO2 sensor and the other times from the frame clock; controls get the CO2 sessions' typical times. For Yingshan's, the first CO2-labelled row is the rise start and the first row after CO2 is both the end of CO2 and the start of recovery. Stella's have no times yet.
+  - **Reference times:** for Qinwen's sessions the rise start comes from the CO2 sensor and the other times from the frame clock; controls get the CO2 sessions' typical times. For Yingshan's and Stella's, the first CO2-labelled row is the rise start and the first row after CO2 is both the end of CO2 and the start of recovery. Seven of Stella's 12 sessions have no times yet.
 - **(3) The new onset rule finds dilation earlier, but it also finds it in many capillaries that got no CO2.**
   - **Onset:** the median light-KX onset is 27 s after the rise start, against 64 s with the previous rule (2 stacks in a row at ≥ 2 SD); in deep KX, 49 s against 92 s. The cost: it fires in **30% of light-KX and 61% of deep-KX control capillaries**, against 4% and 14%. So the *time* of an onset is usable, but the *share of capillaries responding* no longer separates CO2 from no CO2.
   - **Recovery uses the onset's line,** so that "time dilated" is the time above one line. This is our choice; Mike's rule covers the onset only.
@@ -90,7 +90,7 @@ Control capillaries had no CO2, so any onset found in them is a false alarm. The
 
 Averaging 3 stacks halves this bias. This matters for comparing imagers: a noisier setup, or one with more stacks during CO2, would otherwise show larger peaks without larger responses.
 
-*Why 3 stacks.* We picked this number on judgement, without testing other window sizes. It's the smallest window centred on a stack (a 2-stack average falls between two stacks and shifts the peak time by half a stack). It's short compared with the response: about 66 s for Qinwen and about 90 s for Stella and Yingshan, while a dilation lasts minutes. It cuts random noise to about 58% (1/√3). And it counts stacks, not seconds, so it works the same way for the other imagers.
+*Why 3 stacks.* We picked this number on judgement, without testing other window sizes. It's the smallest window centred on a stack (a 2-stack average falls between two stacks and shifts the peak time by half a stack). It's short compared with the response: about 66 s for Qinwen, 75–90 s for Yingshan and 85–153 s for Stella's timed sessions, while a dilation lasts minutes. It cuts random noise to about 58% (1/√3). And it counts stacks, not seconds, so it works the same way for the other imagers.
 
 **Relative diameter, not z, for size** (Mike asked us to compare the two). z divides each vessel's response by its own baseline noise, and that noise differs between imagers:
 
@@ -145,7 +145,7 @@ So in Qinwen's data, the undershoot features mostly measure slow drift and noise
 
 - **The checks use Qinwen's data only.** It is the only set with a CO2 sensor and controls on the same clock.
 - **The false alarms are not removed, only known** ([Onset](#onset-above-every-baseline-average)). Any statement about how many capillaries respond needs the controls next to it.
-- **Stella's exact stack intervals are still missing** (30 to 45 s, varying by session), so Stella's sessions have the peak and the undershoot size only.
+- **Seven of Stella's 12 sessions have no known stack interval,** so they have the peak and the undershoot size only.
 - **Fewer baseline stacks for the other imagers.** With ~10 baseline stacks instead of 13, there are fewer averages to beat, so their line sits a little lower and is crossed by chance a little more often.
 - **The 3-stack window is a judgement call,** not tested against other sizes ([Peak size](#peak-size-3-stack-average-in-relative-diameter)).
 

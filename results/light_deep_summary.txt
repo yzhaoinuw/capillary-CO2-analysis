@@ -131,24 +131,24 @@ light  6-8 min           4            4         0.997          0.978     0.019  
 light 8-10 min           4            4         1.001          0.982     0.015     -0.036      0.066  0.559      -0.088       -0.617   0.445   -1.196    2.086 0.595
 
 
-## Stella's and Yingshan's CO2 animals: medians over capillaries (Stella: no stack times)
+## Stella's and Yingshan's CO2 animals: medians over capillaries (timed: capillaries with stack times)
 
-  imager    group                         animal  sessions  vessels  responding  responding_share  onset_s  peak_rel  peak_t_s  recovery_s  dilated_s  undershoot_rel
-Yingshan  Deep KX Yingshan F6 (born 01-Jan-2026)         1        7           7             1.000   27.353     1.101   267.353     129.706      360.0           0.978
-Yingshan  Deep KX Yingshan M2 (born 12-Feb-2026)         1        5           5             1.000   23.824     1.088   310.882     235.882      495.0           0.996
-Yingshan  Deep KX Yingshan M4 (born 12-Feb-2026)         1        7           6             0.857   65.294     1.036   215.294      58.529      255.0           0.935
-  Stella Light KX  Stella 130 (born 09-Feb-2026)         2       22          22             1.000      NaN     1.112       NaN         NaN        NaN           0.976
-  Stella Light KX  Stella 131 (born 09-Feb-2026)         4       37          37             1.000      NaN     1.085       NaN         NaN        NaN           0.948
-  Stella Light KX  Stella 236 (born 24-Feb-2025)         1        9           9             1.000      NaN     1.072       NaN         NaN        NaN           0.964
-  Stella Light KX  Stella 736 (born 05-Jan-2026)         3       26          26             1.000      NaN     1.115       NaN         NaN        NaN             NaN
-  Stella Light KX  Stella 738 (born 05-Jan-2026)         1       10          10             1.000      NaN     1.144       NaN         NaN        NaN             NaN
-  Stella Light KX  Stella 742 (born 05-Jan-2026)         1        7           7             1.000      NaN     1.136       NaN         NaN        NaN           0.957
-Yingshan Light KX Yingshan F3 (born 24-Dec-2025)         1        6           4             0.667  104.559     1.035   113.529      -0.441      195.0           0.951
-Yingshan Light KX Yingshan F4 (born 24-Dec-2025)         1        5           5             1.000   20.000     1.076   260.000      50.000      330.0           1.021
-Yingshan Light KX Yingshan F5 (born 01-Jan-2026)         1        7           7             1.000   20.000     1.041   155.000      35.000      300.0           0.996
-Yingshan Light KX Yingshan F6 (born 01-Jan-2026)         2       11          10             0.909   14.118     1.079   293.824      98.824      390.0           0.980
-Yingshan Light KX Yingshan M4 (born 31-Dec-2025)         1        6           6             1.000   32.353     1.113   264.951      69.853      337.5           0.982
-Yingshan Light KX Yingshan M8 (born 31-Dec-2025)         1        6           6             1.000   14.951     1.099   294.853         NaN        NaN             NaN
+  imager    group                         animal  sessions  vessels  timed  responding  responding_share  onset_s  peak_rel  peak_t_s  recovery_s  dilated_s  undershoot_rel
+Yingshan  Deep KX Yingshan F6 (born 01-Jan-2026)         1        7      7           7             1.000   27.353     1.101   267.353     129.706     360.00           0.978
+Yingshan  Deep KX Yingshan M2 (born 12-Feb-2026)         1        5      5           5             1.000   23.824     1.088   310.882     235.882     495.00           0.996
+Yingshan  Deep KX Yingshan M4 (born 12-Feb-2026)         1        7      7           6             0.857   65.294     1.036   215.294      58.529     255.00           0.935
+  Stella Light KX  Stella 130 (born 09-Feb-2026)         2       22      9          22             1.000   52.860     1.112   229.060         NaN        NaN           0.976
+  Stella Light KX  Stella 131 (born 09-Feb-2026)         4       37     12          37             1.000   21.205     1.085   233.255      21.205     339.28           0.948
+  Stella Light KX  Stella 236 (born 24-Feb-2025)         1        9      9           9             1.000   98.700     1.072   211.500      14.100     253.80           0.964
+  Stella Light KX  Stella 736 (born 05-Jan-2026)         3       26      6          26             1.000   25.535     1.115   255.350         NaN        NaN             NaN
+  Stella Light KX  Stella 738 (born 05-Jan-2026)         1       10     10          10             1.000   15.490     1.144   263.330         NaN        NaN             NaN
+  Stella Light KX  Stella 742 (born 05-Jan-2026)         1        7      0           7             1.000      NaN     1.136       NaN         NaN        NaN           0.957
+Yingshan Light KX Yingshan F3 (born 24-Dec-2025)         1        6      6           4             0.667  104.559     1.035   113.529      -0.441     195.00           0.951
+Yingshan Light KX Yingshan F4 (born 24-Dec-2025)         1        5      5           5             1.000   20.000     1.076   260.000      50.000     330.00           1.021
+Yingshan Light KX Yingshan F5 (born 01-Jan-2026)         1        7      7           7             1.000   20.000     1.041   155.000      35.000     300.00           0.996
+Yingshan Light KX Yingshan F6 (born 01-Jan-2026)         2       11     11          10             0.909   14.118     1.079   293.824      98.824     390.00           0.980
+Yingshan Light KX Yingshan M4 (born 31-Dec-2025)         1        6      6           6             1.000   32.353     1.113   264.951      69.853     337.50           0.982
+Yingshan Light KX Yingshan M8 (born 31-Dec-2025)         1        6      6           6             1.000   14.951     1.099   294.853         NaN        NaN             NaN
 
 
 ## Stella and Yingshan per group: median and range over animals
@@ -157,19 +157,19 @@ Yingshan Light KX Yingshan M8 (born 31-Dec-2025)         1        6           6 
   Stella Light KX                                 share responding        6   100.0 100.0 100.0
 Yingshan  Deep KX                                 share responding        3   100.0  85.7 100.0
 Yingshan Light KX                                 share responding        6   100.0  66.7 100.0
-  Stella Light KX                        onset (s from rise start)        0     NaN   NaN   NaN
+  Stella Light KX                        onset (s from rise start)        5    25.5  15.5  98.7
 Yingshan  Deep KX                        onset (s from rise start)        3    27.4  23.8  65.3
 Yingshan Light KX                        onset (s from rise start)        6    20.0  14.1 104.6
   Stella Light KX                          peak (% above baseline)        6    11.4   7.2  14.4
 Yingshan  Deep KX                          peak (% above baseline)        3     8.8   3.6  10.1
 Yingshan Light KX                          peak (% above baseline)        6     7.8   3.5  11.3
-  Stella Light KX                 time of peak (s from rise start)        0     NaN   NaN   NaN
+  Stella Light KX                 time of peak (s from rise start)        5   233.3 211.5 263.3
 Yingshan  Deep KX                 time of peak (s from rise start)        3   267.4 215.3 310.9
 Yingshan Light KX                 time of peak (s from rise start)        6   262.5 113.5 294.9
-  Stella Light KX recovery (s from the recovery recording's start)        0     NaN   NaN   NaN
+  Stella Light KX recovery (s from the recovery recording's start)        2    17.7  14.1  21.2
 Yingshan  Deep KX recovery (s from the recovery recording's start)        3   129.7  58.5 235.9
 Yingshan Light KX recovery (s from the recovery recording's start)        5    50.0  -0.4  98.8
-  Stella Light KX                                 time dilated (s)        0     NaN   NaN   NaN
+  Stella Light KX                                 time dilated (s)        2   296.5 253.8 339.3
 Yingshan  Deep KX                                 time dilated (s)        3   360.0 255.0 495.0
 Yingshan Light KX                                 time dilated (s)        5   330.0 195.0 390.0
   Stella Light KX                      undershoot (% vs. baseline)        4    -4.0  -5.2  -2.4

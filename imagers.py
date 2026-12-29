@@ -12,9 +12,10 @@ as Qinwen's waking mouse is; the summary repeats the light-KX comparison with th
 Stella's and Yingshan's rows have no times, only an Air / CO2_10 label (the gas switch, noted by hand; Mike's
 ppt). Their rows are given an interval (row_seconds): Yingshan's are confirmed by Yingshan (2026-12-18: 30 s, 25 s on
 25 Apr 2026), so Yingshan's time features are in seconds, each capillary timed at its planes within the stack
-(plane_fraction). Stella's vary by session between 30 and 45 s (Stella, 2026-12-27), exact values pending from the
-TIFFs. They are taken as 30 s, which only sets the length of the peak and undershoot windows (check 8 repeats the
-comparison at 45 s); Stella's time features are left empty until each session's interval is known.
+(plane_fraction). Stella's vary by session. Five of the 12 are read from the microscope's TIFFs (tiff_timing.py, Mike
+2026-12-29) and have time features too, each capillary timed at the middle of its stack because its planes aren't
+recorded. The other seven have no TIFFs yet: they are taken as 30 s, which only sets the length of the peak and
+undershoot windows (check 8 repeats the comparison at 45 s), and their time features are left empty.
 
 An animal can have several sessions in a group (same name and birth date, same imager); its vessels are pooled.
 Names are not matched across imagers, except where the imagers confirmed one mouse (SAME_ANIMAL).
@@ -36,10 +37,9 @@ import capillary_co2 as cc
 import feature_definitions as fd
 import features as fx
 
-OTHERS_ROW_S = (
-    30.0  # s per row: Yingshan's 10 / 10 / 20 rows for 5 / 5 / 10 min (Yingshan confirmed); Stella assumed
-)
+OTHERS_ROW_S = 30.0  # s per row: Yingshan's 10 / 10 / 20 rows for 5 / 5 / 10 min (Yingshan confirmed); assumed for Stella's  # sessions without TIFFs
 STELLA_ROW_S_MAX = 45.0  # the longest interval Stella gives (2026-12-27)
+TIFF_TIMING = cc.ROOT / "results" / "tiff_timing.csv"  # written by tiff_timing.py
 OTHERS_ROW_S_DATE = {
     ("Yingshan", "25-Apr-2026"): 25.0
 }  # 12 / 12 / 26-27 rows; more averaging elsewhere (Yingshan)
@@ -60,7 +60,11 @@ OTHERS_FIX = {
     (STELLA_0_100, 4): {"Dura": "Yes"},  # 742, 19 Jul 2026
     (STELLA_100_200, 1): {"DateOfBirth": "05-Jan-2026"},  # 738, 12 Jun 2026: 1 May in the file
     (STELLA_100_200, 2): {"AnesthesiaClassification": "Light KX"},  # 736, 12 Jun 2026
-    (STELLA_100_200, 3): {"Dura": "Yes", "CO2Determination": "Written CO2 in Vasometric Files"},  # 236
+    (STELLA_100_200, 3): {
+        "Dura": "Yes",
+        "CO2Determination": "Written CO2 in Vasometric Files",
+        "DateOfImaging": "11-Jun-2026",
+    },  # 236; 30 Jun in the file, 11 Jun by its images and folder
     (STELLA_100_200, 4): {"Dura": "Yes"},  # 130, 10 Jun 2026
     (STELLA_100_200, 5): {"Dura": "Yes"},  # 131, 10 Jun 2026
     (STELLA_200_300, 1): {"Dura": "Yes"},  # 131, 22 Jun 2026
@@ -96,7 +100,6 @@ SUSPECT_ROI_MOUSE = (
 OTHERS_PSEUDO_CO2_ROWS = (10, 19)  # "Only Baseline" sessions: rows treated as CO2 (Yingshan's usual protocol)
 GROUPS = ["Baseline (no CO2)", "Light KX", "Deep KX", "Deep KX, redosed"]
 IMAGERS = ["Qinwen", "Stella", "Yingshan"]
-TIMED = ["Qinwen", "Yingshan"]  # imagers whose stack times are known
 TIMES = ["onset_s", "peak_t_s", "recovery_s", "dilated_s", "undershoot_t_s"]
 STACK_PLANES, PLANE_UM = 51, 2.0  # Yingshan's stacks: 51 planes, 2 um apart (the vessel sheet)
 IMAGER_C = {"Qinwen": "#257de0", "Stella": "#f47230", "Yingshan": "#2a9d6f"}  # categorical slots 1-3
@@ -249,6 +252,13 @@ def row_seconds(imager, date):
     return OTHERS_ROW_S_DATE.get((imager, date), OTHERS_ROW_S)
 
 
+def stella_intervals():
+    """Seconds per row of Stella's sessions with TIFFs, by (file, mouse_idx)."""
+    r = pd.read_csv(TIFF_TIMING)
+    r = r[(r.imager == "Stella") & r.file.notna()]
+    return {(f, int(i)): s for f, i, s in zip(r.file, r.mouse_idx, r.interval_s)}
+
+
 def woke_recording(file, idx, path):
     """Was this vessel imaged in a recording in which the mouse woke up (OTHERS_WOKE)?"""
     if (file, idx) not in OTHERS_WOKE:
@@ -260,8 +270,9 @@ def woke_recording(file, idx, path):
 def other_vessels(others, stat="mean", stella_s=OTHERS_ROW_S):
     """The same for Stella's and Yingshan's capillaries: rows timed by row_seconds from their CO2 label. The recovery
     starts with the first row after CO2, and CO2 off is taken as the same moment (one continuous recording).
-    stella_s: seconds per row for Stella's sessions.
+    stella_s: seconds per row for Stella's sessions without TIFFs, which get no time features.
     """
+    tiff = stella_intervals()
     mice, meta = fix_metadata(pd.read_csv(others / "_mice.csv")), pd.read_csv(others / "_meta.csv")
     S = session_table(mice, lambda x: x)
     S["mouse"] = S.imager + " " + S.file.str.replace(".mat", "") + " #" + S.mouse_idx.astype(str)
@@ -285,9 +296,16 @@ def other_vessels(others, stat="mean", stella_s=OTHERS_ROW_S):
         sd = np.std(base, ddof=1) / base.mean()
         rows = np.arange(len(x))
         sess = S[(S.file == v.file) & (S.mouse_idx == v.mouse_idx)].iloc[0]
-        dt = stella_s if sess.imager == "Stella" else row_seconds(sess.imager, sess.DateOfImaging)
-        timed = sess.imager in TIMED
-        t = (rows + (plane_fraction(v.path, v.depth) if timed else 0.5)) * dt
+        if sess.imager == "Stella":
+            timed, place = (
+                v.file,
+                v.mouse_idx,
+            ) in tiff, 0.5  # its planes aren't recorded: middle of the stack
+            dt = tiff.get((v.file, v.mouse_idx), stella_s)
+        else:
+            timed, place = True, plane_fraction(v.path, v.depth)
+            dt = row_seconds(sess.imager, sess.DateOfImaging)
+        t = (rows + place) * dt
         rise, rec = k0 * dt, (k1 + 1) * dt
         f = fd.vessel_features(t, rel, rows < k0, rise, rec, rec)
         if not timed:
@@ -300,7 +318,7 @@ def other_vessels(others, stat="mean", stella_s=OTHERS_ROW_S):
                           responds=f["responds"], responds_2sd=f["responds_2sd"],
                           peak_rel=f["peak_rel"], **{c: f[c] for c in TIMES},
                           undershoot_rel=np.nan if (v.file, v.mouse_idx) in PEAK_ONLY else f["undershoot_rel"],
-                          undershoot_any=f["undershoot_rel"], woke=woke))  # fmt: skip
+                          undershoot_any=f["undershoot_rel"], timed=timed, woke=woke))  # fmt: skip
         traces.append(pd.DataFrame(dict(id=vid, mouse=sess.mouse, row_from_on=rows - k0,
                                         in_co2=(rows >= k0) & (rows <= k1), rel=rel, woke=woke,
                                         t_rise=t - rise if timed else np.nan, t_rec=t - rec if timed else np.nan)))  # fmt: skip
@@ -311,7 +329,8 @@ def other_vessels(others, stat="mean", stella_s=OTHERS_ROW_S):
 def load_all(export, others, keep_woke=False, stat="mean", stella_s=OTHERS_ROW_S):
     """Sessions, per-capillary features and per-row traces of all three imagers. Recordings in which the mouse
     woke up are dropped unless keep_woke (then a 'woke' column marks them). stat: each stack's diameter is the mean
-    over the measuring lines, or their median. stella_s: seconds per row for Stella's sessions."""
+    over the measuring lines, or their median. stella_s: seconds per row for Stella's sessions without TIFFs.
+    """
     S1, F1, T1 = qinwen_vessels(export, stat)
     S2, F2, T2 = other_vessels(others, stat, stella_s)
     S = pd.concat([S1, S2], ignore_index=True)
@@ -321,6 +340,7 @@ def load_all(export, others, keep_woke=False, stat="mean", stella_s=OTHERS_ROW_S
     ]
     F = pd.concat([F1, F2], ignore_index=True).join(keep, on="mouse", how="inner")
     T = pd.concat([T1, T2], ignore_index=True).join(keep, on="mouse", how="inner")
+    F["timed"] = F.timed.fillna(True).astype(bool)  # Qinwen's all are
     F["woke"], T["woke"] = F.woke.fillna(False).astype(bool), T.woke.fillna(False).astype(bool)
     if not keep_woke:
         F, T = F[~F.woke].drop(columns="woke"), T[~T.woke].drop(columns="woke")
@@ -336,6 +356,7 @@ def animal_table(F):
     out = g.agg(
         sessions=("mouse", "nunique"),
         capillaries=("id", "size"),
+        timed=("timed", "sum"),
         peak_median=("peak_rel", "median"),
         responding=("responds", "mean"),
         responding_2sd=("responds_2sd", "mean"),
@@ -527,11 +548,9 @@ def interval_check(F, F_other):
 
 
 def times_table(A):
-    """The time features in seconds, for the imagers whose stack times are known: median and range over animals."""
+    """The time features in seconds (Stella's: the sessions with TIFFs): median and range over animals."""
     rows = []
-    for (g, im), a in A[A.imager.isin(TIMED) & A.group.isin(["Light KX", "Deep KX"])].groupby(
-        ["group", "imager"]
-    ):
+    for (g, im), a in A[A.group.isin(["Light KX", "Deep KX"])].groupby(["group", "imager"]):
         for c in TIMES:
             v = a[c].dropna()
             rows.append(
@@ -548,14 +567,22 @@ def times_table(A):
     return pd.DataFrame(rows).round(0)
 
 
+def stella_times(F):
+    """Stella's sessions with TIFFs, one row each: the time features' medians over capillaries."""
+    f = F[(F.imager == "Stella") & F.timed]
+    return f.groupby(["mouse", "animal"])[TIMES].median().round(0).reset_index()
+
+
 def times_tests(A):
-    """Qinwen vs. Yingshan on each time feature, the animal as the unit (Mann-Whitney)."""
+    """Each pair of imagers on each time feature, the animal as the unit (Mann-Whitney)."""
     rows = []
     for g in ("Light KX", "Deep KX"):
-        for c in TIMES:
-            a, b = (A[(A.group == g) & (A.imager == im)][c].dropna() for im in TIMED)
-            p = stats.mannwhitneyu(a, b).pvalue if len(a) and len(b) else np.nan
-            rows.append(dict(group=g, feature=c, n=f"{len(a)}/{len(b)}", p=p))
+        for x, y in (("Qinwen", "Yingshan"), ("Qinwen", "Stella"), ("Stella", "Yingshan")):
+            for c in TIMES:
+                a, b = (A[(A.group == g) & (A.imager == im)][c].dropna() for im in (x, y))
+                if len(a) and len(b):
+                    p = stats.mannwhitneyu(a, b).pvalue
+                    rows.append(dict(group=g, pair=f"{x} vs {y}", feature=c, n=f"{len(a)}/{len(b)}", p=p))
     return pd.DataFrame(rows).round(3)
 
 
@@ -610,7 +637,7 @@ def plot_traces(T, fig_dir):
     handles = [plt.Line2D([], [], color=IMAGER_C[k], lw=2) for k in IMAGERS]
     axs[0, 0].legend(handles, IMAGERS, frameon=False, fontsize=8, loc="upper right")
     fig.text(0.01, -0.03, "Each line is an animal. Thick: stacks labelled CO2 (Qinwen: the CO2 run, 13 stacks of ~22 s). "
-             "x is in stacks, not seconds: Stella's stack interval is not known. Baseline animals: "
+             "x is in stacks, not seconds: seven of Stella's sessions have no stack interval yet. Baseline animals: "
              "stack 0 is where CO2 would start.", fontsize=8, color=cc.TEXT2)  # fmt: skip
     fig.tight_layout()
     cc._save(fig, fig_dir, "imagers_traces")
@@ -659,8 +686,11 @@ def main():
 
     s = [
         "# imagers.py summary (capillaries <= 6 um, Dura On; definitions: feature_definitions.py)\n",
-        f"Rows {OTHERS_ROW_S:.0f} s apart (Yingshan's confirmed, Stella's vary, 30-45 s, and are "
-        "taken as 30; 25 Apr 2026: 25 s). For Stella it sets window lengths only (check 8).",
+        f"Rows {OTHERS_ROW_S:.0f} s apart (Yingshan's confirmed; 25 Apr 2026: 25 s). Stella's, from the TIFFs: "
+        + "; ".join(
+            f"{f.replace('.mat', '')} #{i} {s:.1f} s" for (f, i), s in sorted(stella_intervals().items())
+        )
+        + f". Stella's other sessions are taken as {OTHERS_ROW_S:.0f} s, for window lengths only (check 8).",
         "\nPeak only, undershoot left out (end 8-17% above baseline): "
         + "; ".join(f"{f.replace('.mat', '')} #{i}" for f, i in sorted(PEAK_ONLY)),
         "\nVessel tables with shifted headers (mean diameter located by content):\n  "
@@ -681,8 +711,11 @@ def main():
             f"Check 6, deep KX without {SUSPECT_ROI_MOUSE} (v2, v4 widen 1.9x and 2.9x; ROIs under question)",
             K_deep_m7,
         ),
-        block("Time features in s, Qinwen and Yingshan (medians and range over animals)", times_table(A)),
-        block("Time features, Qinwen vs. Yingshan, animals as the unit (Mann-Whitney)", times_tests(A)),
+        block(
+            "Time features in s (medians and range over animals; Stella: sessions with TIFFs)", times_table(A)
+        ),
+        block("Time features, every imager pair, animals as the unit (Mann-Whitney)", times_tests(A)),
+        block("Time features in s, Stella's capillaries by session (medians)", stella_times(F)),
         block("Who the animals are (age at imaging in days)", W),
         block("Check 1, sampling: Qinwen's light-KX CO2 capillaries at his rate and at half of it", C1),
         block("Check 2, depth: light-KX peak model with depth (per 100 um) added", C2),
@@ -698,7 +731,7 @@ def main():
         block("Check 7, Stella's five late-rising sessions left out: light KX, every imager pair", K_flat),
         block("Check 7, Stella's five late-rising sessions left out: light KX, animal as the unit", P_flat),
         block(
-            f"Check 8, Stella's rows {STELLA_ROW_S_MAX:.0f} s apart instead of {OTHERS_ROW_S:.0f}: what changes, over "
+            f"Check 8, Stella's sessions without TIFFs {STELLA_ROW_S_MAX:.0f} s per row instead of {OTHERS_ROW_S:.0f}: what changes, over "
             "Stella's capillaries (points of baseline)",
             D_45,
         ),

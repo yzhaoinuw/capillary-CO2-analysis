@@ -37,7 +37,7 @@ Superseded write-ups are in [`reports/archived/`](reports/archived/).
 | Response traces per animal, by group and imager | `figures/imagers_traces.{png,pdf}` |
 | Peak and undershoot against baseline diameter, depth and bodyweight | `figures/correlations_slopes.{png,pdf}` |
 | Capillary diameters and raw line measurements, per imager | `figures/measurements_{qinwen,stella,yingshan,light_kx}.{png,pdf}` |
-| Relative diameter traces per session, Yingshan | `figures/traces_yingshan.{png,pdf}` |
+| Relative diameter traces per session, Yingshan and Stella (the sessions with known stack times) | `figures/traces_{yingshan,stella}.{png,pdf}` |
 
 ## Run
 
@@ -50,6 +50,7 @@ python capillary_co2.py                                      # -> results/ + fig
 python features.py                                           # first-pass features (2026-12-11 report) -> results/ + figures/
 python feature_definitions.py                                # the chosen feature definitions and their checks
 python light_deep.py                                         # light vs. deep KX with the chosen definitions
+python tiff_timing.py                                        # stack times from Stella's and Yingshan's TIFF headers -> results/tiff_timing.csv
 python imagers.py                                            # imager comparison (needs data/export_others/)
 python correlations.py                                       # features vs. vessel and mouse properties
 python -m pytest -q tests

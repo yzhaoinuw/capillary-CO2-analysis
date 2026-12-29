@@ -17,7 +17,7 @@ The tests, light KX (the only group all three imagers have): the peak model with
 spread, added; the imagers compared at matched diameters; and every peak recomputed from the median line instead of
 the mean, which a few bad lines can't move.
 
-Yingshan's per-session traces are drawn here too, for the data overview (Stella's wait for the stack interval).
+Yingshan's per-session traces are drawn here too, for the data overview, and those of Stella's sessions with TIFFs.
 
 Usage: python measurements.py [--export DIR] [--others DIR]
 """
@@ -259,7 +259,7 @@ def plot_measurements(F, raw, W, who, fig_dir, name):
 
 def plot_sessions(T, S, who, fig_dir, name):
     """One panel per session, as capillary_co2.plot_traces draws Qinwen's; the CO2 period comes from the row labels."""
-    T = T[T.imager == who]
+    T = T[(T.imager == who) & T.t_rise.notna()]
     order = T[["group", "mouse", "animal"]].drop_duplicates()
     order = order.sort_values(
         ["group", "mouse"], key=lambda x: x.map(im.GROUPS.index) if x.name == "group" else x
@@ -337,7 +337,8 @@ def main():
         plot_measurements(F, raw, W, [i], fig_dir, f"measurements_{i.lower()}")
     plot_measurements(F[F.group == "Light KX"], raw[raw.id.isin(L.id)], W[W.group == "Light KX"], im.IMAGERS,
                       fig_dir, "measurements_light_kx")  # fmt: skip
-    plot_sessions(T, S, "Yingshan", fig_dir, "traces_yingshan")
+    for who in ("Stella", "Yingshan"):
+        plot_sessions(T, S, who, fig_dir, f"traces_{who.lower()}")
     print(f"Wrote {res_dir / 'measurements.txt'}, measurements.csv and the measurements_* figures")
 
 

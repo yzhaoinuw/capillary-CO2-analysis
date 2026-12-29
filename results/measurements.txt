@@ -5,7 +5,7 @@
 
   imager  sessions_in_files  sessions_analysed  animals  co2_animals  vessels  capillaries weight_g   age_d depth_um  depth_median
   Qinwen                 20                 17        9            7      492          430    20-28   74-99   30-161          90.0
-  Stella                 12                 12        6            6      116          111    21-26 121-491   50-250         150.0
+  Stella                 12                 12        6            6      116          111    21-26 121-472   50-250         150.0
 Yingshan                 16                 13        9            9      108           86    20-35 115-243    0-200          67.0
 
 

@@ -327,3 +327,34 @@ def test_sensor_is_cut_where_the_nose_cone_comes_off():
     B = cc.breathed(S, c)
     assert B.t_s.max() == 600.0 and len(B) == 61
     assert cc.cone_off_s(c[c.dataset != 2]) == np.inf
+
+
+def _recording(interval, n, planes=51, per_plane=0.5, speedup=0.0):
+    """Mike's four images of one recording; speedup: s the recording gains on its first interval by the end."""
+    at = lambda p, k: p * per_plane + k * interval - (speedup if k > 1 else 0)
+    ends = [(0, 0), (planes - 1, 0), (0, 1), (planes - 1, n - 1)]
+    return pd.DataFrame(
+        [dict(plane=p, timepoint=k, t_s=at(p, k), planes=planes, date="2026-06-10") for p, k in ends]
+    )
+
+
+def test_tiff_timing_from_four_images():
+    import tiff_timing as tt
+
+    r = tt.recording_timing(_recording(35.2, 30))
+    assert (r["timepoints"], r["stack_s"]) == (30, 25.0)
+    assert np.isclose(r["interval_s"], 35.2) and np.isclose(r["drift_s"], 0)
+    # a recording that speeds up: the interval follows the total, not the first two stacks
+    r = tt.recording_timing(_recording(26.0, 50, speedup=33.0))
+    assert np.isclose(r["interval_s"], 26.0 - 33.0 / 49) and np.isclose(r["drift_s"], -33.0)
+    desc = '<Image AcquiredDate="2026-06-10T14:49:49"><Pixels SizeZ="66"/><Plane DeltaT="35.16" TheZ="0" TheT="1"/>'
+    assert tt.parse_header(desc) == dict(plane=0, timepoint=1, t_s=35.16, planes=66, date="2026-06-10")
+    assert tt.parse_header("a projection") is None
+
+
+def test_only_stellas_tiff_sessions_get_an_interval():
+    import imagers as im
+
+    t = im.stella_intervals()
+    assert set(t) == {(im.STELLA_100_200, i) for i in range(1, 6)}
+    assert 50 < t[im.STELLA_100_200, 2] < 52  # 736, the slowest (more averaging)
